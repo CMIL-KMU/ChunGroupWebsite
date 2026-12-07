@@ -66,32 +66,33 @@
 {% assign sorted_posts = site.posts | sort: "date" | reverse %}
 <div class="cols home-news-grid" style="--cols: 2; margin-top: 30px;">
   <div>
-    <h2 class="home-news-column-title">
-      {% include icon.html icon="fa-solid fa-trophy" %}{% include t.html key="home.honors" %}
-    </h2>
+    {%- comment -%}
+      Honors & achievements as a plain title + date list: they read as a
+      record, so several are visible at once without paging through a slider.
+      A post with `show_day: false` shows year-month only.
+    {%- endcomment -%}
     {% assign honors_posts = sorted_posts | where_exp: "post", "post.tags contains 'achievements'" | limit: 5 %}
     {% if honors_posts.size > 0 %}
-      <div class="slider-wrapper">
-        <button class="slider-arrow prev" onclick="scrollSlider('honors-slider', -1)" aria-label="Previous slider item">❮</button>
-        <div class="slider-container" id="honors-slider">
-          {% for post in honors_posts %}
-            <div class="slide">
-              {% include post-excerpt.html lookup=post.slug %}
-            </div>
-          {% endfor %}
-        </div>
-        <button class="slider-arrow next" onclick="scrollSlider('honors-slider', 1)" aria-label="Next slider item">❯</button>
-      </div>
+      <ul class="home-highlight-list">
+        {% for post in honors_posts %}
+          {% if post.show_day == false %}
+            {% assign item_date = post.date | date: "%Y-%m" %}
+          {% else %}
+            {% assign item_date = post.date | date: "%Y-%m-%d" %}
+          {% endif %}
+          <li>
+            <a href="{{ post.url | relative_url | uri_escape }}">{% include t.html en=post.title ko=post.title_ko %}</a>
+            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ item_date }}</time>
+          </li>
+        {% endfor %}
+      </ul>
     {% else %}
       <p style="color: var(--gray); font-style: italic; margin-top: 15px;">{% include t.html key="home.no_honors" %}</p>
     {% endif %}
   </div>
 
   <div>
-    <h2 class="home-news-column-title">
-      {% include icon.html icon="fa-solid fa-users" %}{% include t.html key="home.lab_life" %}
-    </h2>
-    {% assign lab_life_posts = sorted_posts | where_exp: "post", "post.tags contains 'lab-life'" | limit: 5 %}
+    {% assign lab_life_posts = sorted_posts | where_exp: "post", "post.tags contains 'lab-life' or post.tags contains 'members'" | limit: 5 %}
     {% if lab_life_posts.size > 0 %}
       <div class="slider-wrapper">
         <button class="slider-arrow prev" onclick="scrollSlider('lab-life-slider', -1)" aria-label="Previous slider item">❮</button>

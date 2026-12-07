@@ -6,7 +6,7 @@ show_day: false
 image: images/logos/logo_full.png
 excerpt_ko: "연세대학교 Aloysius Soon 교수님 연구실의 차재영 학생이 공동지도 대학원생으로 합류했습니다."
 tags:
-  - lab-life
+  - members
 ---
 <div class="lang" data-lang="en" markdown="1">
 <!-- excerpt start -->

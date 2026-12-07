@@ -6,7 +6,7 @@ show_day: false
 image: images/logos/logo_full.png
 excerpt_ko: "국민대학교 전채호, 차휘세, 김영준, 조윤재 학생이 학부연구생으로 합류했습니다."
 tags:
-  - lab-life
+  - members
 ---
 <div class="lang" data-lang="en" markdown="1">
 <!-- excerpt start -->

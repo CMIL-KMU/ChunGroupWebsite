@@ -110,6 +110,48 @@
   margin-right: auto;
 }
 
+// Honors & achievements: title + date rows separated by hairlines.
+// The 20px top padding lines the first rule up with the top of the lab-life
+// card beside it (cols.scss zeroes a column's first-child margin, so this
+// has to be padding).
+.home-highlight-list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 20px 0 0 !important;
+
+  li {
+    margin: 0;
+    padding: 18px 0;
+    border-top: 1px solid var(--light-gray);
+    text-align: left;
+
+    &::marker {
+      content: none;
+    }
+  }
+
+  a {
+    display: block;
+    font-size: var(--large);
+    font-weight: var(--bold);
+    line-height: var(--compact);
+    color: var(--text);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  time {
+    display: block;
+    margin-top: 6px;
+    font-size: var(--small);
+    color: var(--dark-gray);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
 // Slider styles
 .slider-wrapper {
   position: relative;
