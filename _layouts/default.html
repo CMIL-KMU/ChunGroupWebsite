@@ -6,7 +6,7 @@
     {% if page.url == "/" %}
       {% include mini-nav.html %}
     {% endif %}
-    <main>
+    <main{% if page.url == "/" %} class="home-page"{% endif %}>
       {% include content.html content=content %}
     </main>
     {% include footer.html %}

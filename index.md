@@ -49,7 +49,7 @@
   <button class="slider-arrow next" onclick="scrollSlider('research-slider', 1)" aria-label="Next slider item">❯</button>
 </div>
 
-<div style="text-align: center; margin-top: 25px;">
+<div class="home-section-cta">
   {%
     include button.html
     link="publications"
@@ -64,7 +64,7 @@
 # {% include icon.html icon="fa-solid fa-newspaper" %}{% include t.html key="home.updates" %}
 
 {% assign sorted_posts = site.posts | sort: "date" | reverse %}
-<div class="cols home-news-grid" style="--cols: 2; margin-top: 30px;">
+<div class="cols home-news-grid" style="--cols: 2;">
   <div>
     {%- comment -%}
       Honors & achievements as a plain title + date list: they read as a
@@ -92,12 +92,12 @@
   </div>
 
   <div>
-    {% assign lab_life_posts = sorted_posts | where_exp: "post", "post.tags contains 'lab-life' or post.tags contains 'members'" | limit: 5 %}
+    {% assign lab_life_posts = sorted_posts | where_exp: "post", "post.tags contains 'lab-life'" %}
     {% if lab_life_posts.size > 0 %}
       <div class="slider-wrapper">
         <button class="slider-arrow prev" onclick="scrollSlider('lab-life-slider', -1)" aria-label="Previous slider item">❮</button>
         <div class="slider-container" id="lab-life-slider">
-          {% for post in lab_life_posts %}
+          {% for post in lab_life_posts limit: 5 %}
             <div class="slide">
               {% include post-excerpt.html lookup=post.slug %}
             </div>
@@ -111,7 +111,7 @@
   </div>
 </div>
 
-<div style="text-align: center; margin-top: 30px;">
+<div class="home-section-cta">
   {%
     include button.html
     link="news"

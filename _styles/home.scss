@@ -3,9 +3,56 @@
 
 // Homepage specific styles
 
+.home-page {
+  > section {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+
+  > section > h1 {
+    margin: 0 0 20px;
+    font-size: var(--xl);
+  }
+
+  .slider-wrapper {
+    margin: 8px auto;
+  }
+
+  .slider-container {
+    align-items: flex-start;
+  }
+
+  .citation,
+  .post-excerpt {
+    margin: 8px 0;
+  }
+
+  .post-excerpt-text {
+    gap: 12px;
+    padding: 16px 20px;
+  }
+
+  .post-info {
+    gap: 12px;
+    font-size: var(--small);
+  }
+}
+
+.home-section-cta {
+  display: flex;
+  justify-content: center;
+  margin: 8px auto 0;
+
+  .button {
+    margin: 0;
+    min-height: 40px;
+    font-size: var(--medium);
+  }
+}
+
 .home-hero {
   text-align: center;
-  margin: 40px auto 20px auto;
+  margin: 12px auto;
   max-width: 850px;
 }
 
@@ -15,16 +62,16 @@
   font-weight: var(--bold);
   letter-spacing: var(--track-tight);
   color: var(--text);
-  margin-bottom: 25px;
+  margin: 0 0 16px;
   line-height: var(--compact);
   text-transform: none; // Keep standard case for title
 }
 
 .home-hero-desc {
-  font-size: var(--large);
+  font-size: var(--medium);
   color: var(--text);
   line-height: var(--spacing);
-  margin-bottom: 15px;
+  margin: 12px 0;
 }
 
 .home-hero-desc-kr {
@@ -35,7 +82,7 @@
 }
 
 .home-hero-cta {
-  margin-top: 25px;
+  margin-top: 12px;
   display: flex;
   justify-content: center;
 }
@@ -59,8 +106,8 @@
   background: var(--background-alt);
   border-radius: var(--rounded);
   box-shadow: var(--shadow);
-  padding: 30px;
-  margin: 40px auto 20px auto;
+  padding: 24px;
+  margin: 0 auto;
   max-width: 850px;
   text-align: center;
   border-left: 4px solid var(--primary);
@@ -75,7 +122,7 @@
     font-weight: var(--semi-bold);
     color: var(--text);
     margin-top: 0;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
     border-bottom: none;
     padding-bottom: 0;
     // a plain centred heading, like every other heading on the page. It used
@@ -88,7 +135,7 @@
   }
 
   p {
-    margin-bottom: 12px;
+    margin: 12px 0;
     line-height: var(--spacing);
   }
 
@@ -98,7 +145,7 @@
   }
 
   .recruitment-cta {
-    margin-top: 20px;
+    margin-top: 12px;
     display: flex;
     justify-content: center;
   }
@@ -106,22 +153,22 @@
 
 .home-news-grid {
   max-width: 850px;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 16px auto 0;
+  gap: 28px;
 }
 
 // Honors & achievements: title + date rows separated by hairlines.
-// The 20px top padding lines the first rule up with the top of the lab-life
+// The 8px top padding lines the first rule up with the top of the lab-life
 // card beside it (cols.scss zeroes a column's first-child margin, so this
 // has to be padding).
 .home-highlight-list {
   list-style: none !important;
   margin: 0 !important;
-  padding: 20px 0 0 !important;
+  padding: 8px 0 0 !important;
 
   li {
     margin: 0;
-    padding: 18px 0;
+    padding: 14px 0;
     border-top: 1px solid var(--light-gray);
     text-align: left;
 
@@ -132,9 +179,9 @@
 
   a {
     display: block;
-    font-size: var(--large);
+    font-size: var(--medium);
     font-weight: var(--bold);
-    line-height: var(--compact);
+    line-height: 1.5;
     color: var(--text);
     text-decoration: none;
 
@@ -145,7 +192,7 @@
 
   time {
     display: block;
-    margin-top: 6px;
+    margin-top: 4px;
     font-size: var(--small);
     color: var(--dark-gray);
     font-variant-numeric: tabular-nums;
@@ -222,7 +269,22 @@
   }
 }
 
+@media (max-width: 600px) {
+  .home-page > section {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+}
+
 @media (max-width: 500px) {
+  .home-news-grid {
+    gap: 20px;
+  }
+
+  .home-recruitment-banner {
+    padding: 20px;
+  }
+
   .slider-arrow {
     display: none;
   }
