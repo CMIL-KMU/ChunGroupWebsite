@@ -94,6 +94,39 @@
   margin-right: auto;
 }
 
+.home-highlight-list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 20px 0 0 !important;
+}
+.home-highlight-list li {
+  margin: 0;
+  padding: 18px 0;
+  border-top: 1px solid var(--light-gray);
+  text-align: left;
+}
+.home-highlight-list li::marker {
+  content: none;
+}
+.home-highlight-list a {
+  display: block;
+  font-size: var(--large);
+  font-weight: var(--bold);
+  line-height: var(--compact);
+  color: var(--text);
+  text-decoration: none;
+}
+.home-highlight-list a:hover {
+  color: var(--primary);
+}
+.home-highlight-list time {
+  display: block;
+  margin-top: 6px;
+  font-size: var(--small);
+  color: var(--dark-gray);
+  font-variant-numeric: tabular-nums;
+}
+
 .slider-wrapper {
   position: relative;
   width: 100%;
