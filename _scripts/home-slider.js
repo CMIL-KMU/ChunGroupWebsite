@@ -39,6 +39,22 @@ document.addEventListener("DOMContentLoaded", () => {
   sliders.forEach(slider => {
     const wrapper = slider.closest(".slider-wrapper");
     if (!wrapper) return;
+
+    // Fit the visible card so a taller off-screen card does not leave a gap
+    // above the section's link. Re-measure after resizing or language changes.
+    const slides = Array.from(slider.children);
+    const updateHeight = () => {
+      if (!slider.clientWidth || !slides.length) return;
+      const index = Math.max(0, Math.min(
+        slides.length - 1,
+        Math.round(slider.scrollLeft / slider.clientWidth)
+      ));
+      slider.style.height = `${slides[index].getBoundingClientRect().height}px`;
+    };
+    const resizeObserver = new ResizeObserver(updateHeight);
+    slides.forEach(slide => resizeObserver.observe(slide));
+    slider.addEventListener("scroll", updateHeight, { passive: true });
+    updateHeight();
     
     const prevBtn = wrapper.querySelector(".slider-arrow.prev");
     const nextBtn = wrapper.querySelector(".slider-arrow.next");
