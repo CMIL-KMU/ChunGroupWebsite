@@ -38,7 +38,7 @@
   <div class="slider-container" id="research-slider">
     {% for pub in featured_publications %}
       <div class="slide">
-        {% include citation.html style="rich" lookup=pub.id hide_marker=true hide_tags=true date_format="%Y" hide_id=true %}
+        {% include citation.html style="rich" lookup=pub.id hide_marker=true hide_tags=true reference_style=true %}
       </div>
     {% endfor %}
   </div>
@@ -98,7 +98,7 @@
 <!-- section break -->
 
 <div class="home-recruitment-banner">
-  <h2>{% include icon.html icon="fa-solid fa-user-plus" %}{% include t.html key="home.join_title" %}</h2>
+  <h2>{% include t.html key="home.join_title" %}</h2>
   <p class="content-block">
     We welcome applications from motivated people with diverse backgrounds in Chemistry, Physics, Materials Science, Chemical Engineering, Computer Science, and energy engineering who are interested in computational materials chemistry.
   </p>

@@ -43,13 +43,9 @@
 }
 
 :root {
-  // font families
-  // one superfamily for Latin and Hangul, so the two never disagree.
-  // `Pretendard` is listed after the variable build in case only the static
-  // one is cached; everything after that is the OS fallback chain.
+  // A geometric variable sans for the English-only site.
   --sans:
-    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
-    system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic",
+    Manrope, -apple-system, BlinkMacSystemFont, system-ui,
     "Segoe UI", Roboto, sans-serif;
   --title: var(--sans);
   --heading: var(--sans);
@@ -73,8 +69,7 @@
   --semi-bold: 500;
   --bold: 600;
 
-  // text line spacing - Hangul needs more leading than Latin to stay readable
-  --spacing: 1.75;
+  --spacing: 1.65;
   --compact: 1.35;
 
   // tracking

@@ -7,6 +7,7 @@ module Jekyll
     def publication_reference(citation)
       year = citation['date'].to_s[/\A\d{4}/]
       publisher = CGI.unescapeHTML(citation['publisher'].to_s).strip
+      publisher = publisher.sub(/\Anpj\b/i, 'npj')
       publisher = publisher.sub(/,\s*#{Regexp.escape(year)}\z/, '') if year
       result = { 'journal' => publisher, 'year' => year }
       return result if citation['type'] == 'patent'

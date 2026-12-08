@@ -34,4 +34,8 @@ class PublicationReferenceTest < Minitest::Test
     assert_equal 'ACS Applied Materials & Interfaces', reference('ACS Applied Materials &amp; Interfaces 14 (10), 12156-12167')['journal']
     assert_equal 'NeurIPS 2025 AI for Science Workshop', reference('NeurIPS 2025 AI for Science Workshop, 2025')['journal']
   end
+
+  def test_npj_keeps_its_lowercase_brand_name
+    assert_equal 'npj Computational Materials', reference('Npj Computational Materials 10 (1)')['journal']
+  end
 end

@@ -1,0 +1,10 @@
+---
+---
+
+@font-face {
+  font-family: Manrope;
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("{{ '/fonts/manrope/manrope-variable.ttf' | relative_url }}") format("truetype");
+}

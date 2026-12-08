@@ -2,6 +2,11 @@
 layout: default
 ---
 
+{% if page.role == "principal-investigator" %}
+<h1>{{ page.name }}</h1>
+{% include member-tabs.html active="pi" %}
+{% endif %}
+
 {% capture floatcontent %}
 
 {% include portrait.html lookup=page.slug %}

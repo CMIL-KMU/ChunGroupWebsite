@@ -12,6 +12,9 @@
 {% endcomment %}
 
 {% assign team = site.members | where_exp: "m", "m.group == 'team'" %}
+{% if include.exclude_pi %}
+  {% assign team = team | where_exp: "m", "m.role != 'principal-investigator'" %}
+{% endif %}
 {% assign role_order = "principal-investigator,postdoc,grad,undergrad" | split: "," %}
 {% assign ordered = "" | split: "" %}
 
@@ -36,8 +39,9 @@
 {% endfor %}
 
 {% if ordered.size > 0 %}
-  <div class="list-grid" data-component="portrait">
+  <div class="member-grid">
     {% for m in ordered %}
+      <div class="member-card">
       {%
         include portrait.html
         name=m.name
@@ -49,6 +53,18 @@
         url=m.url
         style=m.style
       %}
+      {% if m.links.size > 0 %}
+        <div class="member-links" aria-label="Links for {{ m.name | xml_escape }}">
+          {% for link in m.links %}
+            {% assign link_type = link[0] %}
+            {% assign link_value = link[1] %}
+            {% assign link_label = site.data.types[link_type].tooltip | default: link_type %}
+            {% capture member_link_label %}{{ m.name }} — {{ link_label }}{% endcapture %}
+            {% include button.html type=link_type link=link_value style="icon" tooltip=member_link_label %}
+          {% endfor %}
+        </div>
+      {% endif %}
+      </div>
     {% endfor %}
   </div>
 {% endif %}

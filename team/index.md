@@ -5,13 +5,13 @@ nav:
   tooltip: About our team
 ---
 
-# {% include icon.html icon="fa-solid fa-users" %}{% include t.html key="team.heading" %}
+# {% include t.html key="team.heading" %}
 
-{% include member-list.html %}
+Current members of the Chun research group.
 
-## {% include t.html key="team.alumni" %}
+{% include member-tabs.html active="team" %}
 
-{% include alumni-list.html %}
+{% include member-list.html exclude_pi=true %}
 
 {% include section.html %}
 

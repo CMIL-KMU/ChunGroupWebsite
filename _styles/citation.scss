@@ -110,9 +110,15 @@ $wrap: 800px;
 }
 
 .citation-publisher {
-    text-transform: capitalize;
+    text-transform: none;
     font-weight: var(--bold, bold);
     color: var(--primary);
+}
+
+.publication-journal {
+    color: var(--primary);
+    font-style: italic;
+    text-transform: none;
 }
 
 .citation-description {

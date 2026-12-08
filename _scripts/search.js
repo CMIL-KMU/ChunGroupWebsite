@@ -5,7 +5,7 @@
 */
 {
   // elements to filter
-  const elementSelector = ".card, .citation, .post-excerpt";
+  const elementSelector = ":is(.card, .citation, .post-excerpt):not([data-slider-clone] *)";
   // search box element
   const searchBoxSelector = ".search-box";
   // results info box element
