@@ -44,54 +44,6 @@ warnings = []
 output_file = "_data/citations.yaml"
 
 
-def normalize_title(title):
-    """
-    normalize title for comparison (lowercase, alphanumeric only, collapse spaces)
-    """
-    if not title:
-        return ""
-    # remove HTML tags (e.g. <sub>, <i>)
-    title = re.sub(r"<[^>]*>", "", title)
-    # remove non-alphanumeric characters, convert to lowercase, and collapse whitespace
-    title = re.sub(r"[^a-zA-Z0-9]", " ", title.lower())
-    return " ".join(title.split())
-
-
-def is_duplicate_title(t1, t2):
-    """
-    Check if two titles are duplicates, accounting for HTML tags and potential ellipsis truncation.
-    """
-    if not t1 or not t2:
-        return False
-        
-    t1_clean = re.sub(r"<[^>]*>", "", t1).strip()
-    t2_clean = re.sub(r"<[^>]*>", "", t2).strip()
-    
-    has_ellipsis1 = t1_clean.endswith("…") or t1_clean.endswith("...")
-    has_ellipsis2 = t2_clean.endswith("…") or t2_clean.endswith("...")
-    
-    if has_ellipsis1:
-        t1_clean = t1_clean.rstrip(".… ")
-    if has_ellipsis2:
-        t2_clean = t2_clean.rstrip(".… ")
-        
-    norm1 = normalize_title(t1_clean)
-    norm2 = normalize_title(t2_clean)
-    
-    if not norm1 or not norm2:
-        return False
-        
-    if norm1 == norm2:
-        return True
-        
-    if has_ellipsis1 and norm2.startswith(norm1):
-        return True
-    if has_ellipsis2 and norm1.startswith(norm2):
-        return True
-        
-    return False
-
-
 PLUGIN_PRIORITY = {
     "sources.py": 4,
     "pubmed.py": 3,
@@ -277,8 +229,11 @@ for index, source in enumerate(sources):
     # source id
     _id = get_safe(source, "id", "").strip()
 
-    # manubot doesn't work without an id
-    if _id:
+    # Scholar's local IDs are not supported by Manubot. This also applies
+    # after sources.yaml has attached tags and changed the plugin attribution.
+    if has_scholar_metadata(source):
+        log("Using citation metadata from Google Scholar", indent=1)
+    elif _id:
         log("Using Manubot to generate citation", indent=1)
 
         try:
@@ -496,9 +451,8 @@ if len(errors):
     for error in errors:
         log(error, indent=1, level="ERROR")
     log()
-    # non-fatal errors (like plugin failures due to missing keys) shouldn't block the whole process
-    # we exit with 0 to allow the rest of the workflow (like git commit) to proceed
-    exit(0)
+    # A compilation that aborted its save must not report a successful refresh.
+    exit(1)
 
 else:
     log("All done!", level="SUCCESS")

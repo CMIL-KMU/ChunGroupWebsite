@@ -26,6 +26,9 @@ jobs:
 
       - name: Checkout branch contents
         uses: actions/checkout@v6
+        with:
+          # Citation sync may have committed newer data since this run started.
+          ref: ${{ github.ref }}
 
       - name: Install Ruby packages
         uses: ruby/setup-ruby@v1

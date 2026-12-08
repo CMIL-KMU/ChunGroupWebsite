@@ -71,14 +71,14 @@
       record, so several are visible at once without paging through a slider.
       A post with `show_day: false` shows year-month only.
     {%- endcomment -%}
-    {% assign honors_posts = sorted_posts | where_exp: "post", "post.tags contains 'achievements'" | limit: 5 %}
+    {% assign honors_posts = sorted_posts | where_exp: "post", "post.tags contains 'achievements'" %}
     {% if honors_posts.size > 0 %}
       <ul class="home-highlight-list">
-        {% for post in honors_posts %}
+        {% for post in honors_posts limit: 4 %}
           {% if post.show_day == false %}
-            {% assign item_date = post.date | date: "%Y-%m" %}
+            {% assign item_date = post.date | date: "%B %Y" %}
           {% else %}
-            {% assign item_date = post.date | date: "%Y-%m-%d" %}
+            {% assign item_date = post.date | date: "%B %d, %Y" %}
           {% endif %}
           <li>
             <a href="{{ post.url | relative_url | uri_escape }}">{% include t.html en=post.title ko=post.title_ko %}</a>

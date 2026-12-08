@@ -92,6 +92,18 @@ member:
     ko: 현재
 
 publications:
+  all:
+    en: All publications
+    ko: 전체 논문
+  year:
+    en: Year
+    ko: 연도
+  all_years:
+    en: All years
+    ko: 전체 연도
+  empty:
+    en: No publications in this selection.
+    ko: 선택한 조건에 해당하는 논문이 없습니다.
   heading:
     en: Publications
     ko: 논문

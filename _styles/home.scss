@@ -153,8 +153,12 @@
 
 .home-news-grid {
   max-width: 850px;
-  margin: 16px auto 0;
-  gap: 28px;
+  margin: 12px auto 0;
+  gap: 24px;
+
+  .post-excerpt-image {
+    height: 160px;
+  }
 }
 
 // Honors & achievements: title + date rows separated by hairlines.

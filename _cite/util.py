@@ -4,6 +4,7 @@ utility functions for cite process and plugins
 
 import subprocess
 import json
+import re
 import yaml
 from yaml.loader import SafeLoader
 from pathlib import Path
@@ -188,6 +189,70 @@ def save_data(path, data):
             file.write(f"{note}\n\n{data}")
     except Exception:
         raise Exception("Can't write to file")
+
+
+def normalize_title(title):
+    """
+    normalize title for comparison (lowercase, alphanumeric only, collapse spaces)
+    """
+    if not title:
+        return ""
+    # remove HTML tags (e.g. <sub>, <i>)
+    title = re.sub(r"<[^>]*>", "", title)
+    # remove non-alphanumeric characters, convert to lowercase, and collapse whitespace
+    title = re.sub(r"[^a-zA-Z0-9]", " ", title.lower())
+    return " ".join(title.split())
+
+
+def is_duplicate_title(t1, t2):
+    """
+    Check if two titles are duplicates, accounting for HTML tags and potential ellipsis truncation.
+    """
+    if not t1 or not t2:
+        return False
+
+    t1_clean = re.sub(r"<[^>]*>", "", t1).strip()
+    t2_clean = re.sub(r"<[^>]*>", "", t2).strip()
+
+    has_ellipsis1 = t1_clean.endswith("…") or t1_clean.endswith("...")
+    has_ellipsis2 = t2_clean.endswith("…") or t2_clean.endswith("...")
+
+    if has_ellipsis1:
+        t1_clean = t1_clean.rstrip(".… ")
+    if has_ellipsis2:
+        t2_clean = t2_clean.rstrip(".… ")
+
+    norm1 = normalize_title(t1_clean)
+    norm2 = normalize_title(t2_clean)
+
+    # Publisher HTML can insert line breaks around chemical subscripts.
+    # Scholar removes that markup and joins the formula back together.
+    if re.search(r"</?(?:sub|sup)\b", t1 + t2, re.IGNORECASE):
+        norm1 = norm1.replace(" ", "")
+        norm2 = norm2.replace(" ", "")
+
+    if not norm1 or not norm2:
+        return False
+
+    if norm1 == norm2:
+        return True
+
+    if has_ellipsis1 and norm2.startswith(norm1):
+        return True
+    if has_ellipsis2 and norm1.startswith(norm2):
+        return True
+
+    return False
+
+
+def has_scholar_metadata(source):
+    """Scholar IDs are not resolvable by Manubot, including curated merges."""
+    profile = source.get("gsid")
+    return bool(
+        profile
+        and str(source.get("id", "")).startswith(f"{profile}:")
+        and all(source.get(field) for field in ("title", "authors", "publisher", "link"))
+    )
 
 
 @log_cache

@@ -4,80 +4,62 @@ title_ko: 논문
 nav:
   order: 3
   tooltip: Published works
+search: false
+selected_publications:
+  - doi:10.48550/arXiv.2605.24002
+  - doi:10.48550/arXiv.2411.17839
+  - doi:10.1021/acs.jctc.5c00090
+  - doi:10.1038/s41524-024-01432-1
+  - doi:10.1016/j.checat.2021.06.001
 ---
 
 # {% include icon.html icon="fa-solid fa-book-open" %} {% include t.html key="publications.heading" %}
 
-{% include search-box.html %}
+{% assign publications = site.data.citations | sort: "date" | reverse %}
+{% assign publication_years = publications | group_by_exp: "publication", "publication.date | date: '%Y'" | sort: "name" | reverse %}
 
-{% assign all_citation_tags = "" | split: "," %}
-{% for citation in site.data.citations %}
-  {% if citation.tags %}
-    {% assign all_citation_tags = all_citation_tags | concat: citation.tags %}
-  {% endif %}
-{% endfor %}
-{% assign unique_citation_tags = all_citation_tags | uniq | compact | sort %}
-
-{% include tags.html tags=unique_citation_tags %}
-
-## {% include t.html key="publications.selected" %}
-
-{% include citation.html lookup="doi:10.48550/arXiv.2605.24002" style="rich" %}
-
-
-{% include citation.html lookup="doi:10.48550/arXiv.2411.17839" style="rich" %}
-
-{% include citation.html lookup="doi:10.1021/acs.jctc.5c00090" style="rich" %}
-
-{% include citation.html lookup="doi:10.1038/s41524-024-01432-1" style="rich" %}
-
-{% include citation.html lookup="doi:10.1016/j.checat.2021.06.001" style="rich" %}
-
-{% include section.html %}
-
-
-{% include search-info.html %}
-
-<div class="publications-header">
-  <div class="publication-tabs">
-    <button id="tab-papers" class="tab-btn active" onclick="switchPubTab('papers')">{% include t.html key="publications.tab_papers" %}</button>
-    <button id="tab-patents" class="tab-btn" onclick="switchPubTab('patents')">{% include t.html key="publications.tab_patents" %}</button>
-    <a href="https://scholar.google.com/citations?hl=ko&user=ZrnibVwAAAAJ" class="scholar-tab-btn" target="_blank" rel="noopener">
-      <i class="fa-brands fa-google"></i> Google Scholar
+<div class="publications-browser" data-view="all">
+  <div class="publications-toolbar">
+    <div class="publication-tabs" role="group" aria-label="Publication category">
+      <button type="button" class="publication-filter active" data-publication-view="all" aria-pressed="true" aria-controls="publication-results">{% include t.html key="publications.all" %}</button>
+      <button type="button" class="publication-filter" data-publication-view="selected" aria-pressed="false" aria-controls="publication-results">{% include t.html key="publications.selected" %}</button>
+      <button type="button" class="publication-filter" data-publication-view="patents" aria-pressed="false" aria-controls="publication-results">{% include t.html key="publications.tab_patents" %}</button>
+    </div>
+    <a href="https://scholar.google.com/citations?hl=en&user=ZrnibVwAAAAJ&sortby=pubdate" class="publication-scholar-link" target="_blank" rel="noopener">
+      {% include icon.html icon="fa-brands fa-google" %} Google Scholar {% include icon.html icon="fa-solid fa-arrow-up-right-from-square" %}
     </a>
   </div>
-  <div class="publications-legend">
-    <span class="legend-item"><i class="fa-solid fa-book-open"></i> {% include t.html key="publications.legend_paper" %}</span>
-    <span class="legend-item"><i class="fa-regular fa-eye"></i> {% include t.html key="publications.legend_preprint" %}</span>
-    <span class="legend-item"><i class="fa-solid fa-file-signature"></i> {% include t.html key="publications.legend_patent" %}</span>
+
+  <div class="publication-years" role="group" aria-label="Publication year">
+    <span class="publication-years-label">{% include t.html key="publications.year" %}</span>
+    <button type="button" class="publication-year active" data-publication-year="all" aria-pressed="true" aria-controls="publication-results">{% include t.html key="publications.all_years" %}</button>
+    {% for year in publication_years %}
+      <button type="button" class="publication-year" data-publication-year="{{ year.name }}" aria-pressed="false" aria-controls="publication-results">{{ year.name }}</button>
+    {% endfor %}
   </div>
-</div>
 
-<div id="papers-list">
-  {% include list.html data="citations" component="citation" filter="type != 'patent'" %}
+  <p class="publication-result-count" role="status" aria-live="polite" aria-atomic="true"></p>
+  <div id="publication-results">
+    {% assign publication_number = publications.size %}
+    {% for year in publication_years %}
+      <div class="publication-year-group" data-year="{{ year.name }}">
+        <h2 class="publication-year-heading">{{ year.name }}</h2>
+        {% for publication in year.items %}
+          {% assign is_selected = false %}
+          {% if page.selected_publications contains publication.id %}
+            {% assign is_selected = true %}
+          {% endif %}
+          <div class="publication-entry" data-year="{{ year.name }}" data-type="{{ publication.type | default: 'paper' }}" data-selected="{{ is_selected }}">
+            {% if is_selected %}
+              {% include citation.html lookup=publication.id number=publication_number style="rich" hide_tags=true %}
+            {% else %}
+              {% include citation.html lookup=publication.id number=publication_number hide_tags=true %}
+            {% endif %}
+          </div>
+          {% assign publication_number = publication_number | minus: 1 %}
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+  <p class="publication-empty" hidden>{% include t.html key="publications.empty" %}</p>
 </div>
-
-<div id="patents-list" style="display: none;">
-  {% include list.html data="citations" component="citation" filter="type == 'patent'" %}
-</div>
-
-<script>
-  function switchPubTab(tab) {
-    const papersList = document.getElementById('papers-list');
-    const patentsList = document.getElementById('patents-list');
-    const tabPapers = document.getElementById('tab-papers');
-    const tabPatents = document.getElementById('tab-patents');
-    
-    if (tab === 'papers') {
-      papersList.style.display = 'block';
-      patentsList.style.display = 'none';
-      tabPapers.classList.add('active');
-      tabPatents.classList.remove('active');
-    } else {
-      papersList.style.display = 'none';
-      patentsList.style.display = 'block';
-      tabPapers.classList.remove('active');
-      tabPatents.classList.add('active');
-    }
-  }
-</script>

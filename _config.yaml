@@ -64,6 +64,7 @@ include:
 
 # force jekyll to exclude certain files/folders
 exclude:
+  - tests
   - README.md
   - LICENSE.md
   - CITATION.cff

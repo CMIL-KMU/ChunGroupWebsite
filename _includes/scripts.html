@@ -6,5 +6,7 @@
 <!-- include all js in scripts folder -->
 {% assign scripts = site.static_files | where_exp: "file", "file.path contains '/_scripts'" %}
 {% for script in scripts %}
-  <script src="{{ script.path | relative_url }}"></script>
+  {% unless page.search == false and script.path == '/_scripts/search.js' %}
+    <script src="{{ script.path | relative_url }}"></script>
+  {% endunless %}
 {% endfor %}

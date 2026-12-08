@@ -1,3 +1,8 @@
+- id: doi:10.1002/adfm.78191
+  tags:
+    - machine learning
+    - energy materials
+    - catalysis
 - id: doi:10.1038/s41524-024-01432-1
   image: images/publications/2024_npj_comp_hj.png
   tags:
