@@ -9,6 +9,20 @@
 {% assign navigation_pages = site.pages | where_exp: "item", "item.nav" | sort: "nav.order" %}
 {% for nav_item in navigation_pages %}
   {% assign item_section = nav_item.dir | split: "/" | last %}
+  {% if item_section == "team" %}
+    {% assign principal_investigator = site.members | where: "role", "principal-investigator" | first %}
+    <div class="nav-team">
+      <a class="nav-team-link" href="{{ nav_item.dir | relative_url }}"{% if current_section == 'team' %} aria-current="{% if page.url == nav_item.url %}page{% else %}location{% endif %}"{% endif %}>{{ nav_item.title | xml_escape }}</a>
+      <button type="button" class="nav-team-toggle" aria-label="Team pages" aria-expanded="false" aria-controls="team-submenu-{{ include.menu_id | default: 'main' }}"{% if current_section == 'team' %} data-current="true"{% endif %}><span class="nav-team-toggle-label">{{ nav_item.title | xml_escape }}</span></button>
+      <div class="nav-submenu" id="team-submenu-{{ include.menu_id | default: 'main' }}">
+        {% if principal_investigator %}
+          <a href="{{ principal_investigator.url | relative_url }}"{% if page.url == principal_investigator.url %} aria-current="page"{% endif %}>PI</a>
+        {% endif %}
+        <a href="{{ '/team/' | relative_url }}"{% if page.url == nav_item.url %} aria-current="page"{% endif %}>Team</a>
+        <a href="{{ '/alumni/' | relative_url }}"{% if page.url == '/alumni/' %} aria-current="page"{% endif %}>Alumni</a>
+      </div>
+    </div>
+  {% else %}
   <a
     href="{{ nav_item.dir | relative_url | uri_escape }}"
     {% if page.url == nav_item.url %}
@@ -17,4 +31,5 @@
       aria-current="location"
     {% endif %}
   >{% include t.html en=nav_item.title %}</a>
+  {% endif %}
 {% endfor %}

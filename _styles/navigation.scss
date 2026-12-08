@@ -2,13 +2,122 @@
 ---
 
 header nav > a[aria-current],
-.mini-nav nav > a[aria-current] {
+.mini-nav nav > a[aria-current],
+.nav-team-link[aria-current] {
   color: var(--primary);
   font-weight: 700;
   text-decoration: underline;
   text-decoration-color: currentColor;
   text-decoration-thickness: 2px;
   text-underline-offset: 8px;
+}
+
+.nav-team {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-team-link { padding: 5px; white-space: nowrap; }
+.nav-team-link:hover { color: var(--primary); }
+.nav-team-toggle-label { display: none; }
+
+.nav-team-toggle {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 28px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  &::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  &[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+  &:hover { color: var(--primary); background: var(--secondary); }
+  &:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+}
+
+header .nav-submenu,
+.mini-nav .nav-submenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 12;
+  display: none;
+  flex-direction: column;
+  min-width: 160px;
+  padding: 6px;
+  border: 1px solid var(--light-gray);
+  border-radius: 8px;
+  background: var(--background);
+  box-shadow: 0 8px 24px #0003;
+
+  // Bridge the small visual gap so moving the pointer into the panel keeps it open.
+  &::before { content: ""; position: absolute; inset-inline: 0; top: -8px; height: 8px; }
+
+  a {
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: var(--small);
+    line-height: 1.5;
+    text-align: left;
+    white-space: nowrap;
+
+    &:hover, &[aria-current] { color: var(--primary); background: var(--secondary); }
+    &[aria-current] { font-weight: 700; }
+    &:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+  }
+}
+
+.nav-team.is-open > .nav-submenu { display: flex; }
+
+@media (max-width: 700px) {
+  header .nav-team,
+  .mini-nav .nav-team {
+    justify-content: flex-end;
+    .nav-team-link { display: none; }
+    .nav-team-toggle {
+      width: auto;
+      min-height: 44px;
+      gap: 8px;
+      padding: 5px;
+      font: inherit;
+      .nav-team-toggle-label { display: inline; }
+      &[data-current="true"] {
+        color: var(--primary);
+        font-weight: 700;
+        .nav-team-toggle-label {
+          text-decoration: underline;
+          text-decoration-thickness: 2px;
+          text-underline-offset: 8px;
+        }
+      }
+    }
+    .nav-submenu {
+      position: static;
+      flex-basis: 100%;
+      margin: 4px 0 0;
+      padding: 0 0 0 12px;
+      border: 0;
+      border-left: 1px solid var(--light-gray);
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      &::before { display: none; }
+    }
+  }
+  header[data-big] .nav-toggle { align-self: flex-end; }
 }
 
 // The lab name is the Home link, including in the compact menu after scrolling.

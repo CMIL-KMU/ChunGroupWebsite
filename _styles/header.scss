@@ -124,7 +124,7 @@ nav > a:hover {
   color: var(--primary);
 }
 
-header:not([data-big]) {
+header {
   @media (max-width: $collapse) {
     justify-content: flex-end;
 

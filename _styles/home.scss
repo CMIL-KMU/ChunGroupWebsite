@@ -76,7 +76,8 @@
   }
 
   .citation-image {
-    background: var(--background-alt);
+    // Match the white canvas of publication figures in either color theme.
+    background: #fff;
     border: 0;
   }
 
@@ -85,7 +86,7 @@
   }
 
   .citation-text {
-    background: var(--background);
+    background: var(--background-alt);
   }
 
   .citation-content-wrapper {
