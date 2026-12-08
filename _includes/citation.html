@@ -50,6 +50,7 @@
           {{ citation.title | default: "[no title info]" }}
         </a>
 
+        {% unless include.hide_authors %}
         <div
           class="citation-authors"
           {% if citation.authors.size > 10 %}
@@ -68,6 +69,7 @@
             | default: "[no author info]"
           }}
         </div>
+        {% endunless %}
 
         <div class="citation-details">
           <span class="citation-publisher">

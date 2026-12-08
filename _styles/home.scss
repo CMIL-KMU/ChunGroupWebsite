@@ -63,12 +63,19 @@
 }
 
 #research-slider {
+  .citation-content-wrapper {
+    justify-content: center;
+  }
+
+  .citation-title {
+    flex: initial;
+  }
+
   .citation-title,
   .citation-authors,
   .citation-details,
   .citation-description {
-    text-align: justify;
-    text-justify: inter-word;
+    text-align: left;
   }
 }
 
@@ -193,18 +200,24 @@
   }
 }
 
-// Honors & achievements: title + date rows separated by hairlines.
-// The 8px top padding lines the first rule up with the top of the lab-life
-// card beside it (cols.scss zeroes a column's first-child margin, so this
-// has to be padding).
+// Align the list with the card, whose outer margin is also 8px.
+.home-news-grid > div > .home-highlight-list {
+  margin-top: 8px !important;
+  margin-bottom: 8px !important;
+}
+
+// Honors & achievements: compact title + date rows separated by hairlines.
 .home-highlight-list {
+  display: flex;
+  flex-direction: column;
   list-style: none !important;
   margin: 0 !important;
-  padding: 8px 0 0 !important;
+  padding: 0 !important;
 
   li {
+    flex: 1;
     margin: 0;
-    padding: 14px 0;
+    padding: 9px 0;
     border-top: 1px solid var(--light-gray);
     text-align: left;
 
@@ -217,7 +230,7 @@
     display: block;
     font-size: var(--medium);
     font-weight: var(--bold);
-    line-height: 1.5;
+    line-height: 1.4;
     color: var(--text);
     text-decoration: none;
 
@@ -273,6 +286,7 @@
 .slider-container {
   display: flex;
   overflow-x: auto;
+  overflow-y: hidden;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
@@ -302,8 +316,8 @@
   background: var(--background-alt);
   color: var(--text);
   border: 1px solid var(--light-gray);
-  width: 40px;
-  height: 40px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -311,7 +325,7 @@
   cursor: pointer;
   box-shadow: var(--shadow);
   transition: all var(--transition);
-  font-size: 16px;
+  font-size: 12px;
   line-height: 1;
 
   &:hover {

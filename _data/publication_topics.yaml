@@ -1,5 +1,5 @@
 # Fixed topic vocabulary shared by the citation compiler and publication filters.
-# New publications are classified within these seven topics; no new tags are created.
+# New publications are classified within these five topics; no new tags are created.
 # Recognized tags in sources.yaml take priority over automatic keyword matching.
 - id: machine-learning
   tag: machine learning
@@ -26,32 +26,18 @@
     - 'water splitting|water oxidation'
     - 'hydrogen evolution|oxygen reduction|oxygen evolution'
     - 'electrocatal'
-- id: catalysis
-  tag: catalysis
-  en: Catalysis
-  ko: 촉매
-  keywords:
-    - 'cataly|catalyst|electrocatal|nanozym'
-    - 'water splitting|water oxidation'
-    - 'hydrogen evolution|oxygen reduction|oxygen evolution'
-- id: methods
-  tag: methods
-  en: Computational methods
-  ko: 계산 방법론
-  keywords:
-    - '\bmethods?\b|\bframeworks?\b'
-    - 'simulation|molecular dynamics|interatomic potentials?'
-    - 'tomography|atomic structure determination'
-    - 'computational|first principles|thermodynamic'
 - id: phenomena
   tag: phenomena
   en: Structure & dynamics
   ko: 구조 및 동역학
+  fallback: true
   keywords:
     - 'vacanc|short range order'
     - 'diffus|kinetic|growth'
     - 'phase transition|structural dynamics'
     - 'nanocrystal|alloy'
+    - 'simulation|molecular dynamics|interatomic potentials?'
+    - 'tomography|atomic structure determination|thermodynamic'
 - id: electronic-materials
   tag: electronic materials
   en: Electronic materials

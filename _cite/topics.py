@@ -14,8 +14,8 @@ def load_topics(path=Path("_data/publication_topics.yaml")):
     tags = [topic["tag"] for topic in topics]
     if len(set(ids)) != len(ids) or len(set(tags)) != len(tags):
         raise ValueError("Publication topic IDs and tags must be unique")
-    if "methods" not in tags:
-        raise ValueError("The methods topic is required as a classification fallback")
+    if sum(bool(topic.get("fallback")) for topic in topics) != 1:
+        raise ValueError("Exactly one topic must be the classification fallback")
     for topic in topics:
         if topic["id"] != topic["tag"].replace(" ", "-"):
             raise ValueError("Topic IDs must match their hyphenated tags")
@@ -49,4 +49,6 @@ def assign_topics(citation, topics):
     # At most three relevant topics per automatically classified publication.
     ranked.sort(key=lambda item: (-item[0], item[1]))
     selected = {tag for _, _, tag in ranked[:3]}
-    return [topic["tag"] for topic in topics if topic["tag"] in selected] or ["methods"]
+    return [topic["tag"] for topic in topics if topic["tag"] in selected] or [
+        next(topic["tag"] for topic in topics if topic.get("fallback"))
+    ]

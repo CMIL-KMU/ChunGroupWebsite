@@ -20,11 +20,11 @@ class PublicationTopicTests(unittest.TestCase):
 
     def test_source_tags_are_preserved_and_normalized(self):
         paper = {"title": "A catalyst", "tags": ["Machine-Learning", "methods", "methods"]}
-        self.assertEqual(assign_topics(paper, self.topics), ["machine learning", "methods"])
+        self.assertEqual(assign_topics(paper, self.topics), ["machine learning"])
 
     def test_new_electrocatalysis_paper_gets_existing_topics(self):
         paper = {"title": "Machine-learning design of electrocatalysts for water splitting"}
-        self.assertEqual(assign_topics(paper, self.topics), ["machine learning", "energy materials", "catalysis"])
+        self.assertEqual(assign_topics(paper, self.topics), ["machine learning", "energy materials"])
 
     def test_vacancy_paper_is_classified_without_manual_tags(self):
         paper = {"title": "Thermal Equilibrium Vacancy Concentration in an Alloy with Chemical Short-Range Order"}
@@ -32,7 +32,12 @@ class PublicationTopicTests(unittest.TestCase):
 
     def test_unknown_tags_do_not_expand_vocabulary(self):
         paper = {"title": "A novel approach", "tags": ["brand-new-topic"]}
-        self.assertEqual(assign_topics(paper, self.topics), ["methods"])
+        self.assertEqual(assign_topics(paper, self.topics), ["phenomena"])
+
+    def test_removed_topics_are_reclassified(self):
+        paper = {"title": "Electrocatalysts for water splitting", "tags": ["catalysis", "methods"]}
+        self.assertEqual(assign_topics(paper, self.topics), ["energy materials"])
+        self.assertTrue({"catalysis", "methods"}.isdisjoint(self.allowed))
 
     def test_description_is_used_when_title_is_generic(self):
         paper = {"title": "A new material", "description": "Adsorption of toxic chemicals for environmental remediation."}

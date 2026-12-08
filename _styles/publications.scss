@@ -157,6 +157,10 @@
 
 @media (max-width: 600px) {
   .publications-browser {
+    .publication-topics {
+      display: none;
+    }
+
     .publication-filter {
       font-size: var(--small);
       padding: 8px 10px;

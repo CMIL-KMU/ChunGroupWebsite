@@ -12,4 +12,11 @@ nav:
 
 {% include search-info.html %}
 
-{% include list.html data="posts" component="post-excerpt" %}
+<p class="news-page-status" role="status" aria-live="polite"></p>
+<div class="news-list" data-page-size="10">
+  {% assign news_posts = site.posts | sort: 'date' | reverse %}
+  {% for post in news_posts %}
+    {% include post-excerpt.html lookup=post.slug %}
+  {% endfor %}
+</div>
+<nav class="news-pagination" aria-label="News pages" hidden></nav>

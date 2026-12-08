@@ -54,7 +54,7 @@
     // check if text content exists in element
     const hasText = (string) =>
       (
-        element.innerText +
+        element.textContent +
         getAttr(element, "tooltip") +
         getAttr(element, "search")
       )
@@ -62,7 +62,7 @@
         .includes(string);
     // check if text matches a tag in element
     const hasTag = (string) =>
-      tagElements.some((tag) => normalizeTag(tag.innerText) === string);
+      tagElements.some((tag) => normalizeTag(tag.textContent) === string);
 
     // match logic
     return (
@@ -80,16 +80,68 @@
     let x = 0;
     let n = elements.length;
     let tags = parts.tags;
+    const matched = [];
 
     // filter elements
     for (const element of elements) {
       if (elementMatches(element, parts)) {
         element.style.display = "";
         x++;
+        matched.push(element);
       } else element.style.display = "none";
     }
 
-    return [x, n, tags];
+    return [x, n, tags, matched];
+  };
+
+  // News paginates the filtered results, so search still includes every post.
+  const paginateNews = (matched, query) => {
+    const list = document.querySelector('.news-list[data-page-size]');
+    if (!list) return;
+    const nav = document.querySelector('.news-pagination');
+    const status = document.querySelector('.news-page-status');
+    const posts = matched.filter(element => list.contains(element));
+    const size = Number(list.dataset.pageSize);
+    const pages = Math.max(1, Math.ceil(posts.length / size));
+    const url = new URL(location.href);
+    const requested = Number(url.searchParams.get('page'));
+    const page = Math.min(pages, Number.isInteger(requested) && requested > 0 ? requested : 1);
+    if (url.searchParams.has('page') && String(page) !== url.searchParams.get('page')) {
+      page === 1 ? url.searchParams.delete('page') : url.searchParams.set('page', page);
+      history.replaceState(null, '', url);
+    }
+    const visible = new Set(posts.slice((page - 1) * size, page * size));
+    list.querySelectorAll('.post-excerpt').forEach(post => {
+      post.closest('.post-excerpt-container').hidden = !visible.has(post);
+    });
+    const ko = document.documentElement.dataset.lang === 'ko';
+    const first = posts.length ? (page - 1) * size + 1 : 0;
+    const last = Math.min(page * size, posts.length);
+    status.textContent = ko ? `전체 ${posts.length}건 · ${first}–${last}` : `${first}–${last} of ${posts.length} news items`;
+    nav.replaceChildren();
+    nav.hidden = pages <= 1;
+    nav.setAttribute('aria-label', ko ? '소식 페이지' : 'News pages');
+    const addLink = (label, target, current = false) => {
+      const link = document.createElement('a');
+      const destination = new URL(location.href);
+      target === 1 ? destination.searchParams.delete('page') : destination.searchParams.set('page', target);
+      link.href = destination.href;
+      link.textContent = label;
+      if (current) link.setAttribute('aria-current', 'page');
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        history.pushState(null, '', destination);
+        runSearch(query);
+        list.scrollIntoView({block: 'start'});
+        // Re-rendering replaces the links: keep keyboard focus on the new page.
+        nav.querySelector('[aria-current="page"]')?.focus({preventScroll: true});
+      });
+      nav.append(link);
+    };
+    if (page > 1) addLink(ko ? '이전' : 'Previous', page - 1);
+    for (let number = 1; number <= pages; number++) addLink(String(number), number, number === page);
+    if (page < pages) addLink(ko ? '다음' : 'Next', page + 1);
   };
 
   // highlight search terms
@@ -169,7 +221,8 @@
   // run search with query
   const runSearch = (query = "") => {
     const parts = splitQuery(query);
-    const [x, n] = filterElements(parts);
+    const [x, n, tags, matched] = filterElements(parts);
+    paginateNews(matched, query);
     updateSearchBox(query);
     updateInfoBox(query, x, n);
     updateTags(query);
@@ -181,6 +234,7 @@
     const url = new URL(window.location);
     let params = new URLSearchParams(url.search);
     params.set("search", query);
+    params.delete("page");
     url.search = params.toString();
     window.history.replaceState(null, null, url);
   };
@@ -210,12 +264,13 @@
 
   // when user clears search box with button
   window.onSearchClear = () => {
-    runSearch();
     updateUrl();
+    runSearch();
   };
 
   // after page loads
   window.addEventListener("load", searchFromUrl);
+  window.addEventListener("popstate", searchFromUrl);
   // after tags load
   window.addEventListener("tagsfetched", searchFromUrl);
   // redraw the results line in the newly selected language

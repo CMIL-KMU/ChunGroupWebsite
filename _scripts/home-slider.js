@@ -40,20 +40,35 @@ document.addEventListener("DOMContentLoaded", () => {
     const wrapper = slider.closest(".slider-wrapper");
     if (!wrapper) return;
 
-    // Fit the visible card so a taller off-screen card does not leave a gap
-    // above the section's link. Re-measure after resizing or language changes.
+    // Give every card the same natural maximum height. Paging must not change
+    // the section height or create a nested vertical scroll area.
     const slides = Array.from(slider.children);
+    const cards = slides.map(slide => slide.querySelector('.citation, .post-excerpt'));
+    const highlights = slider.id === 'lab-life-slider'
+      ? document.querySelector('.home-highlight-list') : null;
     const updateHeight = () => {
       if (!slider.clientWidth || !slides.length) return;
-      const index = Math.max(0, Math.min(
-        slides.length - 1,
-        Math.round(slider.scrollLeft / slider.clientWidth)
-      ));
-      slider.style.height = `${slides[index].getBoundingClientRect().height}px`;
+      cards.forEach(card => card.style.height = '');
+      if (highlights) highlights.style.height = '';
+      let height = Math.max(...cards.map(card => card.getBoundingClientRect().height));
+      if (highlights && matchMedia('(min-width: 751px)').matches) {
+        height = Math.max(height, highlights.getBoundingClientRect().height);
+        highlights.style.height = `${height}px`;
+      }
+      cards.forEach(card => card.style.height = `${Math.ceil(height)}px`);
+      slider.style.height = `${Math.ceil(Math.max(...slides.map(slide => slide.getBoundingClientRect().height)))}px`;
     };
-    const resizeObserver = new ResizeObserver(updateHeight);
-    slides.forEach(slide => resizeObserver.observe(slide));
-    slider.addEventListener("scroll", updateHeight, { passive: true });
+    let lastWidth = 0;
+    const resizeObserver = new ResizeObserver(() => {
+      if (slider.clientWidth === lastWidth) return;
+      lastWidth = slider.clientWidth;
+      updateHeight();
+    });
+    resizeObserver.observe(slider);
+    window.addEventListener('resize', updateHeight);
+    window.addEventListener('langchange', updateHeight);
+    slider.querySelectorAll('img').forEach(image => image.addEventListener('load', updateHeight));
+    document.fonts.ready.then(updateHeight);
     updateHeight();
     
     const prevBtn = wrapper.querySelector(".slider-arrow.prev");

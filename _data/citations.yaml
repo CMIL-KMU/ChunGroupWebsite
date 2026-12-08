@@ -20,7 +20,6 @@
   tags:
   - machine learning
   - energy materials
-  - catalysis
 - id: ZrnibVwAAAAJ:bEWYMUwI8FkC
   title: Decoding structural complexity with machine learning to empower physical
     AI driven electrocatalyst design
@@ -38,7 +37,6 @@
   tags:
   - machine learning
   - energy materials
-  - catalysis
 - id: ZrnibVwAAAAJ:e5wmG9Sq2KIC
   title: Method for designing ternary catalyst using machine learning
   authors:
@@ -53,7 +51,6 @@
   file: sources.yaml
   tags:
   - machine learning
-  - methods
   type: patent
 - id: doi:10.1021/acscentsci.5c00547
   title: Accelerating and Enhancing Thermodynamic Simulations of Electrochemical Interfaces
@@ -77,7 +74,6 @@
   orcid: 0000-0003-0624-536X
   tags:
   - machine learning
-  - methods
 - id: doi:10.1073/pnas.2424950122
   title: Multiphasic size-dependent growth dynamics of nanoparticle ensembles
   authors:
@@ -133,7 +129,6 @@
   image: images/publications/2025_jctc.png
   tags:
   - machine learning
-  - methods
 - id: doi:10.1016/j.ensm.2025.104040
   title: Zeolitic imidazolate framework-derived bifunctional CoO-Mn3O4 heterostructure
     cathode enhancing oxygen reduction/evolution via dynamic O-vacancy formation and
@@ -162,7 +157,6 @@
   tags:
   - machine learning
   - energy materials
-  - catalysis
 - id: doi:10.1038/s41467-025-56476-8
   title: Time-resolved Brownian tomography of single nanocrystals in liquid during
     oxidative etching
@@ -215,7 +209,6 @@
   file: sources.yaml
   tags:
   - machine learning
-  - methods
   type: paper
 - id: ZrnibVwAAAAJ:HDshCWvjkbEC
   title: Method for predicting potential energy of multicomponent materials
@@ -231,7 +224,6 @@
   file: sources.yaml
   tags:
   - machine learning
-  - methods
   type: patent
 - id: doi:10.1021/acs.chemmater.4c01879
   title: Unveiling the Local Strain-Induced Structural Degradation Mechanisms in Li
@@ -272,7 +264,6 @@
   tags:
   - machine learning
   - energy materials
-  - catalysis
 - id: doi:10.1038/s41524-024-01273-y
   title: Towards atom-level understanding of metal oxide catalysts for the oxygen
     evolution reaction with machine learning
@@ -297,7 +288,6 @@
   tags:
   - machine learning
   - energy materials
-  - catalysis
 - id: doi:10.1016/j.bios.2023.115882
   title: Active site engineering of Zn-doped mesoporous ceria toward highly efficient
     organophosphorus hydrolase-mimicking nanozyme
@@ -319,7 +309,7 @@
   type: paper
   orcid: 0000-0003-0624-536X
   tags:
-  - catalysis
+  - phenomena
 - id: ZrnibVwAAAAJ:aqlVkmm33-oC
   title: "Design a multiphase interfaced Ge (GeOx)/T-Nb2O5\u2212 x/C anode with synergistic\
     \ high capacity and durability for Li-ion batteries"
@@ -414,7 +404,7 @@
   type: paper
   orcid: 0000-0003-0624-536X
   tags:
-  - methods
+  - phenomena
 - id: doi:10.1016/j.apcatb.2022.121504
   title: Tuning the electronic structure and inverse degree of inverse spinel ferrites
     by integrating samarium orthoferrite for efficient water oxidation
@@ -455,7 +445,7 @@
   type: paper
   orcid: 0000-0003-0624-536X
   tags:
-  - catalysis
+  - phenomena
 - id: doi:10.1021/acsnano.2c02324
   title: "Tuning the Site-to-Site Interaction in Ru\u2013M (M\_=\_Co, Fe, Ni) Diatomic\
     \ Electrocatalysts to Climb up the Volcano Plot of Oxygen Electroreduction"
@@ -477,7 +467,6 @@
   orcid: 0000-0003-0624-536X
   tags:
   - energy materials
-  - catalysis
 - id: doi:10.1016/j.apsusc.2022.152955
   title: 'Outstanding stability of Gd-doped UO2 against surface oxidation: First-principles
     study'
@@ -495,7 +484,7 @@
   type: paper
   orcid: 0000-0003-0624-536X
   tags:
-  - methods
+  - phenomena
 - id: doi:10.1016/j.apcatb.2021.120938
   title: Accelerated N2 reduction kinetics in hybrid interfaces of NbTiO4 and nitrogen-doped
     carbon nanorod via synergistic electronic coupling effect
@@ -514,7 +503,6 @@
   orcid: 0000-0003-0624-536X
   tags:
   - energy materials
-  - catalysis
 - id: doi:10.1002/cnma.202200057
   title: "3\u2010Dimensional Scanning of Entire Unit Cells in Single Nanoparticles."
   authors:
@@ -534,7 +522,7 @@
   type: paper
   orcid: 0000-0003-0624-536X
   tags:
-  - methods
+  - phenomena
 - id: doi:10.1038/s41586-021-04391-5
   title: Metastable hexagonal close-packed palladium hydride in liquid cell TEM
   authors:
@@ -606,7 +594,6 @@
   orcid: 0000-0003-0624-536X
   tags:
   - energy materials
-  - catalysis
 - id: ZrnibVwAAAAJ:k_IJM867U9cC
   title: Computational Design of Active Hybrid Interface Energy Materials from Scratch
     and Data Science
@@ -624,7 +611,6 @@
   tags:
   - machine learning
   - energy materials
-  - methods
 - id: doi:10.1016/j.checat.2021.06.001
   title: First-principle-data-integrated machine-learning approach for high-throughput
     searching of ternary electrocatalyst toward oxygen reduction reaction
@@ -648,7 +634,6 @@
   tags:
   - machine learning
   - energy materials
-  - catalysis
 - id: doi:10.1016/j.jallcom.2021.160007
   title: n-Type thermoelectric properties of a hexagonal SiGe polymorph superior to
     a cubic SiGe
@@ -733,7 +718,6 @@
   type: paper
   orcid: 0000-0003-0624-536X
   tags:
-  - methods
   - electronic materials
   - environmental materials
 - id: doi:10.1016/j.mtnano.2020.100099
@@ -835,7 +819,6 @@
   orcid: 0000-0003-0624-536X
   tags:
   - energy materials
-  - catalysis
 - id: doi:10.1016/j.jpowsour.2020.227998
   title: Ultrastable molybdenum disulfide-based electrocatalyst for hydrogen evolution
     in acidic media
@@ -860,7 +843,6 @@
   orcid: 0000-0003-0624-536X
   tags:
   - energy materials
-  - catalysis
 - id: doi:10.1016/j.apsusc.2019.144861
   title: "First-principles computational study of Ni/\u03B1-Al2O3 hybrid interface\
     \ reactions under extreme thermodynamic conditions"
@@ -879,7 +861,7 @@
   type: paper
   orcid: 0000-0003-0624-536X
   tags:
-  - methods
+  - phenomena
 - id: doi:10.1126/science.aax3233
   title: Critical differences in 3D atomic structure of individual ligand-protected
     nanocrystals in solution
@@ -969,7 +951,6 @@
   type: paper
   orcid: 0000-0003-0624-536X
   tags:
-  - methods
   - environmental materials
 - id: doi:10.1039/c8cp03801e
   title: First-principles database driven computational neural network approach to
@@ -992,7 +973,6 @@
   tags:
   - machine learning
   - energy materials
-  - catalysis
 - id: doi:10.1002/er.4064
   title: First principles computational studies of spontaneous reduction reaction
     of Eu(III) in eutectic LiCl-KCl molten salt
@@ -1011,7 +991,6 @@
   type: paper
   orcid: 0000-0003-0624-536X
   tags:
-  - methods
   - environmental materials
 - id: doi:10.1021/acs.jpcc.8b00721
   title: 'Universal Scaling Relationship To Screen an Efficient Metallic Adsorbent
@@ -1049,8 +1028,6 @@
   type: paper
   orcid: 0000-0003-0624-536X
   tags:
-  - catalysis
-  - methods
   - environmental materials
 - id: doi:10.1039/c6cp06483c
   title: First principles computational study on the adsorption mechanism of organic
@@ -1087,7 +1064,6 @@
   image: images/publications/2025_mfpt.png
   tags:
   - machine learning
-  - methods
   type: preprint
 - id: doi:10.1016/j.apsusc.2023.158424
   title: "Design a multiphase interfaced Ge(GeO )/T-Nb2O5\u2212/C anode with synergistic\
@@ -1155,7 +1131,6 @@
   image: images/publications/2026_agent_skill.png
   tags:
   - machine learning
-  - methods
   plugin: sources.py
   file: sources.yaml
   type: preprint
