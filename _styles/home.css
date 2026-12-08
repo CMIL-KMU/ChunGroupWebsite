@@ -2,10 +2,6 @@
   padding-top: 28px;
   padding-bottom: 28px;
 }
-.home-page > section > h1 {
-  margin: 0 0 20px;
-  font-size: var(--xl);
-}
 .home-page .slider-wrapper {
   margin: 8px auto;
 }
@@ -25,15 +21,43 @@
   font-size: var(--small);
 }
 
-.home-section-cta {
+.home-section-heading {
   display: flex;
-  justify-content: center;
-  margin: 8px auto 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 850px;
+  margin: 0 auto 16px;
 }
-.home-section-cta .button {
+.home-section-heading h2 {
+  min-width: 0;
   margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--xl);
+  text-align: left;
+}
+
+.home-section-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
   min-height: 40px;
   font-size: var(--medium);
+  font-weight: var(--semi-bold);
+  text-align: right;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  white-space: nowrap;
+}
+
+#research-slider .citation-title,
+#research-slider .citation-authors,
+#research-slider .citation-details,
+#research-slider .citation-description {
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .home-hero {
@@ -134,6 +158,10 @@
 .home-news-grid .post-excerpt-image {
   height: 160px;
 }
+.home-news-grid .post-excerpt-text {
+  gap: 10px;
+  padding: 14px 16px;
+}
 
 .home-highlight-list {
   list-style: none !important;
@@ -149,7 +177,7 @@
 .home-highlight-list li::marker {
   content: none;
 }
-.home-highlight-list a {
+.home-highlight-list > li > a {
   display: block;
   font-size: var(--medium);
   font-weight: var(--bold);
@@ -157,15 +185,34 @@
   color: var(--text);
   text-decoration: none;
 }
-.home-highlight-list a:hover {
+.home-highlight-list > li > a:hover {
   color: var(--primary);
 }
 .home-highlight-list time {
-  display: block;
-  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
   font-size: var(--small);
   color: var(--dark-gray);
   font-variant-numeric: tabular-nums;
+}
+.home-highlight-list .home-highlight-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 4px;
+}
+.home-highlight-list .tags {
+  justify-content: flex-start;
+  gap: 6px;
+  margin: 0;
+}
+.home-highlight-list .tag {
+  padding: 3px 8px;
+  font-size: var(--small);
+  line-height: 1.35;
 }
 
 .slider-wrapper {
@@ -233,6 +280,12 @@
 }
 
 @media (max-width: 600px) {
+  .home-section-heading {
+    gap: 12px;
+  }
+  .home-section-link {
+    font-size: var(--small);
+  }
   .home-page > section {
     padding-top: 20px;
     padding-bottom: 20px;

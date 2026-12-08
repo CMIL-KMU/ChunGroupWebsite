@@ -17,7 +17,8 @@
   gap: 8px;
 }
 .publications-browser .publication-filter,
-.publications-browser .publication-year {
+.publications-browser .publication-year,
+.publications-browser .publication-topic {
   border: 1px solid transparent;
   border-radius: var(--rounded);
   background: transparent;
@@ -29,17 +30,20 @@
   transition: background var(--transition), color var(--transition);
 }
 .publications-browser .publication-filter:hover,
-.publications-browser .publication-year:hover {
+.publications-browser .publication-year:hover,
+.publications-browser .publication-topic:hover {
   background: var(--background-alt);
   color: var(--primary);
 }
 .publications-browser .publication-filter:focus-visible,
-.publications-browser .publication-year:focus-visible {
+.publications-browser .publication-year:focus-visible,
+.publications-browser .publication-topic:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
 .publications-browser .publication-filter.active,
-.publications-browser .publication-year.active {
+.publications-browser .publication-year.active,
+.publications-browser .publication-topic.active {
   background: var(--secondary);
   border-color: var(--primary);
   color: var(--primary);
@@ -53,7 +57,8 @@
   text-decoration: none;
   min-height: 40px;
 }
-.publications-browser .publication-years {
+.publications-browser .publication-years,
+.publications-browser .publication-topics {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -61,7 +66,11 @@
   margin: 18px 0 8px;
   font-size: var(--small);
 }
-.publications-browser .publication-years-label {
+.publications-browser .publication-topics {
+  margin-top: 8px;
+}
+.publications-browser .publication-years-label,
+.publications-browser .publication-topics-label {
   margin-right: 8px;
   color: var(--gray);
 }
