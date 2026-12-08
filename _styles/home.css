@@ -1,3 +1,7 @@
+.home-page {
+  --featured-shadow: drop-shadow(0 8px 12px rgb(14 47 78 / 18%));
+  --raised-shadow: 0 14px 30px -8px rgb(14 47 78 / 25%), 0 3px 8px rgb(14 47 78 / 12%);
+}
 .home-page > section {
   padding-top: 28px;
   padding-bottom: 28px;
@@ -49,6 +53,15 @@
   white-space: nowrap;
 }
 
+#research-slider {
+  filter: var(--featured-shadow);
+}
+#research-slider .citation {
+  background: var(--background);
+  border: 1px solid var(--light-gray);
+  border-radius: 8px;
+  box-shadow: 0 2px 5px var(--overlay);
+}
 #research-slider .citation-content-wrapper {
   justify-content: center;
 }
@@ -108,9 +121,10 @@
 }
 
 .home-recruitment-banner {
-  background: var(--background-alt);
-  border-radius: var(--rounded);
-  box-shadow: var(--shadow);
+  background: var(--background);
+  border: 1px solid var(--light-gray);
+  border-radius: 8px;
+  box-shadow: var(--raised-shadow);
   padding: 24px;
   margin: 0 auto;
   max-width: 850px;
@@ -139,6 +153,11 @@
   margin-top: 12px;
   display: flex;
   justify-content: center;
+}
+
+[data-dark=true] .home-page {
+  --featured-shadow: drop-shadow(0 8px 14px rgb(0 0 0 / 42%));
+  --raised-shadow: 0 14px 30px -8px rgb(0 0 0 / 55%), 0 3px 8px rgb(0 0 0 / 30%);
 }
 
 .home-news-grid {
@@ -227,6 +246,7 @@
   max-width: 850px;
   margin: 20px auto;
   display: flex;
+  flex-direction: column;
   align-items: center;
 }
 
@@ -255,7 +275,7 @@
 
 .slider-arrow {
   position: absolute;
-  top: 50%;
+  top: calc(var(--slider-height, 100%) / 2);
   transform: translateY(-50%);
   z-index: 5;
   background: var(--background-alt);
@@ -286,6 +306,55 @@
   right: 15px;
 }
 
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+.slider-dots button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.slider-dots button::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gray);
+  opacity: 0.45;
+  transition: background var(--transition), transform var(--transition);
+}
+.slider-dots button[aria-current=true]::before {
+  background: var(--primary);
+  opacity: 1;
+  transform: scale(1.35);
+}
+.slider-dots button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.slider-dots[hidden],
+.slider-arrow[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slider-container {
+    scroll-behavior: auto;
+  }
+  .slider-dots button::before {
+    transition: none;
+  }
+}
 @media (max-width: 750px) {
   .home-news-grid {
     grid-template-columns: 1fr;

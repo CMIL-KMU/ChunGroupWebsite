@@ -1,118 +1,183 @@
-// Homepage sliders scroll and circular wrap-around logic
-
+// Keep native touch scrolling while making either end of a carousel seamless.
 function scrollSlider(sliderId, direction) {
-  const container = document.getElementById(sliderId);
-  if (!container) return;
-
-  const slideWidth = container.clientWidth;
-  const currentScroll = container.scrollLeft;
-  const maxScroll = container.scrollWidth - container.clientWidth;
-
-  // Cyclic navigation:
-  // Next on last slide -> go to first slide
-  if (direction === 1 && currentScroll >= maxScroll - 15) {
-    container.scrollTo({
-      left: 0,
-      behavior: 'smooth'
-    });
-  }
-  // Prev on first slide -> go to last slide
-  else if (direction === -1 && currentScroll <= 15) {
-    container.scrollTo({
-      left: maxScroll,
-      behavior: 'smooth'
-    });
-  }
-  // Regular scroll
-  else {
-    container.scrollBy({
-      left: direction * slideWidth,
-      behavior: 'smooth'
-    });
-  }
+  document.getElementById(sliderId)?.moveSlide?.({ delta: direction });
 }
 
-// Keep button opacities clean but fully functional without disabling them
-document.addEventListener("DOMContentLoaded", () => {
-  const sliders = document.querySelectorAll(".slider-container");
-
-  sliders.forEach(slider => {
-    const wrapper = slider.closest(".slider-wrapper");
-    if (!wrapper) return;
-
-    // Give every card the same natural maximum height. Paging must not change
-    // the section height or create a nested vertical scroll area.
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.slider-container').forEach(slider => {
+    const wrapper = slider.closest('.slider-wrapper');
     const slides = Array.from(slider.children);
-    const cards = slides.map(slide => slide.querySelector('.citation, .post-excerpt'));
+    if (!wrapper || !slides.length) return;
+
+    const count = slides.length;
+    const slideWidth = () => slides[0].getBoundingClientRect().width;
+    const circular = count > 1;
+    const offset = circular ? 1 : 0;
+    let active = 0;
+    let moving = false;
+    let target = null;
+    let timer;
+    let queue = [];
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const label = slider.id === 'research-slider' ? 'Featured publications' : 'Lab life';
+    wrapper.setAttribute('role', 'region');
+    wrapper.setAttribute('aria-roledescription', 'carousel');
+    wrapper.setAttribute('aria-label', label);
+    slider.tabIndex = 0;
+    slider.setAttribute('aria-label', `${label} slides`);
+
+    // Sentinels are visual copies only, never additional items or focus targets.
+    if (circular) {
+      const clone = slide => {
+        const copy = slide.cloneNode(true);
+        copy.dataset.sliderClone = '';
+        copy.setAttribute('aria-hidden', 'true');
+        copy.inert = true;
+        copy.removeAttribute('id');
+        copy.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+        return copy;
+      };
+      slider.prepend(clone(slides[count - 1]));
+      slider.append(clone(slides[0]));
+    }
+
+    const dots = document.createElement('div');
+    dots.className = 'slider-dots';
+    dots.setAttribute('role', 'group');
+    dots.setAttribute('aria-label', `${label} navigation`);
+    dots.hidden = !circular;
+    wrapper.append(dots);
+    const buttons = slides.map((slide, index) => {
+      slide.setAttribute('role', 'group');
+      slide.setAttribute('aria-roledescription', 'slide');
+      slide.setAttribute('aria-label', `${index + 1} of ${count}`);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', `Show item ${index + 1} of ${count}`);
+      button.setAttribute('aria-controls', slider.id);
+      button.addEventListener('click', () => {
+        queue = [];
+        move({ index });
+      });
+      dots.append(button);
+      return button;
+    });
+    wrapper.querySelectorAll('.slider-arrow').forEach(button => {
+      button.hidden = !circular;
+      button.setAttribute('aria-controls', slider.id);
+    });
+
+    const updateActive = index => {
+      active = index;
+      slides.forEach((slide, i) => {
+        slide.inert = i !== active;
+        slide.setAttribute('aria-hidden', String(i !== active));
+        if (i === active) buttons[i].setAttribute('aria-current', 'true');
+        else buttons[i].removeAttribute('aria-current');
+      });
+    };
+    const jump = position => {
+      // Forget the sentinel's snap target before relocating its identical card.
+      // Otherwise a later layout change can snap back to the old copy.
+      slider.style.scrollSnapType = 'none';
+      slider.scrollTo({ left: position * slideWidth(), behavior: 'instant' });
+      requestAnimationFrame(() => slider.style.scrollSnapType = '');
+    };
+    const settle = () => {
+      clearTimeout(timer);
+      const width = slideWidth();
+      // ResizeObserver restores the same item at its new width. Do not interpret
+      // the old pixel offset as a different item while that resize is pending.
+      if (!width || width !== lastWidth) return;
+      const position = Math.round(slider.scrollLeft / width);
+      // A previous instant reset can dispatch scrollend after a new move began.
+      if (moving && target !== position) return;
+      if (Math.abs(slider.scrollLeft - position * width) > 1) return;
+      const index = ((position - offset) % count + count) % count;
+      updateActive(index);
+      if (circular && (position === 0 || position === count + 1)) jump(index + offset);
+      moving = false;
+      target = null;
+      if (queue.length) requestAnimationFrame(() => {
+        if (!moving && queue.length) move(queue.shift());
+      });
+    };
+    const move = action => {
+      if (!circular) return;
+      if (moving) {
+        queue.push(action);
+        return;
+      }
+      const position = action.index === undefined
+        ? active + offset + Math.sign(action.delta)
+        : action.index + offset;
+      if (position === active + offset) return;
+      target = position;
+      moving = true;
+      slider.scrollTo({
+        left: position * slideWidth(),
+        behavior: reducedMotion.matches ? 'instant' : 'smooth'
+      });
+      if (reducedMotion.matches) settle();
+    };
+    slider.moveSlide = move;
+    slider.addEventListener('scroll', () => {
+      clearTimeout(timer);
+      // scrollend is not available in every supported browser.
+      timer = setTimeout(settle, 160);
+    }, { passive: true });
+    slider.addEventListener('scrollend', settle);
+    const interrupt = () => {
+      queue = [];
+      moving = false;
+      target = null;
+    };
+    slider.addEventListener('pointerdown', interrupt, { passive: true });
+    slider.addEventListener('touchstart', interrupt, { passive: true });
+    slider.addEventListener('wheel', interrupt, { passive: true });
+    slider.addEventListener('keydown', event => {
+      if (event.target !== slider) return;
+      const action = {
+        ArrowLeft: { delta: -1 }, ArrowRight: { delta: 1 },
+        Home: { index: 0 }, End: { index: count - 1 }
+      }[event.key];
+      if (action) {
+        event.preventDefault();
+        move(action);
+      }
+    });
+
+    // Equalize natural card heights, including copies, without vertical scrolling.
+    const allSlides = Array.from(slider.children);
+    const cards = allSlides.map(slide => slide.querySelector('.citation, .post-excerpt'));
     const highlights = slider.id === 'lab-life-slider'
       ? document.querySelector('.home-highlight-list') : null;
     const updateHeight = () => {
-      if (!slider.clientWidth || !slides.length) return;
+      if (!slider.clientWidth) return;
       cards.forEach(card => card.style.height = '');
       if (highlights) highlights.style.height = '';
       let height = Math.max(...cards.map(card => card.getBoundingClientRect().height));
       if (highlights && matchMedia('(min-width: 751px)').matches) {
         height = Math.max(height, highlights.getBoundingClientRect().height);
-        highlights.style.height = `${height}px`;
+        highlights.style.height = `${Math.ceil(height)}px`;
       }
       cards.forEach(card => card.style.height = `${Math.ceil(height)}px`);
-      slider.style.height = `${Math.ceil(Math.max(...slides.map(slide => slide.getBoundingClientRect().height)))}px`;
+      const viewportHeight = Math.ceil(Math.max(...allSlides.map(slide => slide.getBoundingClientRect().height)));
+      slider.style.height = `${viewportHeight}px`;
+      wrapper.style.setProperty('--slider-height', `${viewportHeight}px`);
     };
-    let lastWidth = 0;
-    const resizeObserver = new ResizeObserver(() => {
-      if (slider.clientWidth === lastWidth) return;
-      lastWidth = slider.clientWidth;
+    let lastWidth = slideWidth();
+    new ResizeObserver(() => {
+      if (slideWidth() === lastWidth) return;
+      lastWidth = slideWidth();
+      interrupt();
       updateHeight();
-    });
-    resizeObserver.observe(slider);
-    window.addEventListener('resize', updateHeight);
+      jump(active + offset);
+    }).observe(slider);
     slider.querySelectorAll('img').forEach(image => image.addEventListener('load', updateHeight));
     document.fonts.ready.then(updateHeight);
+    updateActive(0);
     updateHeight();
-
-    const prevBtn = wrapper.querySelector(".slider-arrow.prev");
-    const nextBtn = wrapper.querySelector(".slider-arrow.next");
-
-    // Set baseline opacities so they are always visible and hoverable
-    if (prevBtn) {
-      prevBtn.style.opacity = "0.8";
-      prevBtn.style.pointerEvents = "auto";
-    }
-    if (nextBtn) {
-      nextBtn.style.opacity = "0.8";
-      nextBtn.style.pointerEvents = "auto";
-    }
-
-    // Mobile touch swipe circular loop detection
-    let touchStartX = 0;
-    let touchEndX = 0;
-
-    slider.addEventListener('touchstart', e => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-
-    slider.addEventListener('touchend', e => {
-      touchEndX = e.changedTouches[0].screenX;
-
-      const swipeDistance = touchStartX - touchEndX;
-      const threshold = 40; // Minimum swipe distance in pixels to trigger wrap
-      const scrollLeft = slider.scrollLeft;
-      const maxScroll = slider.scrollWidth - slider.clientWidth;
-
-      // Swipe Left -> Scroll Right (Next)
-      if (swipeDistance > threshold) {
-        if (scrollLeft >= maxScroll - 15) {
-          // At the end, wrap to beginning
-          slider.scrollTo({ left: 0, behavior: 'smooth' });
-        }
-      }
-      // Swipe Right -> Scroll Left (Prev)
-      else if (swipeDistance < -threshold) {
-        if (scrollLeft <= 15) {
-          // At the beginning, wrap to end
-          slider.scrollTo({ left: maxScroll, behavior: 'smooth' });
-        }
-      }
-    }, { passive: true });
+    jump(offset);
   });
 });

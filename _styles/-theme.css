@@ -38,8 +38,7 @@
 
 :root {
   --sans:
-    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
-    system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic",
+    Manrope, -apple-system, BlinkMacSystemFont, system-ui,
     "Segoe UI", Roboto, sans-serif;
   --title: var(--sans);
   --heading: var(--sans);
@@ -56,7 +55,7 @@
   --regular: 400;
   --semi-bold: 500;
   --bold: 600;
-  --spacing: 1.75;
+  --spacing: 1.65;
   --compact: 1.35;
   --track-tight: -0.012em;
   --track-caps: 0.08em;
