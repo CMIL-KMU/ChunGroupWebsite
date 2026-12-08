@@ -128,8 +128,11 @@
 
 .home-news-grid {
   max-width: 850px;
-  margin: 16px auto 0;
-  gap: 28px;
+  margin: 12px auto 0;
+  gap: 24px;
+}
+.home-news-grid .post-excerpt-image {
+  height: 160px;
 }
 
 .home-highlight-list {

@@ -279,6 +279,10 @@
   
 
   
+    <link href="/_styles/publications.css" rel="stylesheet">
+  
+
+  
     <link href="/_styles/quote.css" rel="stylesheet">
   
 
@@ -397,27 +401,51 @@
 <!-- include all js in scripts folder -->
 
 
-  <script src="/_scripts/anchors.js"></script>
+  
+    <script src="/_scripts/anchors.js"></script>
+  
 
-  <script src="/_scripts/dark-mode.js"></script>
+  
+    <script src="/_scripts/dark-mode.js"></script>
+  
 
-  <script src="/_scripts/fetch-tags.js"></script>
+  
+    <script src="/_scripts/fetch-tags.js"></script>
+  
 
-  <script src="/_scripts/home-slider.js"></script>
+  
+    <script src="/_scripts/home-slider.js"></script>
+  
 
-  <script src="/_scripts/lang-toggle.js"></script>
+  
+    <script src="/_scripts/lang-toggle.js"></script>
+  
 
-  <script src="/_scripts/mini-nav.js"></script>
+  
+    <script src="/_scripts/mini-nav.js"></script>
+  
 
-  <script src="/_scripts/scroll-to-top.js"></script>
+  
+    <script src="/_scripts/publications.js"></script>
+  
 
-  <script src="/_scripts/search.js"></script>
+  
+    <script src="/_scripts/scroll-to-top.js"></script>
+  
 
-  <script src="/_scripts/site-search.js"></script>
+  
 
-  <script src="/_scripts/table-wrap.js"></script>
+  
+    <script src="/_scripts/site-search.js"></script>
+  
 
-  <script src="/_scripts/tooltip.js"></script>
+  
+    <script src="/_scripts/table-wrap.js"></script>
+  
+
+  
+    <script src="/_scripts/tooltip.js"></script>
+  
 
 
 </head>
@@ -511,48 +539,110 @@
 <i class="icon fa-solid fa-book-open"></i> <span class="lang" data-lang="en">Publications</span><span class="lang" data-lang="ko">논문</span>
 </h1>
 
-<div class="search-box">
-  <input type="text" class="search-input" oninput="onSearchInput(this)" placeholder="Search items on this page" data-t-attr="placeholder" data-t-en="Search items on this page" data-t-ko="이 페이지에서 검색">
-  <button disabled data-tooltip="Clear search" aria-label="clear search" onclick="onSearchClear()">
-    <i class="icon fa-solid fa-magnifying-glass"></i>
-  </button>
-</div>
+<div class="publications-browser" data-view="all">
+  <div class="publications-toolbar">
+    <div class="publication-tabs" role="group" aria-label="Publication category">
+      <button type="button" class="publication-filter active" data-publication-view="all" aria-pressed="true" aria-controls="publication-results"><span class="lang" data-lang="en">All publications</span><span class="lang" data-lang="ko">전체 논문</span></button>
+      <button type="button" class="publication-filter" data-publication-view="selected" aria-pressed="false" aria-controls="publication-results"><span class="lang" data-lang="en">Selected publications</span><span class="lang" data-lang="ko">주요 논문</span></button>
+      <button type="button" class="publication-filter" data-publication-view="patents" aria-pressed="false" aria-controls="publication-results"><span class="lang" data-lang="en">Patents</span><span class="lang" data-lang="ko">특허</span></button>
+    </div>
+    <a href="https://scholar.google.com/citations?hl=en&user=ZrnibVwAAAAJ&sortby=pubdate" class="publication-scholar-link" target="_blank" rel="noopener">
+      <i class="icon fa-brands fa-google"></i> Google Scholar <i class="icon fa-solid fa-arrow-up-right-from-square"></i>
+    </a>
+  </div>
 
-<div class="tags">
+  <div class="publication-years" role="group" aria-label="Publication year">
+    <span class="publication-years-label"><span class="lang" data-lang="en">Year</span><span class="lang" data-lang="ko">연도</span></span>
+    <button type="button" class="publication-year active" data-publication-year="all" aria-pressed="true" aria-controls="publication-results"><span class="lang" data-lang="en">All years</span><span class="lang" data-lang="ko">전체 연도</span></button>
     
-      <a href="/publications/?search=%22tag:%20catalysis%22" class="tag" data-tooltip='Show items with the tag "catalysis"'>
-        catalysis
-      </a>
+      <button type="button" class="publication-year" data-publication-year="2026" aria-pressed="false" aria-controls="publication-results">2026</button>
     
-      <a href="/publications/?search=%22tag:%20electronic-materials%22" class="tag" data-tooltip='Show items with the tag "electronic-materials"'>
-        electronic-materials
-      </a>
+      <button type="button" class="publication-year" data-publication-year="2025" aria-pressed="false" aria-controls="publication-results">2025</button>
     
-      <a href="/publications/?search=%22tag:%20energy-materials%22" class="tag" data-tooltip='Show items with the tag "energy-materials"'>
-        energy-materials
-      </a>
+      <button type="button" class="publication-year" data-publication-year="2024" aria-pressed="false" aria-controls="publication-results">2024</button>
     
-      <a href="/publications/?search=%22tag:%20environmental-materials%22" class="tag" data-tooltip='Show items with the tag "environmental-materials"'>
-        environmental-materials
-      </a>
+      <button type="button" class="publication-year" data-publication-year="2023" aria-pressed="false" aria-controls="publication-results">2023</button>
     
-      <a href="/publications/?search=%22tag:%20machine-learning%22" class="tag" data-tooltip='Show items with the tag "machine-learning"'>
-        machine-learning
-      </a>
+      <button type="button" class="publication-year" data-publication-year="2022" aria-pressed="false" aria-controls="publication-results">2022</button>
     
-      <a href="/publications/?search=%22tag:%20methods%22" class="tag" data-tooltip='Show items with the tag "methods"'>
-        methods
-      </a>
+      <button type="button" class="publication-year" data-publication-year="2021" aria-pressed="false" aria-controls="publication-results">2021</button>
     
-      <a href="/publications/?search=%22tag:%20phenomena%22" class="tag" data-tooltip='Show items with the tag "phenomena"'>
-        phenomena
-      </a>
+      <button type="button" class="publication-year" data-publication-year="2020" aria-pressed="false" aria-controls="publication-results">2020</button>
+    
+      <button type="button" class="publication-year" data-publication-year="2019" aria-pressed="false" aria-controls="publication-results">2019</button>
+    
+      <button type="button" class="publication-year" data-publication-year="2018" aria-pressed="false" aria-controls="publication-results">2018</button>
+    
+      <button type="button" class="publication-year" data-publication-year="2016" aria-pressed="false" aria-controls="publication-results">2016</button>
     
   </div>
 
-<h2 id="selected-publications주요-논문">
-<span class="lang" data-lang="en">Selected publications</span><span class="lang" data-lang="ko">주요 논문</span>
-</h2>
+  <p class="publication-result-count" role="status" aria-live="polite" aria-atomic="true"></p>
+  <div id="publication-results">
+    
+    
+      <div class="publication-year-group" data-year="2026">
+        <h2 class="publication-year-heading">2026</h2>
+        
+          
+          
+          <div class="publication-entry" data-year="2026" data-type="paper" data-selected="false">
+            
+              
+
+<div class="citation-container">
+  <div class="citation">
+    
+
+    <div class="citation-text">
+      <div class="citation-left-column">
+        
+          <span class="citation-number">50.</span>
+        
+        
+        
+          <i class="icon fa-solid fa-book-open"></i>
+        
+      </div>
+
+      <div class="citation-content-wrapper">
+        <a href="https://doi.org/hch3bn" class="citation-title">
+          Designing Vanadium‐Based Oxide Electrocatalysts for Water Splitting: Experimental and Mechanistic Insights with Machine Learning
+        </a>
+
+        <div class="citation-authors" tabindex="0">
+          Youness El Issmaeli, Amina Lahrichi, <u>Hoje Chun</u>, Rafael Gómez‐Bombarelli, Bruno G. Pollet
+
+        </div>
+
+        <div class="citation-details">
+          <span class="citation-publisher">Advanced Functional Materials 36 (83)</span>
+           · 
+          <span class="citation-date">07 Sep 2026</span>
+          
+          
+             · 
+            <span class="citation-id">doi:10.1002/adfm.78191</span>
+          
+        </div>
+
+        
+
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2026" data-type="preprint" data-selected="true">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -565,405 +655,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-        
-        
-          <i class="icon fa-regular fa-eye"></i>
-        
-      </div>
-
-      <div class="citation-content-wrapper">
-        <a href="https://doi.org/hb54r5" class="citation-title">
-          Harnessing AtomisticSkills for Agentic Atomistic Research
-        </a>
-
-        <div class="citation-authors" data-tooltip="Bowen Deng, Bohan Li, Matthew Cox, &lt;u&gt;Hoje Chun&lt;/u&gt;, Juno Nam, Artur Lyssenko, Sathya Edamadaka, Jurgis Ruza, Xiaochen Du, Nofit Segal, Jesus Diaz Sanchez, Mingrou Xie, Ty Perez, Yu Yao, Miguel Steiner, Sauradeep Majumdar, Charles B. Musgrave, Anirban Chandra, Abhirup Patra, Detlef Hohl, Connor W. Coley, Ju Li, Rafael Gómez-Bombarelli" tabindex="0">
-          Bowen Deng, Bohan Li, Matthew Cox, <u>Hoje Chun</u>, Juno Nam, …, Abhirup Patra, Detlef Hohl, Connor W. Coley, Ju Li, Rafael Gómez-Bombarelli
-
-        </div>
-
-        <div class="citation-details">
-          <span class="citation-publisher">arXiv</span>
-           · 
-          <span class="citation-date">01 Jan 2026</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.48550/arXiv.2605.24002</span>
-          
-        </div>
-
-        
-          
-
-          
-        
-
-        
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20machine-learning%22" class="tag" data-tooltip='Show items with the tag "machine-learning"'>
-        machine-learning
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20methods%22" class="tag" data-tooltip='Show items with the tag "methods"'>
-        methods
-      </a>
-    
-  </div>
-
-
-        
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="citation-container">
-  <div class="citation">
-    
-      <a href="https://doi.org/hbg52b" class="citation-image" aria-label="Deep Learning of Mean First Passage Time Scape: Chemical Short-Range Order and Kinetics of Diffusive Relaxation">
-        <img src="/images/publications/2025_mfpt.png" alt="Deep Learning of Mean First Passage Time Scape: Chemical Short-Range Order and Kinetics of Diffusive Relaxation" loading="lazy" onerror="this.src = '/images/fallback.svg'; this.onerror = null;">
-      </a>
-    
-
-    <div class="citation-text">
-      <div class="citation-left-column">
-        
-        
-        
-          <i class="icon fa-regular fa-eye"></i>
-        
-      </div>
-
-      <div class="citation-content-wrapper">
-        <a href="https://doi.org/hbg52b" class="citation-title">
-          Deep Learning of Mean First Passage Time Scape: Chemical Short-Range Order and Kinetics of Diffusive Relaxation
-        </a>
-
-        <div class="citation-authors" tabindex="0">
-          <u>Hoje Chun</u>, Hao Tang, Bin Xing, Rafael Gomez-Bombarelli, Ju Li
-
-        </div>
-
-        <div class="citation-details">
-          <span class="citation-publisher">arXiv</span>
-           · 
-          <span class="citation-date">01 Jan 2024</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.48550/arXiv.2411.17839</span>
-          
-        </div>
-
-        
-          
-
-          
-        
-
-        
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20machine-learning%22" class="tag" data-tooltip='Show items with the tag "machine-learning"'>
-        machine-learning
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20methods%22" class="tag" data-tooltip='Show items with the tag "methods"'>
-        methods
-      </a>
-    
-  </div>
-
-
-        
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="citation-container">
-  <div class="citation">
-    
-      <a href="https://doi.org/hbg5zp" class="citation-image" aria-label="Learning Pairwise Interaction for Extrapolative and Interpretable Machine Learning Interatomic Potentials with Physics-Informed Neural Network">
-        <img src="/images/publications/2025_jctc.png" alt="Learning Pairwise Interaction for Extrapolative and Interpretable Machine Learning Interatomic Potentials with Physics-Informed Neural Network" loading="lazy" onerror="this.src = '/images/fallback.svg'; this.onerror = null;">
-      </a>
-    
-
-    <div class="citation-text">
-      <div class="citation-left-column">
-        
-        
-        
-          <i class="icon fa-solid fa-book-open"></i>
-        
-      </div>
-
-      <div class="citation-content-wrapper">
-        <a href="https://doi.org/hbg5zp" class="citation-title">
-          Learning Pairwise Interaction for Extrapolative and Interpretable Machine Learning Interatomic Potentials with Physics-Informed Neural Network
-        </a>
-
-        <div class="citation-authors" tabindex="0">
-          <u>Hoje Chun</u>, Minjoon Hong, Seung Hyo Noh, Byungchan Han
-
-        </div>
-
-        <div class="citation-details">
-          <span class="citation-publisher">Journal of Chemical Theory and Computation 21 (8), 4030-4039</span>
-           · 
-          <span class="citation-date">14 Apr 2025</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1021/acs.jctc.5c00090</span>
-          
-        </div>
-
-        
-          
-
-          
-        
-
-        
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20machine-learning%22" class="tag" data-tooltip='Show items with the tag "machine-learning"'>
-        machine-learning
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20methods%22" class="tag" data-tooltip='Show items with the tag "methods"'>
-        methods
-      </a>
-    
-  </div>
-
-
-        
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="citation-container">
-  <div class="citation">
-    
-      <a href="https://doi.org/hbg5z4" class="citation-image" aria-label="Active learning accelerated exploration of single-atom local environments in multimetallic systems for oxygen electrocatalysis">
-        <img src="/images/publications/2024_npj_comp_hj.png" alt="Active learning accelerated exploration of single-atom local environments in multimetallic systems for oxygen electrocatalysis" loading="lazy" onerror="this.src = '/images/fallback.svg'; this.onerror = null;">
-      </a>
-    
-
-    <div class="citation-text">
-      <div class="citation-left-column">
-        
-        
-        
-          <i class="icon fa-solid fa-book-open"></i>
-        
-      </div>
-
-      <div class="citation-content-wrapper">
-        <a href="https://doi.org/hbg5z4" class="citation-title">
-          Active learning accelerated exploration of single-atom local environments in multimetallic systems for oxygen electrocatalysis
-        </a>
-
-        <div class="citation-authors" tabindex="0">
-          <u>Hoje Chun</u>, Jaclyn R. Lunger, Jeung Ku Kang, Rafael Gómez-Bombarelli, Byungchan Han
-
-        </div>
-
-        <div class="citation-details">
-          <span class="citation-publisher">npj Computational Materials 10 (1)</span>
-           · 
-          <span class="citation-date">19 Oct 2024</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1038/s41524-024-01432-1</span>
-          
-        </div>
-
-        
-          
-
-          
-        
-
-        
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20machine-learning%22" class="tag" data-tooltip='Show items with the tag "machine-learning"'>
-        machine-learning
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20energy-materials%22" class="tag" data-tooltip='Show items with the tag "energy-materials"'>
-        energy-materials
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20catalysis%22" class="tag" data-tooltip='Show items with the tag "catalysis"'>
-        catalysis
-      </a>
-    
-  </div>
-
-
-        
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="citation-container">
-  <div class="citation">
-    
-      <a href="https://doi.org/hbg5zv" class="citation-image" aria-label="First-principle-data-integrated machine-learning approach for high-throughput searching of ternary electrocatalyst toward oxygen reduction reaction">
-        <img src="/images/publications/2021_chem_catal.jpeg" alt="First-principle-data-integrated machine-learning approach for high-throughput searching of ternary electrocatalyst toward oxygen reduction reaction" loading="lazy" onerror="this.src = '/images/fallback.svg'; this.onerror = null;">
-      </a>
-    
-
-    <div class="citation-text">
-      <div class="citation-left-column">
-        
-        
-        
-          <i class="icon fa-solid fa-book-open"></i>
-        
-      </div>
-
-      <div class="citation-content-wrapper">
-        <a href="https://doi.org/hbg5zv" class="citation-title">
-          First-principle-data-integrated machine-learning approach for high-throughput searching of ternary electrocatalyst toward oxygen reduction reaction
-        </a>
-
-        <div class="citation-authors" tabindex="0">
-          <u>Hoje Chun</u>, Eunjik Lee, Kyungju Nam, Ji-Hoon Jang, Woomin Kyoung, Seung Hyo Noh, Byungchan Han
-
-        </div>
-
-        <div class="citation-details">
-          <span class="citation-publisher">Chem Catalysis 1 (4), 855-869</span>
-           · 
-          <span class="citation-date">01 Sep 2021</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1016/j.checat.2021.06.001</span>
-          
-        </div>
-
-        
-          
-
-          
-        
-
-        
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20machine-learning%22" class="tag" data-tooltip='Show items with the tag "machine-learning"'>
-        machine-learning
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20energy-materials%22" class="tag" data-tooltip='Show items with the tag "energy-materials"'>
-        energy-materials
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20catalysis%22" class="tag" data-tooltip='Show items with the tag "catalysis"'>
-        catalysis
-      </a>
-    
-  </div>
-
-
-        
-      </div>
-    </div>
-  </div>
-</div>
-  </section>
-
-  
-  
-  
-
-  <section class="background" data-size="page">
-    <!--
-  <background></background>
-  <dark></dark>
-  <size></size>
--->
-
-<div class="search-info"></div>
-
-<div class="publications-header">
-  <div class="publication-tabs">
-    <button id="tab-papers" class="tab-btn active" onclick="switchPubTab('papers')"><span class="lang" data-lang="en">Papers &amp; Preprints</span><span class="lang" data-lang="ko">논문 및 프리프린트</span></button>
-    <button id="tab-patents" class="tab-btn" onclick="switchPubTab('patents')"><span class="lang" data-lang="en">Patents</span><span class="lang" data-lang="ko">특허</span></button>
-    <a href="https://scholar.google.com/citations?hl=ko&user=ZrnibVwAAAAJ" class="scholar-tab-btn" target="_blank" rel="noopener">
-      <i class="fa-brands fa-google"></i> Google Scholar
-    </a>
-  </div>
-  <div class="publications-legend">
-    <span class="legend-item"><i class="fa-solid fa-book-open"></i> <span class="lang" data-lang="en">Paper</span><span class="lang" data-lang="ko">논문</span></span>
-    <span class="legend-item"><i class="fa-regular fa-eye"></i> <span class="lang" data-lang="en">Preprint</span><span class="lang" data-lang="ko">프리프린트</span></span>
-    <span class="legend-item"><i class="fa-solid fa-file-signature"></i> <span class="lang" data-lang="en">Patent</span><span class="lang" data-lang="ko">특허</span></span>
-  </div>
-</div>
-
-<div id="papers-list">
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-  <h3 id="2026">2026</h3>
-    
-  
-
-  <div class="list-grid" data-component="citation">
-    
-      
-      
-      
-      
-
-      
-
-<div class="citation-container">
-  <div class="citation">
-    
-
-    <div class="citation-text">
-      <div class="citation-left-column">
-        
-          <span class="citation-number">46.</span>
+          <span class="citation-number">49.</span>
         
         
         
@@ -993,23 +685,10 @@
         </div>
 
         
-
-        
           
 
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20machine-learning%22" class="tag" data-tooltip='Show items with the tag "machine-learning"'>
-        machine-learning
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20methods%22" class="tag" data-tooltip='Show items with the tag "methods"'>
-        methods
-      </a>
-    
-  </div>
-
+          
+        
 
         
       </div>
@@ -1017,13 +696,15 @@
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2026" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -1032,7 +713,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">45.</span>
+          <span class="citation-number">48.</span>
         
         
         
@@ -1041,7 +722,7 @@
       </div>
 
       <div class="citation-content-wrapper">
-        <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ZrnibVwAAAAJ&pagesize=100&citation_for_view=ZrnibVwAAAAJ:bEWYMUwI8FkC" class="citation-title">
+        <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ZrnibVwAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=ZrnibVwAAAAJ:bEWYMUwI8FkC" class="citation-title">
           Decoding structural complexity with machine learning to empower physical AI driven electrocatalyst design
         </a>
 
@@ -1066,23 +747,20 @@
   </div>
 </div>
 
+            
+          </div>
+          
+        
+      </div>
     
-  </div>
-
-  
-
-  <h3 id="2025">2025</h3>
-    
-  
-
-  <div class="list-grid" data-component="citation">
-    
-      
-      
-      
-      
-
-      
+      <div class="publication-year-group" data-year="2025">
+        <h2 class="publication-year-heading">2025</h2>
+        
+          
+          
+          <div class="publication-entry" data-year="2025" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -1091,7 +769,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">44.</span>
+          <span class="citation-number">47.</span>
         
         
         
@@ -1123,35 +801,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20machine-learning%22" class="tag" data-tooltip='Show items with the tag "machine-learning"'>
-        machine-learning
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20methods%22" class="tag" data-tooltip='Show items with the tag "methods"'>
-        methods
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2025" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -1160,7 +823,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">43.</span>
+          <span class="citation-number">46.</span>
         
         
         
@@ -1192,40 +855,33 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20phenomena%22" class="tag" data-tooltip='Show items with the tag "phenomena"'>
-        phenomena
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2025" data-type="paper" data-selected="true">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
+    
+      <a href="https://doi.org/hbg5zp" class="citation-image" aria-label="Learning Pairwise Interaction for Extrapolative and Interpretable Machine Learning Interatomic Potentials with Physics-Informed Neural Network">
+        <img src="/images/publications/2025_jctc.png" alt="Learning Pairwise Interaction for Extrapolative and Interpretable Machine Learning Interatomic Potentials with Physics-Informed Neural Network" loading="lazy" onerror="this.src = '/images/fallback.svg'; this.onerror = null;">
+      </a>
     
 
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">42.</span>
+          <span class="citation-number">45.</span>
         
         
         
@@ -1255,23 +911,10 @@
         </div>
 
         
-
-        
           
 
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20machine-learning%22" class="tag" data-tooltip='Show items with the tag "machine-learning"'>
-        machine-learning
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20methods%22" class="tag" data-tooltip='Show items with the tag "methods"'>
-        methods
-      </a>
-    
-  </div>
-
+          
+        
 
         
       </div>
@@ -1279,13 +922,15 @@
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2025" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -1294,7 +939,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">41.</span>
+          <span class="citation-number">44.</span>
         
         
         
@@ -1326,39 +971,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20machine-learning%22" class="tag" data-tooltip='Show items with the tag "machine-learning"'>
-        machine-learning
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20energy-materials%22" class="tag" data-tooltip='Show items with the tag "energy-materials"'>
-        energy-materials
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20catalysis%22" class="tag" data-tooltip='Show items with the tag "catalysis"'>
-        catalysis
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2025" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -1367,7 +993,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">40.</span>
+          <span class="citation-number">43.</span>
         
         
         
@@ -1399,31 +1025,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20phenomena%22" class="tag" data-tooltip='Show items with the tag "phenomena"'>
-        phenomena
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2025" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -1432,7 +1047,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">39.</span>
+          <span class="citation-number">42.</span>
         
         
         
@@ -1441,7 +1056,7 @@
       </div>
 
       <div class="citation-content-wrapper">
-        <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ZrnibVwAAAAJ&pagesize=100&citation_for_view=ZrnibVwAAAAJ:iH-uZ7U-co4C" class="citation-title">
+        <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ZrnibVwAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=ZrnibVwAAAAJ:iH-uZ7U-co4C" class="citation-title">
           Towards Generating Stable Materials via Large Language Models with Reinforcement Learning Finetuning
         </a>
 
@@ -1461,45 +1076,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20machine-learning%22" class="tag" data-tooltip='Show items with the tag "machine-learning"'>
-        machine-learning
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20methods%22" class="tag" data-tooltip='Show items with the tag "methods"'>
-        methods
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-  </div>
-
-  
-
-  <h3 id="2024">2024</h3>
-    
-  
-
-  <div class="list-grid" data-component="citation">
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2025" data-type="patent" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -1508,7 +1098,63 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">38.</span>
+          <span class="citation-number">41.</span>
+        
+        
+        
+          <i class="icon fa-solid fa-file-signature"></i>
+        
+      </div>
+
+      <div class="citation-content-wrapper">
+        <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ZrnibVwAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=ZrnibVwAAAAJ:e5wmG9Sq2KIC" class="citation-title">
+          Method for designing ternary catalyst using machine learning
+        </a>
+
+        <div class="citation-authors" tabindex="0">
+          NOH Seunghyo, C Hoje, HAN Byungchan
+
+        </div>
+
+        <div class="citation-details">
+          <span class="citation-publisher">US Patent 12,494,270, 2025</span>
+           · 
+          <span class="citation-date">01 Jan 2025</span>
+          
+          
+        </div>
+
+        
+
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+            
+          </div>
+          
+        
+      </div>
+    
+      <div class="publication-year-group" data-year="2024">
+        <h2 class="publication-year-heading">2024</h2>
+        
+          
+          
+          <div class="publication-entry" data-year="2024" data-type="paper" data-selected="false">
+            
+              
+
+<div class="citation-container">
+  <div class="citation">
+    
+
+    <div class="citation-text">
+      <div class="citation-left-column">
+        
+          <span class="citation-number">40.</span>
         
         
         
@@ -1540,40 +1186,33 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20energy-materials%22" class="tag" data-tooltip='Show items with the tag "energy-materials"'>
-        energy-materials
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2024" data-type="paper" data-selected="true">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
+    
+      <a href="https://doi.org/hbg5z4" class="citation-image" aria-label="Active learning accelerated exploration of single-atom local environments in multimetallic systems for oxygen electrocatalysis">
+        <img src="/images/publications/2024_npj_comp_hj.png" alt="Active learning accelerated exploration of single-atom local environments in multimetallic systems for oxygen electrocatalysis" loading="lazy" onerror="this.src = '/images/fallback.svg'; this.onerror = null;">
+      </a>
     
 
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">37.</span>
+          <span class="citation-number">39.</span>
         
         
         
@@ -1603,27 +1242,10 @@
         </div>
 
         
-
-        
           
 
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20machine-learning%22" class="tag" data-tooltip='Show items with the tag "machine-learning"'>
-        machine-learning
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20energy-materials%22" class="tag" data-tooltip='Show items with the tag "energy-materials"'>
-        energy-materials
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20catalysis%22" class="tag" data-tooltip='Show items with the tag "catalysis"'>
-        catalysis
-      </a>
-    
-  </div>
-
+          
+        
 
         
       </div>
@@ -1631,13 +1253,15 @@
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2024" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -1646,7 +1270,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">36.</span>
+          <span class="citation-number">38.</span>
         
         
         
@@ -1678,39 +1302,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20machine-learning%22" class="tag" data-tooltip='Show items with the tag "machine-learning"'>
-        machine-learning
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20energy-materials%22" class="tag" data-tooltip='Show items with the tag "energy-materials"'>
-        energy-materials
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20catalysis%22" class="tag" data-tooltip='Show items with the tag "catalysis"'>
-        catalysis
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2024" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -1719,7 +1324,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">35.</span>
+          <span class="citation-number">37.</span>
         
         
         
@@ -1751,40 +1356,33 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20catalysis%22" class="tag" data-tooltip='Show items with the tag "catalysis"'>
-        catalysis
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2024" data-type="preprint" data-selected="true">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
+    
+      <a href="https://doi.org/hbg52b" class="citation-image" aria-label="Deep Learning of Mean First Passage Time Scape: Chemical Short-Range Order and Kinetics of Diffusive Relaxation">
+        <img src="/images/publications/2025_mfpt.png" alt="Deep Learning of Mean First Passage Time Scape: Chemical Short-Range Order and Kinetics of Diffusive Relaxation" loading="lazy" onerror="this.src = '/images/fallback.svg'; this.onerror = null;">
+      </a>
     
 
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">34.</span>
+          <span class="citation-number">36.</span>
         
         
         
@@ -1814,23 +1412,10 @@
         </div>
 
         
-
-        
           
 
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20machine-learning%22" class="tag" data-tooltip='Show items with the tag "machine-learning"'>
-        machine-learning
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20methods%22" class="tag" data-tooltip='Show items with the tag "methods"'>
-        methods
-      </a>
-    
-  </div>
-
+          
+        
 
         
       </div>
@@ -1838,23 +1423,15 @@
   </div>
 </div>
 
-    
-  </div>
-
-  
-
-  <h3 id="2023">2023</h3>
-    
-  
-
-  <div class="list-grid" data-component="citation">
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2024" data-type="patent" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -1863,7 +1440,63 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">33.</span>
+          <span class="citation-number">35.</span>
+        
+        
+        
+          <i class="icon fa-solid fa-file-signature"></i>
+        
+      </div>
+
+      <div class="citation-content-wrapper">
+        <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ZrnibVwAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=ZrnibVwAAAAJ:HDshCWvjkbEC" class="citation-title">
+          Method for predicting potential energy of multicomponent materials
+        </a>
+
+        <div class="citation-authors" tabindex="0">
+          HAN Byungchan, NOH Seunghyo, C Hoje
+
+        </div>
+
+        <div class="citation-details">
+          <span class="citation-publisher">US Patent App. 18/522,562, 2024</span>
+           · 
+          <span class="citation-date">01 Jan 2024</span>
+          
+          
+        </div>
+
+        
+
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+            
+          </div>
+          
+        
+      </div>
+    
+      <div class="publication-year-group" data-year="2023">
+        <h2 class="publication-year-heading">2023</h2>
+        
+          
+          
+          <div class="publication-entry" data-year="2023" data-type="paper" data-selected="false">
+            
+              
+
+<div class="citation-container">
+  <div class="citation">
+    
+
+    <div class="citation-text">
+      <div class="citation-left-column">
+        
+          <span class="citation-number">34.</span>
         
         
         
@@ -1895,31 +1528,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20energy-materials%22" class="tag" data-tooltip='Show items with the tag "energy-materials"'>
-        energy-materials
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2023" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -1928,7 +1550,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">32.</span>
+          <span class="citation-number">33.</span>
         
         
         
@@ -1938,7 +1560,13 @@
 
       <div class="citation-content-wrapper">
         <a href="https://doi.org/hbg5zs" class="citation-title">
-          Increasing CO Binding Energy and Defects by Preserving Cu Oxidation State via O<sub>2</sub>-Plasma-Assisted N Doping on CuO Enables High C<sub>2+</sub> Selectivity and Long-Term Stability in Electrochemical CO<sub>2</sub> Reduction
+          Increasing CO Binding Energy and Defects by Preserving Cu Oxidation State via O
+                    <sub>2</sub>
+                    -Plasma-Assisted N Doping on CuO Enables High C
+                    <sub>2+</sub>
+                    Selectivity and Long-Term Stability in Electrochemical CO
+                    <sub>2</sub>
+                    Reduction
         </a>
 
         <div class="citation-authors" data-tooltip="Dong Gyu Park, Jae Won Choi, &lt;u&gt;Hoje Chun&lt;/u&gt;, Hae Sung Jang, Heebin Lee, Won Ho Choi, Byeong Cheul Moon, Keon-Han Kim, Min Gyu Kim, Kyung Min Choi, Byungchan Han, Jeung Ku Kang" tabindex="0">
@@ -1960,31 +1588,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20energy-materials%22" class="tag" data-tooltip='Show items with the tag "energy-materials"'>
-        energy-materials
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2023" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -1993,7 +1610,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">31.</span>
+          <span class="citation-number">32.</span>
         
         
         
@@ -2025,31 +1642,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20methods%22" class="tag" data-tooltip='Show items with the tag "methods"'>
-        methods
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2023" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -2058,7 +1664,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">30.</span>
+          <span class="citation-number">31.</span>
         
         
         
@@ -2067,70 +1673,14 @@
       </div>
 
       <div class="citation-content-wrapper">
-        <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ZrnibVwAAAAJ&pagesize=100&citation_for_view=ZrnibVwAAAAJ:aqlVkmm33-oC" class="citation-title">
-          Design a multiphase interfaced Ge (GeOx)/T-Nb2O5− x/C anode with synergistic high capacity and durability for Li-ion batteries
-        </a>
-
-        <div class="citation-authors" tabindex="0">
-          W Tao, <u>Hoje Chun</u>, S Hyun, B Han
-
-        </div>
-
-        <div class="citation-details">
-          <span class="citation-publisher">Applied Surface Science 640, 158424, 2023</span>
-           · 
-          <span class="citation-date">01 Jan 2023</span>
-          
-          
-        </div>
-
-        
-
-        
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20energy-materials%22" class="tag" data-tooltip='Show items with the tag "energy-materials"'>
-        energy-materials
-      </a>
-    
-  </div>
-
-
-        
-      </div>
-    </div>
-  </div>
-</div>
-
-    
-      
-      
-      
-      
-
-      
-
-<div class="citation-container">
-  <div class="citation">
-    
-
-    <div class="citation-text">
-      <div class="citation-left-column">
-        
-          <span class="citation-number">29.</span>
-        
-        
-        
-          <i class="icon fa-solid fa-book-open"></i>
-        
-      </div>
-
-      <div class="citation-content-wrapper">
-        <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ZrnibVwAAAAJ&pagesize=100&citation_for_view=ZrnibVwAAAAJ:Se3iqnhoufwC" class="citation-title">
-          First-principles study on ultrafast Li-ion diffusion in halospinel Li<sub>2</sub>Sc<sub>2/3</sub>Cl<sub>4</sub> through multichannels designed by aliovalent doping
+        <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ZrnibVwAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=ZrnibVwAAAAJ:Se3iqnhoufwC" class="citation-title">
+          First-principles study on ultrafast Li-ion diffusion in halospinel Li
+                    <sub>2</sub>
+                    Sc
+                    <sub>2/3</sub>
+                    Cl
+                    <sub>4</sub>
+                    through multichannels designed by aliovalent doping
         </a>
 
         <div class="citation-authors" tabindex="0">
@@ -2152,17 +1702,55 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20energy-materials%22" class="tag" data-tooltip='Show items with the tag "energy-materials"'>
-        energy-materials
-      </a>
-    
+      </div>
+    </div>
   </div>
+</div>
 
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2023" data-type="paper" data-selected="false">
+            
+              
+
+<div class="citation-container">
+  <div class="citation">
+    
+
+    <div class="citation-text">
+      <div class="citation-left-column">
+        
+          <span class="citation-number">30.</span>
+        
+        
+        
+          <i class="icon fa-solid fa-book-open"></i>
+        
+      </div>
+
+      <div class="citation-content-wrapper">
+        <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ZrnibVwAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=ZrnibVwAAAAJ:aqlVkmm33-oC" class="citation-title">
+          Design a multiphase interfaced Ge (GeOx)/T-Nb2O5− x/C anode with synergistic high capacity and durability for Li-ion batteries
+        </a>
+
+        <div class="citation-authors" tabindex="0">
+          W Tao, <u>Hoje Chun</u>, S Hyun, B Han
+
+        </div>
+
+        <div class="citation-details">
+          <span class="citation-publisher">Applied Surface Science 640, 158424, 2023</span>
+           · 
+          <span class="citation-date">01 Jan 2023</span>
+          
+          
+        </div>
+
+        
 
         
       </div>
@@ -2170,23 +1758,74 @@
   </div>
 </div>
 
+            
+          </div>
+          
+        
+      </div>
     
+      <div class="publication-year-group" data-year="2022">
+        <h2 class="publication-year-heading">2022</h2>
+        
+          
+          
+          <div class="publication-entry" data-year="2022" data-type="paper" data-selected="false">
+            
+              
+
+<div class="citation-container">
+  <div class="citation">
+    
+
+    <div class="citation-text">
+      <div class="citation-left-column">
+        
+          <span class="citation-number">29.</span>
+        
+        
+        
+          <i class="icon fa-solid fa-book-open"></i>
+        
+      </div>
+
+      <div class="citation-content-wrapper">
+        <a href="https://doi.org/hbg52f" class="citation-title">
+          N- and B-doped fullerene as peroxidase- and catalase-like metal-free nanozymes with pH-switchable catalytic activity: A first-principles approach
+        </a>
+
+        <div class="citation-authors" tabindex="0">
+          Sung Jun Hong, <u>Hoje Chun</u>, Minjoon Hong, Byungchan Han
+
+        </div>
+
+        <div class="citation-details">
+          <span class="citation-publisher">Applied Surface Science 598, 153715</span>
+           · 
+          <span class="citation-date">01 Oct 2022</span>
+          
+          
+             · 
+            <span class="citation-id">doi:10.1016/j.apsusc.2022.153715</span>
+          
+        </div>
+
+        
+
+        
+      </div>
+    </div>
   </div>
+</div>
 
-  
-
-  <h3 id="2022">2022</h3>
-    
-  
-
-  <div class="list-grid" data-component="citation">
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2022" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -2227,31 +1866,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20energy-materials%22" class="tag" data-tooltip='Show items with the tag "energy-materials"'>
-        energy-materials
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2022" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -2261,71 +1889,6 @@
       <div class="citation-left-column">
         
           <span class="citation-number">27.</span>
-        
-        
-        
-          <i class="icon fa-solid fa-book-open"></i>
-        
-      </div>
-
-      <div class="citation-content-wrapper">
-        <a href="https://doi.org/hbg52f" class="citation-title">
-          N- and B-doped fullerene as peroxidase- and catalase-like metal-free nanozymes with pH-switchable catalytic activity: A first-principles approach
-        </a>
-
-        <div class="citation-authors" tabindex="0">
-          Sung Jun Hong, <u>Hoje Chun</u>, Minjoon Hong, Byungchan Han
-
-        </div>
-
-        <div class="citation-details">
-          <span class="citation-publisher">Applied Surface Science 598, 153715</span>
-           · 
-          <span class="citation-date">01 Oct 2022</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1016/j.apsusc.2022.153715</span>
-          
-        </div>
-
-        
-
-        
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20catalysis%22" class="tag" data-tooltip='Show items with the tag "catalysis"'>
-        catalysis
-      </a>
-    
-  </div>
-
-
-        
-      </div>
-    </div>
-  </div>
-</div>
-
-    
-      
-      
-      
-      
-
-      
-
-<div class="citation-container">
-  <div class="citation">
-    
-
-    <div class="citation-text">
-      <div class="citation-left-column">
-        
-          <span class="citation-number">26.</span>
         
         
         
@@ -2357,35 +1920,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20energy-materials%22" class="tag" data-tooltip='Show items with the tag "energy-materials"'>
-        energy-materials
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20catalysis%22" class="tag" data-tooltip='Show items with the tag "catalysis"'>
-        catalysis
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2022" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -2394,7 +1942,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">25.</span>
+          <span class="citation-number">26.</span>
         
         
         
@@ -2431,13 +1979,15 @@
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2022" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -2446,7 +1996,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">24.</span>
+          <span class="citation-number">25.</span>
         
         
         
@@ -2478,35 +2028,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20energy-materials%22" class="tag" data-tooltip='Show items with the tag "energy-materials"'>
-        energy-materials
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20catalysis%22" class="tag" data-tooltip='Show items with the tag "catalysis"'>
-        catalysis
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2022" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -2515,7 +2050,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">23.</span>
+          <span class="citation-number">24.</span>
         
         
         
@@ -2547,31 +2082,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20methods%22" class="tag" data-tooltip='Show items with the tag "methods"'>
-        methods
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2022" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -2580,7 +2104,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">22.</span>
+          <span class="citation-number">23.</span>
         
         
         
@@ -2612,31 +2136,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20phenomena%22" class="tag" data-tooltip='Show items with the tag "phenomena"'>
-        phenomena
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2022" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -2645,7 +2158,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">21.</span>
+          <span class="citation-number">22.</span>
         
         
         
@@ -2677,45 +2190,25 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20energy-materials%22" class="tag" data-tooltip='Show items with the tag "energy-materials"'>
-        energy-materials
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20catalysis%22" class="tag" data-tooltip='Show items with the tag "catalysis"'>
-        catalysis
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
+            
+          </div>
+          
+        
+      </div>
     
-  </div>
-
-  
-
-  <h3 id="2021">2021</h3>
-    
-  
-
-  <div class="list-grid" data-component="citation">
-    
-      
-      
-      
-      
-
-      
+      <div class="publication-year-group" data-year="2021">
+        <h2 class="publication-year-heading">2021</h2>
+        
+          
+          
+          <div class="publication-entry" data-year="2021" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -2724,7 +2217,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">20.</span>
+          <span class="citation-number">21.</span>
         
         
         
@@ -2756,40 +2249,33 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20electronic-materials%22" class="tag" data-tooltip='Show items with the tag "electronic-materials"'>
-        electronic-materials
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2021" data-type="paper" data-selected="true">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
+    
+      <a href="https://doi.org/hbg5zv" class="citation-image" aria-label="First-principle-data-integrated machine-learning approach for high-throughput searching of ternary electrocatalyst toward oxygen reduction reaction">
+        <img src="/images/publications/2021_chem_catal.jpeg" alt="First-principle-data-integrated machine-learning approach for high-throughput searching of ternary electrocatalyst toward oxygen reduction reaction" loading="lazy" onerror="this.src = '/images/fallback.svg'; this.onerror = null;">
+      </a>
     
 
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">19.</span>
+          <span class="citation-number">20.</span>
         
         
         
@@ -2819,27 +2305,10 @@
         </div>
 
         
-
-        
           
 
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20machine-learning%22" class="tag" data-tooltip='Show items with the tag "machine-learning"'>
-        machine-learning
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20energy-materials%22" class="tag" data-tooltip='Show items with the tag "energy-materials"'>
-        energy-materials
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20catalysis%22" class="tag" data-tooltip='Show items with the tag "catalysis"'>
-        catalysis
-      </a>
-    
-  </div>
-
+          
+        
 
         
       </div>
@@ -2847,13 +2316,15 @@
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2021" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -2862,7 +2333,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">18.</span>
+          <span class="citation-number">19.</span>
         
         
         
@@ -2894,31 +2365,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20machine-learning%22" class="tag" data-tooltip='Show items with the tag "machine-learning"'>
-        machine-learning
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2021" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -2927,7 +2387,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">17.</span>
+          <span class="citation-number">18.</span>
         
         
         
@@ -2964,13 +2424,15 @@
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2021" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -2979,7 +2441,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">16.</span>
+          <span class="citation-number">17.</span>
         
         
         
@@ -3011,31 +2473,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20electronic-materials%22" class="tag" data-tooltip='Show items with the tag "electronic-materials"'>
-        electronic-materials
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2021" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -3044,7 +2495,7 @@
     <div class="citation-text">
       <div class="citation-left-column">
         
-          <span class="citation-number">15.</span>
+          <span class="citation-number">16.</span>
         
         
         
@@ -3076,17 +2527,55 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20energy-materials%22" class="tag" data-tooltip='Show items with the tag "energy-materials"'>
-        energy-materials
-      </a>
-    
+      </div>
+    </div>
   </div>
+</div>
 
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2021" data-type="paper" data-selected="false">
+            
+              
+
+<div class="citation-container">
+  <div class="citation">
+    
+
+    <div class="citation-text">
+      <div class="citation-left-column">
+        
+          <span class="citation-number">15.</span>
+        
+        
+        
+          <i class="icon fa-solid fa-book-open"></i>
+        
+      </div>
+
+      <div class="citation-content-wrapper">
+        <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ZrnibVwAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=ZrnibVwAAAAJ:k_IJM867U9cC" class="citation-title">
+          Computational Design of Active Hybrid Interface Energy Materials from Scratch and Data Science
+        </a>
+
+        <div class="citation-authors" tabindex="0">
+          <u>Hoje Chun</u>, SJ Hong, B Han
+
+        </div>
+
+        <div class="citation-details">
+          <span class="citation-publisher">2021 AIChE Annual Meeting, 2021</span>
+           · 
+          <span class="citation-date">01 Jan 2021</span>
+          
+          
+        </div>
+
+        
 
         
       </div>
@@ -3094,23 +2583,20 @@
   </div>
 </div>
 
+            
+          </div>
+          
+        
+      </div>
     
-  </div>
-
-  
-
-  <h3 id="2020">2020</h3>
-    
-  
-
-  <div class="list-grid" data-component="citation">
-    
-      
-      
-      
-      
-
-      
+      <div class="publication-year-group" data-year="2020">
+        <h2 class="publication-year-heading">2020</h2>
+        
+          
+          
+          <div class="publication-entry" data-year="2020" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -3151,31 +2637,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20environmental-materials%22" class="tag" data-tooltip='Show items with the tag "environmental-materials"'>
-        environmental-materials
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2020" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -3216,35 +2691,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20energy-materials%22" class="tag" data-tooltip='Show items with the tag "energy-materials"'>
-        energy-materials
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20catalysis%22" class="tag" data-tooltip='Show items with the tag "catalysis"'>
-        catalysis
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2020" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -3285,31 +2745,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20phenomena%22" class="tag" data-tooltip='Show items with the tag "phenomena"'>
-        phenomena
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2020" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -3355,13 +2804,15 @@
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2020" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -3402,35 +2853,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20energy-materials%22" class="tag" data-tooltip='Show items with the tag "energy-materials"'>
-        energy-materials
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20catalysis%22" class="tag" data-tooltip='Show items with the tag "catalysis"'>
-        catalysis
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2020" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -3471,31 +2907,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20energy-materials%22" class="tag" data-tooltip='Show items with the tag "energy-materials"'>
-        energy-materials
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2020" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -3536,41 +2961,25 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20electronic-materials%22" class="tag" data-tooltip='Show items with the tag "electronic-materials"'>
-        electronic-materials
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
+            
+          </div>
+          
+        
+      </div>
     
-  </div>
-
-  
-
-  <h3 id="2019">2019</h3>
-    
-  
-
-  <div class="list-grid" data-component="citation">
-    
-      
-      
-      
-      
-
-      
+      <div class="publication-year-group" data-year="2019">
+        <h2 class="publication-year-heading">2019</h2>
+        
+          
+          
+          <div class="publication-entry" data-year="2019" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -3611,31 +3020,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20environmental-materials%22" class="tag" data-tooltip='Show items with the tag "environmental-materials"'>
-        environmental-materials
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2019" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -3681,23 +3079,20 @@
   </div>
 </div>
 
+            
+          </div>
+          
+        
+      </div>
     
-  </div>
-
-  
-
-  <h3 id="2018">2018</h3>
-    
-  
-
-  <div class="list-grid" data-component="citation">
-    
-      
-      
-      
-      
-
-      
+      <div class="publication-year-group" data-year="2018">
+        <h2 class="publication-year-heading">2018</h2>
+        
+          
+          
+          <div class="publication-entry" data-year="2018" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -3738,31 +3133,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20environmental-materials%22" class="tag" data-tooltip='Show items with the tag "environmental-materials"'>
-        environmental-materials
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2018" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -3808,13 +3192,15 @@
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2018" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -3860,13 +3246,15 @@
   </div>
 </div>
 
-    
-      
-      
-      
-      
-
-      
+            
+          </div>
+          
+        
+          
+          
+          <div class="publication-entry" data-year="2018" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -3907,49 +3295,25 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20machine-learning%22" class="tag" data-tooltip='Show items with the tag "machine-learning"'>
-        machine-learning
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20energy-materials%22" class="tag" data-tooltip='Show items with the tag "energy-materials"'>
-        energy-materials
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20catalysis%22" class="tag" data-tooltip='Show items with the tag "catalysis"'>
-        catalysis
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
+            
+          </div>
+          
+        
+      </div>
     
-  </div>
-
-  
-
-  <h3 id="2016">2016</h3>
-    
-  
-
-  <div class="list-grid" data-component="citation">
-    
-      
-      
-      
-      
-
-      
+      <div class="publication-year-group" data-year="2016">
+        <h2 class="publication-year-heading">2016</h2>
+        
+          
+          
+          <div class="publication-entry" data-year="2016" data-type="paper" data-selected="false">
+            
+              
 
 <div class="citation-container">
   <div class="citation">
@@ -3990,220 +3354,20 @@
         
 
         
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20environmental-materials%22" class="tag" data-tooltip='Show items with the tag "environmental-materials"'>
-        environmental-materials
-      </a>
-    
-  </div>
-
-
-        
       </div>
     </div>
   </div>
 </div>
 
-    
-  </div>
-
-
-</div>
-
-<div id="patents-list" style="display: none;">
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-  <h3 id="2025">2025</h3>
-    
-  
-
-  <div class="list-grid" data-component="citation">
-    
-      
-      
-      
-      
-
-      
-
-<div class="citation-container">
-  <div class="citation">
-    
-
-    <div class="citation-text">
-      <div class="citation-left-column">
-        
-          <span class="citation-number">2.</span>
-        
-        
-        
-          <i class="icon fa-solid fa-file-signature"></i>
+            
+          </div>
+          
         
       </div>
-
-      <div class="citation-content-wrapper">
-        <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ZrnibVwAAAAJ&pagesize=100&citation_for_view=ZrnibVwAAAAJ:e5wmG9Sq2KIC" class="citation-title">
-          Method for designing ternary catalyst using machine learning
-        </a>
-
-        <div class="citation-authors" tabindex="0">
-          NOH Seunghyo, C Hoje, HAN Byungchan
-
-        </div>
-
-        <div class="citation-details">
-          <span class="citation-publisher">US Patent 12,494,270, 2025</span>
-           · 
-          <span class="citation-date">01 Jan 2025</span>
-          
-          
-        </div>
-
-        
-
-        
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20machine-learning%22" class="tag" data-tooltip='Show items with the tag "machine-learning"'>
-        machine-learning
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20methods%22" class="tag" data-tooltip='Show items with the tag "methods"'>
-        methods
-      </a>
     
   </div>
-
-
-        
-      </div>
-    </div>
-  </div>
+  <p class="publication-empty" hidden=""><span class="lang" data-lang="en">No publications in this selection.</span><span class="lang" data-lang="ko">선택한 조건에 해당하는 논문이 없습니다.</span></p>
 </div>
-
-    
-  </div>
-
-  
-
-  <h3 id="2024">2024</h3>
-    
-  
-
-  <div class="list-grid" data-component="citation">
-    
-      
-      
-      
-      
-
-      
-
-<div class="citation-container">
-  <div class="citation">
-    
-
-    <div class="citation-text">
-      <div class="citation-left-column">
-        
-          <span class="citation-number">1.</span>
-        
-        
-        
-          <i class="icon fa-solid fa-file-signature"></i>
-        
-      </div>
-
-      <div class="citation-content-wrapper">
-        <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ZrnibVwAAAAJ&pagesize=100&citation_for_view=ZrnibVwAAAAJ:HDshCWvjkbEC" class="citation-title">
-          Method for predicting potential energy of multicomponent materials
-        </a>
-
-        <div class="citation-authors" tabindex="0">
-          HAN Byungchan, NOH Seunghyo, C Hoje
-
-        </div>
-
-        <div class="citation-details">
-          <span class="citation-publisher">US Patent App. 18/522,562, 2024</span>
-           · 
-          <span class="citation-date">01 Jan 2024</span>
-          
-          
-        </div>
-
-        
-
-        
-          
-
-
-  <div class="tags">
-    
-      <a href="/publications/?search=%22tag:%20machine-learning%22" class="tag" data-tooltip='Show items with the tag "machine-learning"'>
-        machine-learning
-      </a>
-    
-      <a href="/publications/?search=%22tag:%20methods%22" class="tag" data-tooltip='Show items with the tag "methods"'>
-        methods
-      </a>
-    
-  </div>
-
-
-        
-      </div>
-    </div>
-  </div>
-</div>
-
-    
-  </div>
-
-
-</div>
-
-<script>
-  function switchPubTab(tab) {
-    const papersList = document.getElementById('papers-list');
-    const patentsList = document.getElementById('patents-list');
-    const tabPapers = document.getElementById('tab-papers');
-    const tabPatents = document.getElementById('tab-patents');
-    
-    if (tab === 'papers') {
-      papersList.style.display = 'block';
-      patentsList.style.display = 'none';
-      tabPapers.classList.add('active');
-      tabPatents.classList.remove('active');
-    } else {
-      papersList.style.display = 'none';
-      patentsList.style.display = 'block';
-      tabPapers.classList.remove('active');
-      tabPatents.classList.add('active');
-    }
-  }
-</script>
   </section>
 
 
