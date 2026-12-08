@@ -33,6 +33,7 @@
   background: transparent;
   color: var(--dark-gray);
   font: inherit;
+  font-family: var(--heading);
   line-height: 1.4;
   min-height: 40px;
   padding: 8px 12px;
@@ -61,6 +62,7 @@
   background: transparent;
   color: var(--dark-gray);
   font: inherit;
+  font-family: var(--heading);
   font-size: var(--small);
   line-height: 1.4;
   white-space: nowrap;

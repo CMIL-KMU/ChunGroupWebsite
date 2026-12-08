@@ -57,10 +57,14 @@
   filter: var(--featured-shadow);
 }
 #research-slider .citation {
-  background: var(--background);
+  background: color-mix(in srgb, var(--background) 40%, var(--secondary));
   border: 1px solid var(--light-gray);
   border-radius: 8px;
   box-shadow: 0 2px 5px var(--overlay);
+}
+#research-slider .citation-image {
+  background: var(--background-alt);
+  border-right: 1px solid var(--light-gray);
 }
 #research-slider .citation-content-wrapper {
   justify-content: center;
@@ -75,6 +79,12 @@
   text-align: left;
 }
 
+@container (max-width: 800px) {
+  #research-slider .citation-image {
+    border-right: 0;
+    border-bottom: 1px solid var(--light-gray);
+  }
+}
 .home-hero {
   text-align: center;
   margin: 12px auto;
@@ -330,7 +340,7 @@
   border-radius: 50%;
   background: var(--gray);
   opacity: 0.45;
-  transition: background var(--transition), transform var(--transition);
+  transition: background 80ms ease, transform 80ms ease;
 }
 .slider-dots button[aria-current=true]::before {
   background: var(--primary);
