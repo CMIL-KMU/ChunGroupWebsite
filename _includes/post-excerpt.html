@@ -32,6 +32,9 @@
     <div class="post-excerpt-text">
       <a href="{{ url }}">{% include t.html en=title ko=post.title_ko %}</a>
 
+      {% if include.show_excerpt == false %}
+        {% include home-post-meta.html post=post %}
+      {% else %}
       {%
         include post-info.html
         author=post.author
@@ -40,6 +43,7 @@
         tags=post.tags
         show_day=post.show_day
       %}
+      {% endif %}
 
       {% unless include.show_excerpt == false %}
         {% assign excerpt = post.content

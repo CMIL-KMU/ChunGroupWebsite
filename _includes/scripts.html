@@ -7,6 +7,6 @@
 {% assign scripts = site.static_files | where_exp: "file", "file.path contains '/_scripts'" %}
 {% for script in scripts %}
   {% unless page.search == false and script.path == '/_scripts/search.js' %}
-    <script src="{{ script.path | relative_url }}"></script>
+    <script src="{{ script.path | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   {% endunless %}
 {% endfor %}

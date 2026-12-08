@@ -1,0 +1,12 @@
+{% if include.post.show_day == false %}
+  {% assign item_date = include.post.date | date: "%B %Y" %}
+{% else %}
+  {% assign item_date = include.post.date | date: "%B %d, %Y" %}
+{% endif %}
+<div class="home-post-meta">
+  <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">
+    <span aria-hidden="true">{% include icon.html icon="fa-regular fa-calendar" %}</span>
+    <span>{{ item_date }}</span>
+  </time>
+  {% include tags.html tags=include.post.tags link="news" %}
+</div>

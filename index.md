@@ -8,6 +8,8 @@
 {%- endcomment -%}
 {% capture explore_text %}{% include t.html key="home.explore" %}{% endcapture %}
 {% capture join_details_text %}{% include t.html key="home.join_details" %}{% endcapture %}
+{% capture all_publications_text %}{% include t.html key="home.all_publications" %}{% endcapture %}
+{% capture more_news_text %}{% include t.html key="home.more_news" %}{% endcapture %}
 
 <div class="home-hero">
   <h1 class="home-hero-title">{% include t.html en="Computational Materials Intelligence Lab" ko="계산 소재 지능 연구실" %}</h1>
@@ -33,7 +35,7 @@
 
 <div class="home-section-heading">
   <h2>{% include t.html key="home.featured" %}</h2>
-  <a class="home-section-link" href="{{ 'publications' | relative_url }}">{% include t.html key="home.all_publications" %}</a>
+  {% include button.html link="publications" text=all_publications_text icon="fa-solid fa-arrow-right" flip=true style="bare" %}
 </div>
 
 {% assign sorted_publications = site.data.citations | sort: "date" | reverse %}
@@ -54,7 +56,7 @@
 
 <div class="home-section-heading">
   <h2>{% include t.html key="home.updates" %}</h2>
-  <a class="home-section-link" href="{{ 'news' | relative_url }}">{% include t.html key="home.more_news" %}</a>
+  {% include button.html link="news" text=more_news_text icon="fa-solid fa-arrow-right" flip=true style="bare" %}
 </div>
 
 {% assign sorted_posts = site.posts | sort: "date" | reverse %}
@@ -69,17 +71,9 @@
     {% if honors_posts.size > 0 %}
       <ul class="home-highlight-list">
         {% for post in honors_posts limit: 4 %}
-          {% if post.show_day == false %}
-            {% assign item_date = post.date | date: "%B %Y" %}
-          {% else %}
-            {% assign item_date = post.date | date: "%B %d, %Y" %}
-          {% endif %}
           <li>
             <a href="{{ post.url | relative_url | uri_escape }}">{% include t.html en=post.title ko=post.title_ko %}</a>
-            <div class="home-highlight-meta">
-              <time datetime="{{ post.date | date: '%Y-%m-%d' }}"><span aria-hidden="true">{% include icon.html icon="fa-regular fa-calendar" %}</span><span>{{ item_date }}</span></time>
-              {% include tags.html tags=post.tags link="news" %}
-            </div>
+            {% include home-post-meta.html post=post %}
           </li>
         {% endfor %}
       </ul>

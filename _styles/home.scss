@@ -35,10 +35,11 @@
 
 .home-section-heading {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 20px;
-  max-width: 850px;
+  width: calc(100% - 20px);
+  max-width: 830px;
   margin: 0 auto 16px;
 
   h2 {
@@ -51,17 +52,13 @@
   }
 }
 
-.home-section-link {
-  display: inline-flex;
-  align-items: center;
+.home-section-heading .button {
   flex-shrink: 0;
+  max-width: none;
+  margin: 0;
+  padding: 5px 0;
   min-height: 40px;
   font-size: var(--medium);
-  font-weight: var(--semi-bold);
-  text-align: right;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1px;
   white-space: nowrap;
 }
 
@@ -177,7 +174,8 @@
 }
 
 .home-news-grid {
-  max-width: 850px;
+  width: calc(100% - 20px);
+  max-width: 830px;
   margin: 12px auto 0;
   gap: 24px;
 
@@ -188,6 +186,10 @@
   .post-excerpt-text {
     gap: 10px;
     padding: 14px 16px;
+  }
+
+  .slide {
+    padding-inline: 0;
   }
 }
 
@@ -224,33 +226,36 @@
     }
   }
 
+}
+
+// Use one metadata row for both achievements and lab-life cards.
+.home-page .home-post-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  width: 100%;
+  margin-top: 6px;
+  font-size: var(--small);
+
   time {
     display: flex;
     align-items: center;
     gap: 6px;
     margin: 0;
-    font-size: var(--small);
+    white-space: nowrap;
     color: var(--dark-gray);
     font-variant-numeric: tabular-nums;
   }
 
-  .home-highlight-meta {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px 10px;
-    margin-top: 4px;
-  }
-
   .tags {
-    justify-content: flex-start;
-    gap: 6px;
-    margin: 0;
+    // Let extra tags wrap individually instead of moving the entire tag group.
+    display: contents;
   }
 
   .tag {
-    padding: 3px 8px;
-    font-size: var(--small);
+    padding: 5px 10px;
+    font-size: inherit;
     line-height: 1.35;
   }
 }
@@ -325,12 +330,18 @@
   }
 }
 
+@media (max-width: 750px) {
+  .home-news-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 600px) {
   .home-section-heading {
     gap: 12px;
   }
 
-  .home-section-link {
+  .home-section-heading .button {
     font-size: var(--small);
   }
 
@@ -341,6 +352,11 @@
 }
 
 @media (max-width: 500px) {
+  .home-section-heading,
+  .home-news-grid {
+    width: 100%;
+  }
+
   .home-news-grid {
     gap: 20px;
   }
