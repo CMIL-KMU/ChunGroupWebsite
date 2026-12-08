@@ -24,7 +24,8 @@ document.addEventListener("DOMContentLoaded", () => {
       : entry.dataset.type !== "patent";
 
   const render = () => {
-    const availableYears = new Set(entries.filter(matchesView).map(entry => yearBucket(entry.dataset.year)));
+    // Keep the archive year tabs stable, even when a category has no matches.
+    const availableYears = new Set(entries.map(entry => yearBucket(entry.dataset.year)));
     if (year !== "all" && !availableYears.has(year)) year = "all";
     browser.dataset.view = view;
 
@@ -36,7 +37,6 @@ document.addEventListener("DOMContentLoaded", () => {
     for (const button of yearButtons) {
       const value = button.dataset.publicationYear;
       const active = value === year;
-      button.hidden = value !== "all" && !availableYears.has(value);
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", String(active));
     }
