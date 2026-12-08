@@ -1,3 +1,13 @@
+.content-block {
+  text-align: left;
+  text-justify: none;
+}
+
+.content-block p,
+.content-block li {
+  text-align: left;
+}
+
 .content-block > :first-child {
   margin-top: 0;
 }

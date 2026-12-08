@@ -57,14 +57,20 @@
   filter: var(--featured-shadow);
 }
 #research-slider .citation {
-  background: color-mix(in srgb, var(--background) 40%, var(--secondary));
-  border: 1px solid var(--light-gray);
+  background: var(--background);
+  border: 0;
   border-radius: 8px;
   box-shadow: 0 2px 5px var(--overlay);
 }
 #research-slider .citation-image {
   background: var(--background-alt);
-  border-right: 1px solid var(--light-gray);
+  border: 0;
+}
+#research-slider .citation-image img {
+  padding: 8px;
+}
+#research-slider .citation-text {
+  background: var(--background);
 }
 #research-slider .citation-content-wrapper {
   justify-content: center;
@@ -79,12 +85,6 @@
   text-align: left;
 }
 
-@container (max-width: 800px) {
-  #research-slider .citation-image {
-    border-right: 0;
-    border-bottom: 1px solid var(--light-gray);
-  }
-}
 .home-hero {
   text-align: center;
   margin: 12px auto;

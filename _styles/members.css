@@ -11,7 +11,7 @@
   max-width: 100%;
   gap: 2px;
   flex-wrap: nowrap;
-  margin: 0 0 24px;
+  margin: 0 0 18px;
   padding: 3px;
   border-radius: 999px;
   background: var(--background-alt);
@@ -47,8 +47,19 @@
 }
 
 .member-page-title {
-  margin: 0 0 32px;
-  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 24px;
+  text-align: center;
+}
+.member-page-title > .icon {
+  flex-shrink: 0;
+  margin: 0;
+}
+.member-page-title > span {
+  min-width: 0;
 }
 
 .portrait[data-style=round] > .icon {
@@ -67,7 +78,13 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 44px 28px;
   max-width: 820px;
-  margin: 40px auto 24px;
+  margin: 24px auto;
+}
+@media (min-width: 901px) {
+  .member-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 1000px;
+  }
 }
 
 .member-card {
@@ -120,6 +137,9 @@
 }
 
 @media (max-width: 600px) {
+  .pi-profile-links {
+    justify-content: center;
+  }
   .member-tabs a {
     min-width: 0;
     padding: 8px 10px;
@@ -128,7 +148,7 @@
   .member-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px 20px;
-    margin-top: 28px;
+    margin-top: 20px;
   }
   .member-card .portrait-image {
     width: 140px;

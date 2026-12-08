@@ -93,14 +93,106 @@
 .publications-browser .publication-years,
 .publications-browser .publication-topics {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 4px;
-  margin: 18px 0 8px;
+  margin: 0;
   font-size: var(--small);
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px 8px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
 }
-.publications-browser .publication-topics {
+.publications-browser .publication-years > *,
+.publications-browser .publication-topics > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+  scroll-snap-align: start;
+}
+.publications-browser .publication-scroll {
+  position: relative;
+  margin: 18px 0 8px;
+}
+.publications-browser .publication-scroll + .publication-scroll {
   margin-top: 8px;
+}
+.publications-browser .publication-scroll::before, .publications-browser .publication-scroll::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 42px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+}
+.publications-browser .publication-scroll::before {
+  left: 0;
+  background: linear-gradient(to right, var(--background) 30%, transparent);
+}
+.publications-browser .publication-scroll::after {
+  right: 0;
+  background: linear-gradient(to left, var(--background) 30%, transparent);
+}
+.publications-browser .publication-scroll.has-start::before, .publications-browser .publication-scroll.has-end::after {
+  opacity: 1;
+}
+.publications-browser .publication-scroll > button {
+  position: absolute;
+  top: 6px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--light-gray);
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--primary);
+  box-shadow: 0 2px 6px var(--overlay);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.publications-browser .publication-scroll .filter-scroll-prev {
+  left: 0;
+}
+.publications-browser .publication-scroll .filter-scroll-next {
+  right: 0;
+}
+.publications-browser .publication-results-summary {
+  scroll-margin-top: 100px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 8px 0 16px;
+}
+.publications-browser .publication-results-summary .publication-result-count {
+  margin: 0;
+}
+.publications-browser .publication-reset, .publications-browser .publication-author-filter {
+  padding: 8px 12px;
+  min-height: 40px;
+  border: 1px solid var(--light-gray);
+  border-radius: 6px;
+  background: var(--background-alt);
+  color: var(--primary);
+  font-size: var(--small);
+  cursor: pointer;
+}
+.publications-browser .publication-reset:disabled, .publications-browser .publication-author-filter:disabled {
+  color: var(--gray);
+  cursor: default;
+  opacity: 0.6;
+}
+.publications-browser .publication-author-filter {
+  margin-bottom: 20px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: left;
 }
 .publications-browser .publication-topic {
   display: inline-flex;
@@ -151,7 +243,7 @@
   color: var(--gray);
   font-size: var(--small);
 }
-.publications-browser .publication-year-group + .publication-year-group {
+.publications-browser .publication-year-group:not([hidden]) ~ .publication-year-group:not([hidden]) {
   margin-top: 32px;
 }
 .publications-browser .publication-year-heading {
@@ -205,29 +297,42 @@
   padding: 24px 0;
   color: var(--gray);
 }
+.publications-browser .publication-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+.publications-browser .publication-pagination a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: var(--rounded);
+  font-size: var(--small);
+  text-decoration: none;
+}
+.publications-browser .publication-pagination a[aria-current=page] {
+  background: var(--secondary);
+  font-weight: var(--bold);
+}
+.publications-browser .publication-pagination a:hover {
+  background: var(--background-alt);
+}
+.publications-browser .publication-pagination a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
 
 [data-dark=true] .publications-browser .publication-topic-dot {
   background: color-mix(in srgb, var(--topic-color, var(--brand-silver)) 70%, white);
 }
 
 @media (max-width: 600px) {
-  .publications-browser .publication-years,
-  .publications-browser .publication-topics {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overflow-y: hidden;
-    max-width: 100%;
-    padding: 4px 2px 8px;
-    scroll-snap-type: x proximity;
-    scrollbar-width: thin;
-    -webkit-overflow-scrolling: touch;
-  }
-  .publications-browser .publication-years > *,
-  .publications-browser .publication-topics > * {
-    flex-shrink: 0;
-    white-space: nowrap;
-    scroll-snap-align: start;
-  }
   .publications-browser .publication-filter {
     font-size: var(--small);
     padding: 8px 10px;

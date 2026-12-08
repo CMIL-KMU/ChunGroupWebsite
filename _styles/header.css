@@ -139,6 +139,11 @@ header[data-big] {
     padding-bottom: 28px;
   }
 }
+@media (max-width: 700px) {
+  header[data-big] {
+    padding-block: 48px;
+  }
+}
 header[data-big] .home {
   flex-direction: column;
   flex-grow: 0;

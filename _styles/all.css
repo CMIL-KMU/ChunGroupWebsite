@@ -7,4 +7,11 @@
   text-size-adjust: none;
 }
 
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
 /*# sourceMappingURL=all.css.map */
