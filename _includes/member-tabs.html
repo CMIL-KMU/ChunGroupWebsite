@@ -1,7 +1,7 @@
 {% assign principal_investigator = site.members | where: "role", "principal-investigator" | first %}
 <nav class="member-tabs" aria-label="People">
   {% if principal_investigator %}
-    <a href="{{ principal_investigator.url | relative_url }}"{% if include.active == "pi" %} aria-current="page"{% endif %}>PI</a>
+    <a href="{{ principal_investigator.url | relative_url }}"{% if include.active == "pi" %} aria-current="page"{% endif %}>Principal investigator</a>
   {% endif %}
   <a href="{{ '/team/' | relative_url }}"{% if include.active == "team" %} aria-current="page"{% endif %}>Team</a>
   <a href="{{ '/alumni/' | relative_url }}"{% if include.active == "alumni" %} aria-current="page"{% endif %}>Alumni</a>

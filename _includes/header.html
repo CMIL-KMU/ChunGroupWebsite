@@ -8,7 +8,7 @@
 
 <header class="background" style="--image: url('{{ image | relative_url | uri_escape }}')" {% if dark==true or
     dark==false %} data-dark="{{ dark }}" {% endif %} {% if page.url=="/" %} data-big {% endif %}>
-    <a href="{{ "/" | relative_url }}" class="home">
+    <a href="{{ "/" | relative_url }}" class="home"{% if page.url == "/" %} aria-current="page"{% endif %}>
         {% if logo %}
         <span class="logo">
             {% if svg %}
@@ -32,19 +32,8 @@
 
     <input class="nav-toggle" type="checkbox" aria-label="show/hide nav">
 
-    <nav>
-        {% assign pages = site.pages
-        | where_exp: "page", "page.nav"
-        | sort: "nav.order"
-        %}
-        {% for page in pages %}
-        {% if page.nav %}
-        <a href="{{ page.dir | relative_url | uri_escape }}" data-tooltip="{{ page.nav.tooltip | xml_escape }}">
-
-            {% include t.html en=page.title %}
-        </a>
-        {% endif %}
-        {% endfor %}
+    <nav aria-label="Main navigation">
+        {% include navigation-links.html %}
     </nav>
 
 </header>

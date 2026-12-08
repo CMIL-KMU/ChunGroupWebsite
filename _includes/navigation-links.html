@@ -1,0 +1,21 @@
+{% comment %}Share current-section detection between the main and compact menus.{% endcomment %}
+{% assign path_parts = page.url | split: "/" %}
+{% assign current_section = page.nav_section | default: path_parts[1] %}
+{% if page.collection == "members" or page.layout == "member" or current_section == "members" or current_section == "alumni" %}
+  {% assign current_section = "team" %}
+{% elsif page.collection == "posts" or page.layout == "post" %}
+  {% assign current_section = "news" %}
+{% endif %}
+{% assign navigation_pages = site.pages | where_exp: "item", "item.nav" | sort: "nav.order" %}
+{% for nav_item in navigation_pages %}
+  {% assign item_section = nav_item.dir | split: "/" | last %}
+  <a
+    href="{{ nav_item.dir | relative_url | uri_escape }}"
+    data-tooltip="{{ nav_item.nav.tooltip | xml_escape }}"
+    {% if page.url == nav_item.url %}
+      aria-current="page"
+    {% elsif current_section == item_section %}
+      aria-current="location"
+    {% endif %}
+  >{% include t.html en=nav_item.title %}</a>
+{% endfor %}

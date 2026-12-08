@@ -1,0 +1,21 @@
+---
+---
+
+header nav > a[aria-current],
+.mini-nav nav > a[aria-current] {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+// The lab name is the Home link, including in the compact menu after scrolling.
+header .home[aria-current="page"] .title,
+.mini-nav-home[aria-current="page"] .title {
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}

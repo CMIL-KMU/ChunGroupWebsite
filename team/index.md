@@ -5,11 +5,9 @@ nav:
   tooltip: About our team
 ---
 
-# {% include t.html key="team.heading" %}
-
-Current members of the Chun research group.
-
 {% include member-tabs.html active="team" %}
+
+<h1 class="member-page-title">{% include t.html key="team.heading" %}</h1>
 
 {% include member-list.html exclude_pi=true %}
 

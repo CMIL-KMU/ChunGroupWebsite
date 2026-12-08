@@ -67,13 +67,19 @@ document.addEventListener('DOMContentLoaded', () => {
       button.setAttribute('aria-controls', slider.id);
     });
 
+    const indexAt = position => ((position - offset) % count + count) % count;
+    const updateDots = index => {
+      buttons.forEach((button, i) => {
+        if (i === index) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
+      });
+    };
     const updateActive = index => {
       active = index;
+      updateDots(index);
       slides.forEach((slide, i) => {
         slide.inert = i !== active;
         slide.setAttribute('aria-hidden', String(i !== active));
-        if (i === active) buttons[i].setAttribute('aria-current', 'true');
-        else buttons[i].removeAttribute('aria-current');
       });
     };
     const jump = position => {
@@ -93,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // A previous instant reset can dispatch scrollend after a new move began.
       if (moving && target !== position) return;
       if (Math.abs(slider.scrollLeft - position * width) > 1) return;
-      const index = ((position - offset) % count + count) % count;
+      const index = indexAt(position);
       updateActive(index);
       if (circular && (position === 0 || position === count + 1)) jump(index + offset);
       moving = false;
@@ -114,6 +120,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (position === active + offset) return;
       target = position;
       moving = true;
+      // Acknowledge arrow/dot/keyboard input immediately, before smooth scrolling.
+      updateDots(indexAt(position));
       slider.scrollTo({
         left: position * slideWidth(),
         behavior: reducedMotion.matches ? 'instant' : 'smooth'
@@ -123,8 +131,13 @@ document.addEventListener('DOMContentLoaded', () => {
     slider.moveSlide = move;
     slider.addEventListener('scroll', () => {
       clearTimeout(timer);
+      // Native touch/trackpad scrolling follows the nearest slide as it moves.
+      // Programmatic moves keep their destination selected throughout animation.
+      if (!moving && slideWidth() && slideWidth() === lastWidth) {
+        updateDots(indexAt(Math.round(slider.scrollLeft / slideWidth())));
+      }
       // scrollend is not available in every supported browser.
-      timer = setTimeout(settle, 160);
+      timer = setTimeout(settle, 80);
     }, { passive: true });
     slider.addEventListener('scrollend', settle);
     const interrupt = () => {
