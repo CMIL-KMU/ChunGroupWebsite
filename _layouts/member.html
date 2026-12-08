@@ -4,7 +4,7 @@ layout: default
 
 {% if page.role == "principal-investigator" %}
 {% include member-tabs.html active="pi" %}
-<h1 class="member-page-title">{{ page.name }}</h1>
+<h1 class="member-page-title"><i class="icon fa-solid fa-user-tie" aria-hidden="true"></i><span>Principal investigator</span></h1>
 {% endif %}
 
 {% capture floatcontent %}
@@ -15,7 +15,7 @@ layout: default
   {% include portrait.html lookup=page.slug %}
 {% endif %}
 
-<div class="profile-links">
+<div class="profile-links{% if page.role == 'principal-investigator' %} pi-profile-links{% endif %}">
     {% for link in page.links %}
       {% assign key = link[0] %}
       {% assign value = link[1] %}
@@ -29,35 +29,8 @@ layout: default
 
 {{ content }}
 
-{% assign aliases = page.aliases
-  | default: page.name
-  | default: page.title
-  | join: ","
-  | split: ","
-  | array_filter
-%}
-
-{% capture search -%}
-  publications/?search={% for alias in aliases %}"{{ alias }}" {% endfor %}
-{%- endcapture %}
-
 {% assign who = page.name | default: page.title %}
-{% capture papers_en %}Search for {{ who }}'s papers on the Publications page{% endcapture %}
-
+{% capture author_link %}{{ '/publications/' | relative_url }}?author={{ who | url_encode }}{% endcapture %}
 <p class="center">
-  <a href="{{ search | relative_url | uri_escape }}">
-    {% include t.html en=papers_en %}
-  </a>
+  <a href="{{ author_link | xml_escape }}">View {{ who | xml_escape }}'s publications</a>
 </p>
-
-{% capture search -%}
-  blog/?search={{ page.name }}
-{%- endcapture %}
-
-<!--
-<p class="center">
-  <a href="{{ search | relative_url | uri_escape }}">
-    See {{ page.name | default: page.title }}'s posts on the Blog page
-  </a>
-</p>
--->

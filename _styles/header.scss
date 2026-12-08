@@ -156,6 +156,10 @@ header[data-big] {
     padding-bottom: 28px;
   }
 
+  @media (max-width: $collapse) {
+    padding-block: 48px;
+  }
+
   @if $sticky {
     top: unset;
   }

@@ -12,6 +12,7 @@
   const infoBoxSelector = ".search-info";
   // tags element
   const tagSelector = ".tag";
+  const newsMobile = matchMedia("(max-width: 600px)");
 
   // split search query into terms, phrases, and tags
   const splitQuery = (query) => {
@@ -101,7 +102,7 @@
     const nav = document.querySelector('.news-pagination');
     const status = document.querySelector('.news-page-status');
     const posts = matched.filter(element => list.contains(element));
-    const size = Number(list.dataset.pageSize);
+    const size = Number(newsMobile.matches ? list.dataset.mobilePageSize || list.dataset.pageSize : list.dataset.pageSize);
     const pages = Math.max(1, Math.ceil(posts.length / size));
     const url = new URL(location.href);
     const requested = Number(url.searchParams.get('page'));
@@ -264,4 +265,19 @@
   window.addEventListener("popstate", searchFromUrl);
   // after tags load
   window.addEventListener("tagsfetched", searchFromUrl);
+  // Preserve the first visible item's position when the page size changes.
+  newsMobile.addEventListener("change", () => {
+    const list = document.querySelector('.news-list[data-mobile-page-size]');
+    if (!list) return;
+    const desktop = Number(list.dataset.pageSize);
+    const mobile = Number(list.dataset.mobilePageSize);
+    const url = new URL(location.href);
+    const current = Math.max(1, Number(url.searchParams.get('page')) || 1);
+    const previousSize = newsMobile.matches ? desktop : mobile;
+    const nextSize = newsMobile.matches ? mobile : desktop;
+    const next = Math.floor((current - 1) * previousSize / nextSize) + 1;
+    next === 1 ? url.searchParams.delete('page') : url.searchParams.set('page', next);
+    history.replaceState(null, '', url);
+    searchFromUrl();
+  });
 }

@@ -8,19 +8,23 @@
   {% endif %}
 >
   <a
-    {% if include.link %}
+    {% if include.zoom %}
+      href="{{ include.image | relative_url | uri_escape }}"
+      data-image-viewer
+    {% elsif include.link %}
       href="{{ include.link | relative_url | uri_escape }}"
     {% endif %}
     class="feature-image"
-    aria-label="{{ include.title | default: "feature link" | regex_strip }}"
+    aria-label="{% if include.zoom %}Expand diagram: {% endif %}{{ include.alt | default: include.title | default: 'feature link' | xml_escape }}"
   >
   <img
     src="{{ include.image | relative_url | uri_escape }}"
     loading="lazy"
-    alt="{{ include.title | default: "feature image" | regex_strip }}"
+    alt="{{ include.alt | default: include.title | default: 'feature image' | xml_escape }}"
     class="{% if include.fit %}fit-{{ include.fit }}{% endif %}"
     {% include fallback.html %}
   >
+  {% if include.zoom %}<span class="feature-expand">Expand diagram ↗</span>{% endif %}
   </a>
   <div class="feature-text">
     {% if include.title %}

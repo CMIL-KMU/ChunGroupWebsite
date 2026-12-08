@@ -7,7 +7,7 @@ nav:
 
 {% include member-tabs.html active="team" %}
 
-<h1 class="member-page-title">{% include t.html key="team.heading" %}</h1>
+<h1 class="member-page-title"><i class="icon fa-solid fa-users" aria-hidden="true"></i><span>{% include t.html key="team.heading" %}</span></h1>
 
 {% include member-list.html exclude_pi=true %}
 

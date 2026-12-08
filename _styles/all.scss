@@ -9,3 +9,11 @@
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
 }
+
+// Form controls must use the site's font rather than browser UI defaults.
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}

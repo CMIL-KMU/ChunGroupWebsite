@@ -12,7 +12,7 @@ nav:
 {% include search-info.html %}
 
 <p class="news-page-status" role="status" aria-live="polite"></p>
-<div class="news-list" data-page-size="10">
+<div class="news-list" data-page-size="10" data-mobile-page-size="5">
   {% assign news_posts = site.posts | sort: 'date' | reverse %}
   {% for post in news_posts %}
     {% include post-excerpt.html lookup=post.slug %}

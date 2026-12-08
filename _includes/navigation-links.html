@@ -11,7 +11,6 @@
   {% assign item_section = nav_item.dir | split: "/" | last %}
   <a
     href="{{ nav_item.dir | relative_url | uri_escape }}"
-    data-tooltip="{{ nav_item.nav.tooltip | xml_escape }}"
     {% if page.url == nav_item.url %}
       aria-current="page"
     {% elsif current_section == item_section %}

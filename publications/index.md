@@ -30,7 +30,15 @@ selected_publications:
     </a>
   </div>
 
-  <div class="publication-years" role="group" aria-label="Publication year">
+  <div class="publication-author-index" hidden>
+    {% for member in site.members %}
+      <span data-member-name="{{ member.name | xml_escape }}" data-author-aliases="{{ member.aliases | jsonify | xml_escape }}"></span>
+    {% endfor %}
+  </div>
+  <div class="publication-scroll" data-filter-scroll>
+    <button type="button" class="filter-scroll-prev" aria-label="Scroll years left" aria-controls="publication-years-row" hidden>‹</button>
+    <button type="button" class="filter-scroll-next" aria-label="Scroll years right" aria-controls="publication-years-row" hidden>›</button>
+  <div id="publication-years-row" class="publication-years" role="group" aria-label="Publication year">
     <span class="publication-years-label">{% include t.html key="publications.year" %}</span>
     <button type="button" class="publication-year publication-option active" data-publication-year="all" aria-pressed="true" aria-controls="publication-results">{% include t.html key="publications.all_years" %}</button>
     {% assign has_older_publications = false %}
@@ -47,7 +55,11 @@ selected_publications:
     {% endif %}
   </div>
 
-  <div class="publication-topics" role="group" aria-label="Publication topics">
+  </div>
+  <div class="publication-scroll" data-filter-scroll>
+    <button type="button" class="filter-scroll-prev" aria-label="Scroll topics left" aria-controls="publication-topics-row" hidden>‹</button>
+    <button type="button" class="filter-scroll-next" aria-label="Scroll topics right" aria-controls="publication-topics-row" hidden>›</button>
+  <div id="publication-topics-row" class="publication-topics" role="group" aria-label="Publication topics">
     <span class="publication-topics-label">{% include t.html key="publications.topics" %}</span>
     <button type="button" class="publication-topic publication-option active" data-publication-topic="all" aria-pressed="true" aria-controls="publication-results">{% include t.html key="publications.all_topics" %}</button>
     {% for topic in site.data.publication_topics %}
@@ -55,7 +67,12 @@ selected_publications:
     {% endfor %}
   </div>
 
-  <p class="publication-result-count" role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+  <div class="publication-results-summary">
+    <p class="publication-result-count" role="status" aria-live="polite" aria-atomic="true"></p>
+    <button type="button" class="publication-reset" disabled>Reset filters</button>
+  </div>
+  <button type="button" class="publication-author-filter" hidden></button>
   <div id="publication-results">
     {% assign publication_number = publications.size | minus: patents.size %}
     {% assign patent_number = patents.size %}
@@ -71,7 +88,7 @@ selected_publications:
           {% if publication.type == 'patent' %}
             {% assign entry_number = patent_number %}
           {% endif %}
-          <div class="publication-entry" data-publication-id="{{ publication.id | xml_escape }}" data-year="{{ year.name }}" data-type="{{ publication.type | default: 'paper' }}" data-selected="{{ is_selected }}" data-topics="{{ publication.tags | join: '|' | replace: ' ', '-' | xml_escape }}">
+          <div class="publication-entry" data-authors="{{ publication.authors | jsonify | xml_escape }}" data-publication-id="{{ publication.id | xml_escape }}" data-year="{{ year.name }}" data-type="{{ publication.type | default: 'paper' }}" data-selected="{{ is_selected }}" data-topics="{{ publication.tags | join: '|' | replace: ' ', '-' | xml_escape }}">
             {% if is_selected %}
               {% include citation.html lookup=publication.id number=entry_number style="rich" all_authors=true reference_style=true %}
             {% else %}
@@ -88,4 +105,5 @@ selected_publications:
     {% endfor %}
   </div>
   <p class="publication-empty" hidden>{% include t.html key="publications.empty" %}</p>
+  <nav class="publication-pagination" aria-label="Publication pages" hidden></nav>
 </div>
