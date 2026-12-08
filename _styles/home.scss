@@ -9,11 +9,6 @@
     padding-bottom: 28px;
   }
 
-  > section > h1 {
-    margin: 0 0 20px;
-    font-size: var(--xl);
-  }
-
   .slider-wrapper {
     margin: 8px auto;
   }
@@ -38,15 +33,45 @@
   }
 }
 
-.home-section-cta {
+.home-section-heading {
   display: flex;
-  justify-content: center;
-  margin: 8px auto 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 850px;
+  margin: 0 auto 16px;
 
-  .button {
+  h2 {
+    min-width: 0;
     margin: 0;
-    min-height: 40px;
-    font-size: var(--medium);
+    padding: 0;
+    border: 0;
+    font-size: var(--xl);
+    text-align: left;
+  }
+}
+
+.home-section-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-height: 40px;
+  font-size: var(--medium);
+  font-weight: var(--semi-bold);
+  text-align: right;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  white-space: nowrap;
+}
+
+#research-slider {
+  .citation-title,
+  .citation-authors,
+  .citation-details,
+  .citation-description {
+    text-align: justify;
+    text-justify: inter-word;
   }
 }
 
@@ -159,6 +184,11 @@
   .post-excerpt-image {
     height: 160px;
   }
+
+  .post-excerpt-text {
+    gap: 10px;
+    padding: 14px 16px;
+  }
 }
 
 // Honors & achievements: title + date rows separated by hairlines.
@@ -181,7 +211,7 @@
     }
   }
 
-  a {
+  > li > a {
     display: block;
     font-size: var(--medium);
     font-weight: var(--bold);
@@ -195,11 +225,33 @@
   }
 
   time {
-    display: block;
-    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
     font-size: var(--small);
     color: var(--dark-gray);
     font-variant-numeric: tabular-nums;
+  }
+
+  .home-highlight-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin-top: 4px;
+  }
+
+  .tags {
+    justify-content: flex-start;
+    gap: 6px;
+    margin: 0;
+  }
+
+  .tag {
+    padding: 3px 8px;
+    font-size: var(--small);
+    line-height: 1.35;
   }
 }
 
@@ -274,6 +326,14 @@
 }
 
 @media (max-width: 600px) {
+  .home-section-heading {
+    gap: 12px;
+  }
+
+  .home-section-link {
+    font-size: var(--small);
+  }
+
   .home-page > section {
     padding-top: 20px;
     padding-bottom: 20px;

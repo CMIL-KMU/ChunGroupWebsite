@@ -21,8 +21,8 @@ selected_publications:
 <div class="publications-browser" data-view="all">
   <div class="publications-toolbar">
     <div class="publication-tabs" role="group" aria-label="Publication category">
-      <button type="button" class="publication-filter active" data-publication-view="all" aria-pressed="true" aria-controls="publication-results">{% include t.html key="publications.all" %}</button>
       <button type="button" class="publication-filter" data-publication-view="selected" aria-pressed="false" aria-controls="publication-results">{% include t.html key="publications.selected" %}</button>
+      <button type="button" class="publication-filter active" data-publication-view="all" aria-pressed="true" aria-controls="publication-results">{% include t.html key="publications.all" %}</button>
       <button type="button" class="publication-filter" data-publication-view="patents" aria-pressed="false" aria-controls="publication-results">{% include t.html key="publications.tab_patents" %}</button>
     </div>
     <a href="https://scholar.google.com/citations?hl=en&user=ZrnibVwAAAAJ&sortby=pubdate" class="publication-scholar-link" target="_blank" rel="noopener">
@@ -33,8 +33,25 @@ selected_publications:
   <div class="publication-years" role="group" aria-label="Publication year">
     <span class="publication-years-label">{% include t.html key="publications.year" %}</span>
     <button type="button" class="publication-year active" data-publication-year="all" aria-pressed="true" aria-controls="publication-results">{% include t.html key="publications.all_years" %}</button>
+    {% assign has_older_publications = false %}
     {% for year in publication_years %}
-      <button type="button" class="publication-year" data-publication-year="{{ year.name }}" aria-pressed="false" aria-controls="publication-results">{{ year.name }}</button>
+      {% assign year_number = year.name | plus: 0 %}
+      {% if year_number > 2023 %}
+        <button type="button" class="publication-year" data-publication-year="{{ year.name }}" aria-pressed="false" aria-controls="publication-results">{{ year.name }}</button>
+      {% else %}
+        {% assign has_older_publications = true %}
+      {% endif %}
+    {% endfor %}
+    {% if has_older_publications %}
+      <button type="button" class="publication-year" data-publication-year="2023-and-earlier" aria-pressed="false" aria-controls="publication-results" aria-label="2023 and earlier">2023~</button>
+    {% endif %}
+  </div>
+
+  <div class="publication-topics" role="group" aria-label="Publication topics">
+    <span class="publication-topics-label">{% include t.html key="publications.topics" %}</span>
+    <button type="button" class="publication-topic active" data-publication-topic="all" aria-pressed="true" aria-controls="publication-results">{% include t.html key="publications.all_topics" %}</button>
+    {% for topic in site.data.publication_topics %}
+      <button type="button" class="publication-topic" data-publication-topic="{{ topic.id }}" aria-pressed="false" aria-controls="publication-results">{% include t.html en=topic.en ko=topic.ko %}</button>
     {% endfor %}
   </div>
 
@@ -49,7 +66,7 @@ selected_publications:
           {% if page.selected_publications contains publication.id %}
             {% assign is_selected = true %}
           {% endif %}
-          <div class="publication-entry" data-year="{{ year.name }}" data-type="{{ publication.type | default: 'paper' }}" data-selected="{{ is_selected }}">
+          <div class="publication-entry" data-year="{{ year.name }}" data-type="{{ publication.type | default: 'paper' }}" data-selected="{{ is_selected }}" data-topics="{{ publication.tags | join: '|' | replace: ' ', '-' | xml_escape }}">
             {% if is_selected %}
               {% include citation.html lookup=publication.id number=publication_number style="rich" hide_tags=true %}
             {% else %}

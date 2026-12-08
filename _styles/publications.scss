@@ -23,7 +23,8 @@
   }
 
   .publication-filter,
-  .publication-year {
+  .publication-year,
+  .publication-topic {
     border: 1px solid transparent;
     border-radius: var(--rounded);
     background: transparent;
@@ -61,7 +62,8 @@
     min-height: 40px;
   }
 
-  .publication-years {
+  .publication-years,
+  .publication-topics {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -70,7 +72,12 @@
     font-size: var(--small);
   }
 
-  .publication-years-label {
+  .publication-topics {
+    margin-top: 8px;
+  }
+
+  .publication-years-label,
+  .publication-topics-label {
     margin-right: 8px;
     color: var(--gray);
   }

@@ -41,27 +41,29 @@
         show_day=post.show_day
       %}
 
-      {% assign excerpt = post.content
-        | default: ""
-        | regex_scan: "<!-- excerpt start -->(.*)<!-- excerpt end -->", true
-        | default: post.excerpt
-        | default: ""
-        | strip_html
-      %}
-      {% assign search = post.content
-        | strip_html
-        | strip_newlines
-        | regex_strip
-      %}
-      {% comment %}
-        The excerpt is pulled out of the post body and stripped of markup, so
-        the paired-span trick cannot survive the round trip. A post therefore
-        carries its Korean excerpt in front matter as `excerpt_ko`, and the
-        pair is assembled here.
-      {% endcomment %}
-      <p data-search="{{ search }}">
-        {% include t.html en=excerpt ko=post.excerpt_ko %}
-      </p>
+      {% unless include.show_excerpt == false %}
+        {% assign excerpt = post.content
+          | default: ""
+          | regex_scan: "<!-- excerpt start -->(.*)<!-- excerpt end -->", true
+          | default: post.excerpt
+          | default: ""
+          | strip_html
+        %}
+        {% assign search = post.content
+          | strip_html
+          | strip_newlines
+          | regex_strip
+        %}
+        {% comment %}
+          The excerpt is pulled out of the post body and stripped of markup, so
+          the paired-span trick cannot survive the round trip. A post therefore
+          carries its Korean excerpt in front matter as `excerpt_ko`, and the
+          pair is assembled here.
+        {% endcomment %}
+        <p data-search="{{ search }}">
+          {% include t.html en=excerpt ko=post.excerpt_ko %}
+        </p>
+      {% endunless %}
     </div>
   </div>
 </div>

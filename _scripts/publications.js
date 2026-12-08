@@ -1,4 +1,4 @@
-// Filter the same, chronologically ordered list by category and year.
+// Filter the same, chronologically ordered list by category, year, and topic.
 document.addEventListener("DOMContentLoaded", () => {
   const browser = document.querySelector(".publications-browser");
   if (!browser) return;
@@ -7,10 +7,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const groups = [...browser.querySelectorAll(".publication-year-group")];
   const viewButtons = [...browser.querySelectorAll("[data-publication-view]")];
   const yearButtons = [...browser.querySelectorAll("[data-publication-year]")];
+  const topicButtons = [...browser.querySelectorAll("[data-publication-topic]")];
   const count = browser.querySelector(".publication-result-count");
   const empty = browser.querySelector(".publication-empty");
   let view = "all";
   let year = "all";
+  let topic = "all";
+  const yearBucket = (value) => /^\d{4}$/.test(value) && Number(value) <= 2023
+    ? "2023-and-earlier"
+    : value;
 
   const matchesView = (entry) => view === "selected"
     ? entry.dataset.selected === "true"
@@ -19,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
       : entry.dataset.type !== "patent";
 
   const render = () => {
-    const availableYears = new Set(entries.filter(matchesView).map(entry => entry.dataset.year));
+    const availableYears = new Set(entries.filter(matchesView).map(entry => yearBucket(entry.dataset.year)));
     if (year !== "all" && !availableYears.has(year)) year = "all";
     browser.dataset.view = view;
 
@@ -35,10 +40,17 @@ document.addEventListener("DOMContentLoaded", () => {
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", String(active));
     }
+    for (const button of topicButtons) {
+      const active = button.dataset.publicationTopic === topic;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    }
 
     let visible = 0;
     for (const entry of entries) {
-      entry.hidden = !matchesView(entry) || (year !== "all" && entry.dataset.year !== year);
+      entry.hidden = !matchesView(entry)
+        || (year !== "all" && yearBucket(entry.dataset.year) !== year)
+        || (topic !== "all" && !(entry.dataset.topics || "").split("|").includes(topic));
       if (!entry.hidden) visible++;
     }
     for (const group of groups) {
@@ -54,13 +66,16 @@ document.addEventListener("DOMContentLoaded", () => {
     url.searchParams.delete("search");
     view === "all" ? url.searchParams.delete("view") : url.searchParams.set("view", view);
     year === "all" ? url.searchParams.delete("year") : url.searchParams.set("year", year);
+    topic === "all" ? url.searchParams.delete("topic") : url.searchParams.set("topic", topic);
     history.replaceState(null, "", url);
   };
 
   const readUrl = () => {
     const params = new URLSearchParams(location.search);
     view = ["selected", "patents"].includes(params.get("view")) ? params.get("view") : "all";
-    year = params.get("year") || "all";
+    year = yearBucket(params.get("year") || "all");
+    topic = topicButtons.some(button => button.dataset.publicationTopic === params.get("topic"))
+      ? params.get("topic") : "all";
     render();
   };
 
@@ -74,6 +89,13 @@ document.addEventListener("DOMContentLoaded", () => {
   for (const button of yearButtons) {
     button.addEventListener("click", () => {
       year = button.dataset.publicationYear;
+      render();
+      updateUrl();
+    });
+  }
+  for (const button of topicButtons) {
+    button.addEventListener("click", () => {
+      topic = button.dataset.publicationTopic;
       render();
       updateUrl();
     });

@@ -7,8 +7,6 @@
   parameter, and a Liquid parameter cannot itself contain a tag.
 {%- endcomment -%}
 {% capture explore_text %}{% include t.html key="home.explore" %}{% endcapture %}
-{% capture all_pubs_text %}{% include t.html key="home.all_publications" %}{% endcapture %}
-{% capture more_news_text %}{% include t.html key="home.more_news" %}{% endcapture %}
 {% capture join_details_text %}{% include t.html key="home.join_details" %}{% endcapture %}
 
 <div class="home-hero">
@@ -33,7 +31,10 @@
 
 <!-- section break -->
 
-# {% include icon.html icon="fa-solid fa-fire" %}{% include t.html key="home.featured" %}
+<div class="home-section-heading">
+  <h2>{% include t.html key="home.featured" %}</h2>
+  <a class="home-section-link" href="{{ 'publications' | relative_url }}">{% include t.html key="home.all_publications" %}</a>
+</div>
 
 {% assign sorted_publications = site.data.citations | sort: "date" | reverse %}
 {% assign featured_publications = sorted_publications | where_exp: "citation", "citation.image != nil" | limit: 4 %}
@@ -42,26 +43,19 @@
   <div class="slider-container" id="research-slider">
     {% for pub in featured_publications %}
       <div class="slide">
-        {% include citation.html style="rich" lookup=pub.id %}
+        {% include citation.html style="rich" lookup=pub.id hide_marker=true %}
       </div>
     {% endfor %}
   </div>
   <button class="slider-arrow next" onclick="scrollSlider('research-slider', 1)" aria-label="Next slider item">❯</button>
 </div>
 
-<div class="home-section-cta">
-  {%
-    include button.html
-    link="publications"
-    text=all_pubs_text
-    icon="fa-solid fa-book"
-    style="bare"
-  %}
-</div>
-
 <!-- section break -->
 
-# {% include icon.html icon="fa-solid fa-newspaper" %}{% include t.html key="home.updates" %}
+<div class="home-section-heading">
+  <h2>{% include t.html key="home.updates" %}</h2>
+  <a class="home-section-link" href="{{ 'news' | relative_url }}">{% include t.html key="home.more_news" %}</a>
+</div>
 
 {% assign sorted_posts = site.posts | sort: "date" | reverse %}
 <div class="cols home-news-grid" style="--cols: 2;">
@@ -82,7 +76,10 @@
           {% endif %}
           <li>
             <a href="{{ post.url | relative_url | uri_escape }}">{% include t.html en=post.title ko=post.title_ko %}</a>
-            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ item_date }}</time>
+            <div class="home-highlight-meta">
+              <time datetime="{{ post.date | date: '%Y-%m-%d' }}"><span aria-hidden="true">{% include icon.html icon="fa-regular fa-calendar" %}</span><span>{{ item_date }}</span></time>
+              {% include tags.html tags=post.tags link="news" %}
+            </div>
           </li>
         {% endfor %}
       </ul>
@@ -99,7 +96,7 @@
         <div class="slider-container" id="lab-life-slider">
           {% for post in lab_life_posts limit: 5 %}
             <div class="slide">
-              {% include post-excerpt.html lookup=post.slug %}
+              {% include post-excerpt.html lookup=post.slug show_excerpt=false %}
             </div>
           {% endfor %}
         </div>
@@ -109,17 +106,6 @@
       <p style="color: var(--gray); font-style: italic; margin-top: 15px;">{% include t.html key="home.no_lab_life" %}</p>
     {% endif %}
   </div>
-</div>
-
-<div class="home-section-cta">
-  {%
-    include button.html
-    link="news"
-    text=more_news_text
-    icon="fa-solid fa-arrow-right"
-    flip=true
-    style="bare"
-  %}
 </div>
 
 <!-- section break -->

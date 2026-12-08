@@ -9,6 +9,7 @@ from importlib import import_module
 from pathlib import Path
 from dotenv import load_dotenv
 from util import *
+from topics import assign_topics, load_topics
 
 
 # load environment variables
@@ -421,6 +422,13 @@ for citation in citations:
         merged_citations.append(citation)
 
 citations = merged_citations
+
+# Apply the same bounded vocabulary that the publication page uses for filters.
+# Curated source tags are preserved; new untagged papers are classified here.
+log("Assigning publication topics")
+topic_catalog = load_topics()
+for citation in citations:
+    citation["tags"] = assign_topics(citation, topic_catalog)
 
 
 log()

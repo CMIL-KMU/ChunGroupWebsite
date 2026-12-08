@@ -28,15 +28,17 @@
     {% endif %}
 
     <div class="citation-text">
-      <div class="citation-left-column">
-        {% if include.number %}
-          <span class="citation-number">{{ include.number }}.</span>
-        {% endif %}
-        {% assign type = site.data.types[citation.type] %}
-        {% if type.icon %}
-          {% include icon.html icon=type.icon %}
-        {% endif %}
-      </div>
+      {% unless include.hide_marker %}
+        <div class="citation-left-column">
+          {% if include.number %}
+            <span class="citation-number">{{ include.number }}.</span>
+          {% endif %}
+          {% assign type = site.data.types[citation.type] %}
+          {% if type.icon %}
+            {% include icon.html icon=type.icon %}
+          {% endif %}
+        </div>
+      {% endunless %}
 
       <div class="citation-content-wrapper">
         <a

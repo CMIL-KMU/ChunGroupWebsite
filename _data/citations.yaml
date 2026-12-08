@@ -35,6 +35,10 @@
   plugin: google-scholar.py
   file: google-scholar.yaml
   type: paper
+  tags:
+  - machine learning
+  - energy materials
+  - catalysis
 - id: ZrnibVwAAAAJ:e5wmG9Sq2KIC
   title: Method for designing ternary catalyst using machine learning
   authors:
@@ -490,6 +494,8 @@
   file: orcid.yaml
   type: paper
   orcid: 0000-0003-0624-536X
+  tags:
+  - methods
 - id: doi:10.1016/j.apcatb.2021.120938
   title: Accelerated N2 reduction kinetics in hybrid interfaces of NbTiO4 and nitrogen-doped
     carbon nanorod via synergistic electronic coupling effect
@@ -615,6 +621,10 @@
   plugin: google-scholar.py
   file: google-scholar.yaml
   type: paper
+  tags:
+  - machine learning
+  - energy materials
+  - methods
 - id: doi:10.1016/j.checat.2021.06.001
   title: First-principle-data-integrated machine-learning approach for high-throughput
     searching of ternary electrocatalyst toward oxygen reduction reaction
@@ -722,6 +732,10 @@
   file: orcid.yaml
   type: paper
   orcid: 0000-0003-0624-536X
+  tags:
+  - methods
+  - electronic materials
+  - environmental materials
 - id: doi:10.1016/j.mtnano.2020.100099
   title: High quantum efficiency and stability of biohybrid quantum dots nanojunctions
     in bacteriophage-constructed perovskite
@@ -864,6 +878,8 @@
   file: orcid.yaml
   type: paper
   orcid: 0000-0003-0624-536X
+  tags:
+  - methods
 - id: doi:10.1126/science.aax3233
   title: Critical differences in 3D atomic structure of individual ligand-protected
     nanocrystals in solution
@@ -952,6 +968,9 @@
   file: orcid.yaml
   type: paper
   orcid: 0000-0003-0624-536X
+  tags:
+  - methods
+  - environmental materials
 - id: doi:10.1039/c8cp03801e
   title: First-principles database driven computational neural network approach to
     the discovery of active ternary nanocatalysts for oxygen reduction reaction
@@ -991,6 +1010,9 @@
   file: orcid.yaml
   type: paper
   orcid: 0000-0003-0624-536X
+  tags:
+  - methods
+  - environmental materials
 - id: doi:10.1021/acs.jpcc.8b00721
   title: 'Universal Scaling Relationship To Screen an Efficient Metallic Adsorbent
     for Adsorptive Removal of Iodine Gas under Humid Conditions: First-Principles
@@ -1026,6 +1048,10 @@
   file: orcid.yaml
   type: paper
   orcid: 0000-0003-0624-536X
+  tags:
+  - catalysis
+  - methods
+  - environmental materials
 - id: doi:10.1039/c6cp06483c
   title: First principles computational study on the adsorption mechanism of organic
     methyl iodide gas on triethylenediamine impregnated activated carbon
@@ -1080,6 +1106,23 @@
   tags:
   - energy materials
   type: paper
+- id: doi:10.48550/arXiv.2512.22370
+  title: Thermal Equilibrium Vacancy Concentration in an Alloy with Chemical Short-Range
+    Order
+  authors:
+  - Hao Tang
+  - <u>Hoje Chun</u>
+  - Rafael Gomez-Bombarelli
+  - Yuri Mishin
+  - Ju Li
+  publisher: arXiv
+  date: '2025-12-26'
+  link: https://arxiv.org/abs/2512.22370
+  plugin: sources.py
+  file: sources.yaml
+  type: preprint
+  tags:
+  - phenomena
 - id: doi:10.48550/arXiv.2605.24002
   title: Harnessing AtomisticSkills for Agentic Atomistic Research
   authors:

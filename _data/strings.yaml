@@ -22,10 +22,10 @@ home:
     en: Featured publications
     ko: 주요 논문
   all_publications:
-    en: See all publications
+    en: All publications
     ko: 전체 논문 보기
   updates:
-    en: Latest Highlights
+    en: Latest highlights
     ko: 최근 소식
   honors:
     en: Honors & achievements
@@ -92,6 +92,12 @@ member:
     ko: 현재
 
 publications:
+  topics:
+    en: Topics
+    ko: 연구 주제
+  all_topics:
+    en: All topics
+    ko: 전체 주제
   all:
     en: All publications
     ko: 전체 논문

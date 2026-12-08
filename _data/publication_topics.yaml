@@ -1,0 +1,70 @@
+# Fixed topic vocabulary shared by the citation compiler and publication filters.
+# New publications are classified within these seven topics; no new tags are created.
+# Recognized tags in sources.yaml take priority over automatic keyword matching.
+- id: machine-learning
+  tag: machine learning
+  en: Machine learning
+  ko: 머신러닝
+  keywords:
+    - '\bmachine learning\b'
+    - '\bdeep learning\b'
+    - '\bneural networks?\b'
+    - '\blarge language models?\b'
+    - '\bactive learning\b'
+    - '\breinforcement learning\b'
+    - '\bdata science\b'
+    - '\bphysical ai\b'
+    - '\bagentic\b'
+- id: energy-materials
+  tag: energy materials
+  en: Energy materials
+  ko: 에너지 소재
+  keywords:
+    - 'batter'
+    - 'cathod|anod|electrolyte'
+    - 'energy materials|fuel cells?'
+    - 'water splitting|water oxidation'
+    - 'hydrogen evolution|oxygen reduction|oxygen evolution'
+    - 'electrocatal'
+- id: catalysis
+  tag: catalysis
+  en: Catalysis
+  ko: 촉매
+  keywords:
+    - 'cataly|catalyst|electrocatal|nanozym'
+    - 'water splitting|water oxidation'
+    - 'hydrogen evolution|oxygen reduction|oxygen evolution'
+- id: methods
+  tag: methods
+  en: Computational methods
+  ko: 계산 방법론
+  keywords:
+    - '\bmethods?\b|\bframeworks?\b'
+    - 'simulation|molecular dynamics|interatomic potentials?'
+    - 'tomography|atomic structure determination'
+    - 'computational|first principles|thermodynamic'
+- id: phenomena
+  tag: phenomena
+  en: Structure & dynamics
+  ko: 구조 및 동역학
+  keywords:
+    - 'vacanc|short range order'
+    - 'diffus|kinetic|growth'
+    - 'phase transition|structural dynamics'
+    - 'nanocrystal|alloy'
+- id: electronic-materials
+  tag: electronic materials
+  en: Electronic materials
+  ko: 전자 소재
+  keywords:
+    - 'electronic|optoelectronic|bioelectronic|thermoelectric'
+    - 'quantum dots?|perovskite|semiconductor'
+- id: environmental-materials
+  tag: environmental materials
+  en: Environmental materials
+  ko: 환경 소재
+  keywords:
+    - 'adsorb|adsorption'
+    - 'hydrolysis|hazardous|toxic'
+    - 'iodine|methyl iodide|volatile organic'
+    - 'environmental|radioactive|molten salt'
