@@ -49,12 +49,17 @@
   white-space: nowrap;
 }
 
+#research-slider .citation-content-wrapper {
+  justify-content: center;
+}
+#research-slider .citation-title {
+  flex: initial;
+}
 #research-slider .citation-title,
 #research-slider .citation-authors,
 #research-slider .citation-details,
 #research-slider .citation-description {
-  text-align: justify;
-  text-justify: inter-word;
+  text-align: left;
 }
 
 .home-hero {
@@ -164,14 +169,22 @@
   padding-inline: 0;
 }
 
+.home-news-grid > div > .home-highlight-list {
+  margin-top: 8px !important;
+  margin-bottom: 8px !important;
+}
+
 .home-highlight-list {
+  display: flex;
+  flex-direction: column;
   list-style: none !important;
   margin: 0 !important;
-  padding: 8px 0 0 !important;
+  padding: 0 !important;
 }
 .home-highlight-list li {
+  flex: 1;
   margin: 0;
-  padding: 14px 0;
+  padding: 9px 0;
   border-top: 1px solid var(--light-gray);
   text-align: left;
 }
@@ -182,7 +195,7 @@
   display: block;
   font-size: var(--medium);
   font-weight: var(--bold);
-  line-height: 1.5;
+  line-height: 1.4;
   color: var(--text);
   text-decoration: none;
 }
@@ -229,6 +242,7 @@
 .slider-container {
   display: flex;
   overflow-x: auto;
+  overflow-y: hidden;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
@@ -256,8 +270,8 @@
   background: var(--background-alt);
   color: var(--text);
   border: 1px solid var(--light-gray);
-  width: 40px;
-  height: 40px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -265,7 +279,7 @@
   cursor: pointer;
   box-shadow: var(--shadow);
   transition: all var(--transition);
-  font-size: 16px;
+  font-size: 12px;
   line-height: 1;
 }
 .slider-arrow:hover {
