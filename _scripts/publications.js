@@ -56,8 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
     for (const group of groups) {
       group.hidden = ![...group.querySelectorAll(".publication-entry")].some(entry => !entry.hidden);
     }
-    const ko = document.documentElement.dataset.lang === "ko";
-    count.textContent = ko ? `${visible}편` : `${visible} ${visible === 1 ? "publication" : "publications"}`;
+    count.textContent = `${visible} ${visible === 1 ? "publication" : "publications"}`;
     empty.hidden = visible > 0;
   };
 
@@ -100,7 +99,17 @@ document.addEventListener("DOMContentLoaded", () => {
       updateUrl();
     });
   }
+  browser.addEventListener("click", (event) => {
+    const tag = event.target.closest("[data-publication-tag]");
+    if (!tag || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    topic = tag.dataset.publicationTag;
+    render();
+    updateUrl();
+    browser.querySelector(".publication-topics").scrollIntoView({ block: "nearest" });
+    topicButtons.find(button => button.dataset.publicationTopic === topic)
+      ?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  });
   window.addEventListener("popstate", readUrl);
-  window.addEventListener("langchange", render);
   readUrl();
 });

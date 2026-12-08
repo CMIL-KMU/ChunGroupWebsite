@@ -86,13 +86,6 @@
   margin: 12px 0;
 }
 
-.home-hero-desc-kr {
-  font-size: var(--medium);
-  color: var(--gray);
-  line-height: var(--spacing);
-  margin-bottom: 25px;
-}
-
 .home-hero-cta {
   margin-top: 12px;
   display: flex;
@@ -142,10 +135,6 @@
   margin: 12px 0;
   line-height: var(--spacing);
 }
-.home-recruitment-banner .recruitment-desc-kr {
-  font-size: var(--medium);
-  color: var(--gray);
-}
 .home-recruitment-banner .recruitment-cta {
   margin-top: 12px;
   display: flex;
@@ -160,8 +149,10 @@
 }
 .home-news-grid .post-excerpt-image {
   height: 160px;
+  flex: 1 0 160px;
 }
 .home-news-grid .post-excerpt-text {
+  flex: 0 0 auto;
   gap: 10px;
   padding: 14px 16px;
 }

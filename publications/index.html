@@ -86,21 +86,7 @@
 
 <link rel="alternate" type="application/rss+xml" href="https://chunlab.kookmin.ac.kr/feed.xml">
   <!-- Web font -->
-<!--
-  Pretendard, the same family the reference site (snu-sdcl.github.io) uses.
-  It draws Latin and Hangul at matching optical weight, which matters here
-  because every heading and label now carries both scripts side by side.
-
-  Declared explicitly rather than derived from the theme file: the
-  google_fonts filter replaces only the first space in a family name and
-  always appends italic axes, so a multi-word family came back as an error
-  and nothing loaded at all - which is why the site had been rendering in
-  Arial.
-
-  The variable dynamic-subset build is the cheap one: 53KB of CSS split
-  into 92 unicode ranges, so a visitor downloads only the Hangul blocks the
-  page actually uses, and one file covers every weight from 45 to 920.
--->
+<!-- Variable web font; the browser downloads only the character subsets in use. -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
@@ -119,219 +105,221 @@
 
 
   
-    <link href="/_styles/-theme.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/-theme.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/alert.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/alert.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/all.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/all.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/alumni.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/alumni.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/anchor.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/anchor.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/background.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/background.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/body.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/body.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/bold.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/bold.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/button.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/button.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/card.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/card.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/checkbox.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/checkbox.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/citation.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/citation.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/code.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/code.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/cols.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/cols.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/dark-toggle.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/content-block.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/details.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/dark-toggle.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/feature.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/details.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/figure.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/feature.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/float.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/figure.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/font.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/float.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/footer.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/font.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/form.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/footer.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/grid.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/form.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/header.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/grid.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/heading.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/header.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/highlight.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/heading.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/home.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/highlight.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/icon.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/home.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/image.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/icon.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/lang.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/image.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/link.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/link.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/list.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/list.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/main.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/main.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/mini-nav.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/mini-nav.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/news.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/news.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/paragraph.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/paragraph.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/portrait.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/portrait.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/post-excerpt.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/post-excerpt.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/post-image.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/post-image.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/post-info.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/post-info.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/post-nav.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/post-nav.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/publications.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/publications.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/quote.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/quote.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/rule.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/rule.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/scroll-to-top.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/scroll-to-top.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/search-box.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/search-box.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/search-info.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/search-info.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/section.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/section.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/table.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/table.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/tags.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/tags.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/textbox.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/textbox.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/timeline.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/timeline.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/tooltip.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/tooltip.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/util.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/util.css?v=1796730417" rel="stylesheet">
+  
+
   
 
   
@@ -406,49 +394,45 @@
 
 
   
-    <script src="/_scripts/anchors.js?v=1796729208"></script>
+    <script src="/_scripts/anchors.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/dark-mode.js?v=1796729208"></script>
+    <script src="/_scripts/dark-mode.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/fetch-tags.js?v=1796729208"></script>
+    <script src="/_scripts/fetch-tags.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/home-slider.js?v=1796729208"></script>
+    <script src="/_scripts/home-slider.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/lang-toggle.js?v=1796729208"></script>
+    <script src="/_scripts/mini-nav.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/mini-nav.js?v=1796729208"></script>
+    <script src="/_scripts/publications.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/publications.js?v=1796729208"></script>
-  
-
-  
-    <script src="/_scripts/scroll-to-top.js?v=1796729208"></script>
+    <script src="/_scripts/scroll-to-top.js?v=1796730417"></script>
   
 
   
 
   
-    <script src="/_scripts/site-search.js?v=1796729208"></script>
+    <script src="/_scripts/site-search.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/table-wrap.js?v=1796729208"></script>
+    <script src="/_scripts/table-wrap.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/tooltip.js?v=1796729208"></script>
+    <script src="/_scripts/tooltip.js?v=1796730417"></script>
   
 
 
@@ -488,38 +472,44 @@
         
         
         
-        <a href="/research/" data-tooltip="Research areas"><span class="lang" data-lang="en">Research</span><span class="lang" data-lang="ko">연구</span>
+        <a href="/research/" data-tooltip="Research areas">
+
+            Research
         </a>
         
         
         
-        <a href="/team/" data-tooltip="About our team"><span class="lang" data-lang="en">Team</span><span class="lang" data-lang="ko">구성원</span>
+        <a href="/team/" data-tooltip="About our team">
+
+            Team
         </a>
         
         
         
-        <a href="/publications/" data-tooltip="Published works"><span class="lang" data-lang="en">Publications</span><span class="lang" data-lang="ko">논문</span>
+        <a href="/publications/" data-tooltip="Published works">
+
+            Publications
         </a>
         
         
         
-        <a href="/news/" data-tooltip="Latest news from the lab"><span class="lang" data-lang="en">News</span><span class="lang" data-lang="ko">소식</span>
+        <a href="/news/" data-tooltip="Latest news from the lab">
+
+            News
         </a>
         
         
         
-        <a href="/recruitment/" data-tooltip="Join our team"><span class="lang" data-lang="en">Join us!</span><span class="lang" data-lang="ko">지원</span>
+        <a href="/recruitment/" data-tooltip="Join our team">
+
+            Join us!
         </a>
         
         
     </nav>
 
-    <div class="lang-toggle" role="group" aria-label="Content language">
-  <button type="button" data-set-lang="en" aria-pressed="true" onclick="onLangToggle('en')">ENG</button>
-  <button type="button" data-set-lang="ko" aria-pressed="false" onclick="onLangToggle('ko')">KOR</button>
-</div>
-
 </header>
+
     
     <main>
       <!--
@@ -539,16 +529,15 @@
   
 
   <section class="background" data-size="page">
-    <h1 id="-publications논문">
-<i class="icon fa-solid fa-book-open"></i> <span class="lang" data-lang="en">Publications</span><span class="lang" data-lang="ko">논문</span>
-</h1>
+    <h1 id="-publications">
+<i class="icon fa-solid fa-book-open"></i> Publications</h1>
 
 <div class="publications-browser" data-view="all">
   <div class="publications-toolbar">
     <div class="publication-tabs" role="group" aria-label="Publication category">
-      <button type="button" class="publication-filter" data-publication-view="selected" aria-pressed="false" aria-controls="publication-results"><span class="lang" data-lang="en">Selected publications</span><span class="lang" data-lang="ko">주요 논문</span></button>
-      <button type="button" class="publication-filter active" data-publication-view="all" aria-pressed="true" aria-controls="publication-results"><span class="lang" data-lang="en">All publications</span><span class="lang" data-lang="ko">전체 논문</span></button>
-      <button type="button" class="publication-filter" data-publication-view="patents" aria-pressed="false" aria-controls="publication-results"><span class="lang" data-lang="en">Patents</span><span class="lang" data-lang="ko">특허</span></button>
+      <button type="button" class="publication-filter" data-publication-view="selected" aria-pressed="false" aria-controls="publication-results">Selected publications</button>
+      <button type="button" class="publication-filter active" data-publication-view="all" aria-pressed="true" aria-controls="publication-results">All publications</button>
+      <button type="button" class="publication-filter" data-publication-view="patents" aria-pressed="false" aria-controls="publication-results">Patents</button>
     </div>
     <a href="https://scholar.google.com/citations?hl=en&user=ZrnibVwAAAAJ&sortby=pubdate" class="publication-scholar-link" target="_blank" rel="noopener">
       <i class="icon fa-brands fa-google"></i> Google Scholar <i class="icon fa-solid fa-arrow-up-right-from-square"></i>
@@ -556,8 +545,8 @@
   </div>
 
   <div class="publication-years" role="group" aria-label="Publication year">
-    <span class="publication-years-label"><span class="lang" data-lang="en">Year</span><span class="lang" data-lang="ko">연도</span></span>
-    <button type="button" class="publication-year publication-option active" data-publication-year="all" aria-pressed="true" aria-controls="publication-results"><span class="lang" data-lang="en">All years</span><span class="lang" data-lang="ko">전체 연도</span></button>
+    <span class="publication-years-label">Year</span>
+    <button type="button" class="publication-year publication-option active" data-publication-year="all" aria-pressed="true" aria-controls="publication-results">All years</button>
     
     
       
@@ -616,18 +605,18 @@
   </div>
 
   <div class="publication-topics" role="group" aria-label="Publication topics">
-    <span class="publication-topics-label"><span class="lang" data-lang="en">Topics</span><span class="lang" data-lang="ko">연구 주제</span></span>
-    <button type="button" class="publication-topic publication-option active" data-publication-topic="all" aria-pressed="true" aria-controls="publication-results"><span class="lang" data-lang="en">All topics</span><span class="lang" data-lang="ko">전체 주제</span></button>
+    <span class="publication-topics-label">Topics</span>
+    <button type="button" class="publication-topic publication-option active" data-publication-topic="all" aria-pressed="true" aria-controls="publication-results">All topics</button>
     
-      <button type="button" class="publication-topic publication-option" data-publication-topic="machine-learning" aria-pressed="false" aria-controls="publication-results"><span class="lang" data-lang="en">Machine learning</span><span class="lang" data-lang="ko">머신러닝</span></button>
+      <button type="button" class="publication-topic publication-option" data-publication-topic="machine-learning" aria-pressed="false" aria-controls="publication-results" style="--topic-color: #2563eb;"><span class="publication-topic-dot" aria-hidden="true"></span>Machine learning</button>
     
-      <button type="button" class="publication-topic publication-option" data-publication-topic="energy-materials" aria-pressed="false" aria-controls="publication-results"><span class="lang" data-lang="en">Energy materials</span><span class="lang" data-lang="ko">에너지 소재</span></button>
+      <button type="button" class="publication-topic publication-option" data-publication-topic="energy-materials" aria-pressed="false" aria-controls="publication-results" style="--topic-color: #d97706;"><span class="publication-topic-dot" aria-hidden="true"></span>Energy materials</button>
     
-      <button type="button" class="publication-topic publication-option" data-publication-topic="phenomena" aria-pressed="false" aria-controls="publication-results"><span class="lang" data-lang="en">Structure &amp; dynamics</span><span class="lang" data-lang="ko">구조 및 동역학</span></button>
+      <button type="button" class="publication-topic publication-option" data-publication-topic="phenomena" aria-pressed="false" aria-controls="publication-results" style="--topic-color: #7c3aed;"><span class="publication-topic-dot" aria-hidden="true"></span>Structure &amp; dynamics</button>
     
-      <button type="button" class="publication-topic publication-option" data-publication-topic="electronic-materials" aria-pressed="false" aria-controls="publication-results"><span class="lang" data-lang="en">Electronic materials</span><span class="lang" data-lang="ko">전자 소재</span></button>
+      <button type="button" class="publication-topic publication-option" data-publication-topic="electronic-materials" aria-pressed="false" aria-controls="publication-results" style="--topic-color: #0891b2;"><span class="publication-topic-dot" aria-hidden="true"></span>Electronic materials</button>
     
-      <button type="button" class="publication-topic publication-option" data-publication-topic="environmental-materials" aria-pressed="false" aria-controls="publication-results"><span class="lang" data-lang="en">Environmental materials</span><span class="lang" data-lang="ko">환경 소재</span></button>
+      <button type="button" class="publication-topic publication-option" data-publication-topic="environmental-materials" aria-pressed="false" aria-controls="publication-results" style="--topic-color: #059669;"><span class="publication-topic-dot" aria-hidden="true"></span>Environmental materials</button>
     
   </div>
 
@@ -643,7 +632,7 @@
           
           
           
-          <div class="publication-entry" data-year="2026" data-type="paper" data-selected="false" data-topics="machine-learning|energy-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1002/adfm.78191" data-year="2026" data-type="paper" data-selected="false" data-topics="machine-learning|energy-materials">
             
               
 
@@ -671,24 +660,49 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Youness El Issmaeli, Amina Lahrichi, <u>Hoje Chun</u>, Rafael Gómez‐Bombarelli, Bruno G. Pollet
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Advanced Functional Materials 36 (83)</span>
-           · 
-          <span class="citation-date">07 Sep 2026</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1002/adfm.78191</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Advanced Functional Materials</em>, <strong class="publication-volume">36</strong> (83) <span class="publication-reference-year">(2026)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+      <a class="publication-tag" href="/publications/?topic=machine-learning" data-publication-tag="machine-learning" style="--topic-color: #2563eb;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Machine learning
+      </a>
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=energy-materials" data-publication-tag="energy-materials" style="--topic-color: #d97706;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Energy materials
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -703,7 +717,7 @@
           
           
           
-          <div class="publication-entry" data-year="2026" data-type="preprint" data-selected="true" data-topics="machine-learning">
+          <div class="publication-entry" data-publication-id="doi:10.48550/arXiv.2605.24002" data-year="2026" data-type="preprint" data-selected="true" data-topics="machine-learning">
             
               
 
@@ -734,22 +748,20 @@
         </a>
 
         
-        <div class="citation-authors" data-tooltip="Bowen Deng, Bohan Li, Matthew Cox, &lt;u&gt;Hoje Chun&lt;/u&gt;, Juno Nam, Artur Lyssenko, Sathya Edamadaka, Jurgis Ruza, Xiaochen Du, Nofit Segal, Jesus Diaz Sanchez, Mingrou Xie, Ty Perez, Yu Yao, Miguel Steiner, Sauradeep Majumdar, Charles B. Musgrave, Anirban Chandra, Abhirup Patra, Detlef Hohl, Connor W. Coley, Ju Li, Rafael Gómez-Bombarelli" tabindex="0">
-          Bowen Deng, Bohan Li, Matthew Cox, <u>Hoje Chun</u>, Juno Nam, …, Abhirup Patra, Detlef Hohl, Connor W. Coley, Ju Li, Rafael Gómez-Bombarelli
+        <div class="citation-authors" tabindex="0">
+          
+          
+          Bowen Deng, Bohan Li, Matthew Cox, <u>Hoje Chun</u>, Juno Nam, Artur Lyssenko, Sathya Edamadaka, Jurgis Ruza, Xiaochen Du, Nofit Segal, Jesus Diaz Sanchez, Mingrou Xie, Ty Perez, Yu Yao, Miguel Steiner, Sauradeep Majumdar, Charles B. Musgrave, Anirban Chandra, Abhirup Patra, Detlef Hohl, Connor W. Coley, Ju Li, Rafael Gómez-Bombarelli
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">arXiv</span>
-           · 
-          <span class="citation-date">01 Jan 2026</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.48550/arXiv.2605.24002</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">arXiv</em> <span class="publication-reference-year">(2026)</span>
+</div>
+
+        
 
         
           
@@ -757,6 +769,29 @@
           
         
 
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+      <a class="publication-tag" href="/publications/?topic=machine-learning" data-publication-tag="machine-learning" style="--topic-color: #2563eb;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Machine learning
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -771,7 +806,7 @@
           
           
           
-          <div class="publication-entry" data-year="2026" data-type="paper" data-selected="false" data-topics="machine-learning|energy-materials">
+          <div class="publication-entry" data-publication-id="ZrnibVwAAAAJ:bEWYMUwI8FkC" data-year="2026" data-type="paper" data-selected="false" data-topics="machine-learning|energy-materials">
             
               
 
@@ -799,21 +834,49 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           W Tao, <u>Hoje Chun</u>, B Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Applied Surface Science Advances 34, 100984, 2026</span>
-           · 
-          <span class="citation-date">01 Jan 2026</span>
-          
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Applied Surface Science Advances</em>, <strong class="publication-volume">34</strong>, 100984 <span class="publication-reference-year">(2026)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+      <a class="publication-tag" href="/publications/?topic=machine-learning" data-publication-tag="machine-learning" style="--topic-color: #2563eb;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Machine learning
+      </a>
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=energy-materials" data-publication-tag="energy-materials" style="--topic-color: #d97706;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Energy materials
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -833,7 +896,7 @@
           
           
           
-          <div class="publication-entry" data-year="2025" data-type="preprint" data-selected="false" data-topics="phenomena">
+          <div class="publication-entry" data-publication-id="doi:10.48550/arXiv.2512.22370" data-year="2025" data-type="preprint" data-selected="false" data-topics="phenomena">
             
               
 
@@ -861,24 +924,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Hao Tang, <u>Hoje Chun</u>, Rafael Gomez-Bombarelli, Yuri Mishin, Ju Li
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">arXiv</span>
-           · 
-          <span class="citation-date">26 Dec 2025</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.48550/arXiv.2512.22370</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">arXiv</em> <span class="publication-reference-year">(2025)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=phenomena" data-publication-tag="phenomena" style="--topic-color: #7c3aed;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Structure &amp; dynamics
+      </a>
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -893,7 +977,7 @@
           
           
           
-          <div class="publication-entry" data-year="2025" data-type="paper" data-selected="false" data-topics="machine-learning">
+          <div class="publication-entry" data-publication-id="doi:10.1021/acscentsci.5c00547" data-year="2025" data-type="paper" data-selected="false" data-topics="machine-learning">
             
               
 
@@ -921,24 +1005,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Xiaochen Du, Mengren Liu, Jiayu Peng, <u>Hoje Chun</u>, Alexander Hoffman, Bilge Yildiz, Lin Li, Martin Z. Bazant, Rafael Gómez-Bombarelli
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">ACS Central Science 11 (9), 1558-1572</span>
-           · 
-          <span class="citation-date">21 Jul 2025</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1021/acscentsci.5c00547</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">ACS Central Science</em>, <strong class="publication-volume">11</strong> (9), 1558–1572 <span class="publication-reference-year">(2025)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+      <a class="publication-tag" href="/publications/?topic=machine-learning" data-publication-tag="machine-learning" style="--topic-color: #2563eb;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Machine learning
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -953,7 +1058,7 @@
           
           
           
-          <div class="publication-entry" data-year="2025" data-type="paper" data-selected="false" data-topics="phenomena">
+          <div class="publication-entry" data-publication-id="doi:10.1073/pnas.2424950122" data-year="2025" data-type="paper" data-selected="false" data-topics="phenomena">
             
               
 
@@ -980,25 +1085,46 @@
         </a>
 
         
-        <div class="citation-authors" data-tooltip="Ji-Hyun Kim, Joodeok Kim, Byung Hyo Kim, Sanggeun Song, Jingyu Kang, Jinho Rhee, Donghee Kim, &lt;u&gt;Hoje Chun&lt;/u&gt;, Hyesung Choi, Hyungjin Cho, Yongjoon Kim, Jae Won Jung, Youngju Son, Junhyeok Jung, Kunwoo Park, Sungho Jeon, Minho Lee, Byungchan Han, Won Chul Lee, Dongjun Kim, Taeghwan Hyeon, Jaeyoung Sung, Jungwon Park" tabindex="0">
-          Ji-Hyun Kim, Joodeok Kim, Byung Hyo Kim, Sanggeun Song, Jingyu Kang, …, Won Chul Lee, Dongjun Kim, Taeghwan Hyeon, Jaeyoung Sung, Jungwon Park
+        <div class="citation-authors" tabindex="0">
+          
+          
+          Ji-Hyun Kim, Joodeok Kim, Byung Hyo Kim, Sanggeun Song, Jingyu Kang, Jinho Rhee, Donghee Kim, <u>Hoje Chun</u>, Hyesung Choi, Hyungjin Cho, Yongjoon Kim, Jae Won Jung, Youngju Son, Junhyeok Jung, Kunwoo Park, Sungho Jeon, Minho Lee, Byungchan Han, Won Chul Lee, Dongjun Kim, Taeghwan Hyeon, Jaeyoung Sung, Jungwon Park
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Proceedings of the National Academy of Sciences 122 (23)</span>
-           · 
-          <span class="citation-date">04 Jun 2025</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1073/pnas.2424950122</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Proceedings of the National Academy of Sciences</em>, <strong class="publication-volume">122</strong> (23) <span class="publication-reference-year">(2025)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=phenomena" data-publication-tag="phenomena" style="--topic-color: #7c3aed;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Structure &amp; dynamics
+      </a>
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -1013,7 +1139,7 @@
           
           
           
-          <div class="publication-entry" data-year="2025" data-type="paper" data-selected="true" data-topics="machine-learning">
+          <div class="publication-entry" data-publication-id="doi:10.1021/acs.jctc.5c00090" data-year="2025" data-type="paper" data-selected="true" data-topics="machine-learning">
             
               
 
@@ -1045,21 +1171,19 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           <u>Hoje Chun</u>, Minjoon Hong, Seung Hyo Noh, Byungchan Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Journal of Chemical Theory and Computation 21 (8), 4030-4039</span>
-           · 
-          <span class="citation-date">14 Apr 2025</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1021/acs.jctc.5c00090</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Journal of Chemical Theory and Computation</em>, <strong class="publication-volume">21</strong> (8), 4030–4039 <span class="publication-reference-year">(2025)</span>
+</div>
+
+        
 
         
           
@@ -1067,6 +1191,29 @@
           
         
 
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+      <a class="publication-tag" href="/publications/?topic=machine-learning" data-publication-tag="machine-learning" style="--topic-color: #2563eb;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Machine learning
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -1081,7 +1228,7 @@
           
           
           
-          <div class="publication-entry" data-year="2025" data-type="paper" data-selected="false" data-topics="machine-learning|energy-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1016/j.ensm.2025.104040" data-year="2025" data-type="paper" data-selected="false" data-topics="machine-learning|energy-materials">
             
               
 
@@ -1108,25 +1255,50 @@
         </a>
 
         
-        <div class="citation-authors" data-tooltip="Jong Hui Choi, &lt;u&gt;Hoje Chun&lt;/u&gt;, Dong Won Kim, Mrinal Kanti Kabiraz, Jeonghyeon Kim, Jihoon Kim, Keon-Han Kim, Benzhi Wang, Hyung Mo Jeong, Sang-Il Choi, Byungchan Han, Jeung Ku Kang" tabindex="0">
-          Jong Hui Choi, <u>Hoje Chun</u>, Dong Won Kim, Mrinal Kanti Kabiraz, Jeonghyeon Kim, …, Benzhi Wang, Hyung Mo Jeong, Sang-Il Choi, Byungchan Han, Jeung Ku Kang
+        <div class="citation-authors" tabindex="0">
+          
+          
+          Jong Hui Choi, <u>Hoje Chun</u>, Dong Won Kim, Mrinal Kanti Kabiraz, Jeonghyeon Kim, Jihoon Kim, Keon-Han Kim, Benzhi Wang, Hyung Mo Jeong, Sang-Il Choi, Byungchan Han, Jeung Ku Kang
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Energy Storage Materials 75, 104040</span>
-           · 
-          <span class="citation-date">01 Feb 2025</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1016/j.ensm.2025.104040</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Energy Storage Materials</em>, <strong class="publication-volume">75</strong>, 104040 <span class="publication-reference-year">(2025)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+      <a class="publication-tag" href="/publications/?topic=machine-learning" data-publication-tag="machine-learning" style="--topic-color: #2563eb;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Machine learning
+      </a>
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=energy-materials" data-publication-tag="energy-materials" style="--topic-color: #d97706;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Energy materials
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -1141,7 +1313,7 @@
           
           
           
-          <div class="publication-entry" data-year="2025" data-type="paper" data-selected="false" data-topics="phenomena">
+          <div class="publication-entry" data-publication-id="doi:10.1038/s41467-025-56476-8" data-year="2025" data-type="paper" data-selected="false" data-topics="phenomena">
             
               
 
@@ -1168,25 +1340,46 @@
         </a>
 
         
-        <div class="citation-authors" data-tooltip="Sungsu Kang, Joodeok Kim, Sungin Kim, &lt;u&gt;Hoje Chun&lt;/u&gt;, Junyoung Heo, Cyril F. Reboul, Rubén Meana-Pañeda, Cong T. S. Van, Hyesung Choi, Yunseo Lee, Jinho Rhee, Minyoung Lee, Dohun Kang, Byung Hyo Kim, Taeghwan Hyeon, Byungchan Han, Peter Ercius, Won Chul Lee, Hans Elmlund, Jungwon Park" tabindex="0">
-          Sungsu Kang, Joodeok Kim, Sungin Kim, <u>Hoje Chun</u>, Junyoung Heo, …, Byungchan Han, Peter Ercius, Won Chul Lee, Hans Elmlund, Jungwon Park
+        <div class="citation-authors" tabindex="0">
+          
+          
+          Sungsu Kang, Joodeok Kim, Sungin Kim, <u>Hoje Chun</u>, Junyoung Heo, Cyril F. Reboul, Rubén Meana-Pañeda, Cong T. S. Van, Hyesung Choi, Yunseo Lee, Jinho Rhee, Minyoung Lee, Dohun Kang, Byung Hyo Kim, Taeghwan Hyeon, Byungchan Han, Peter Ercius, Won Chul Lee, Hans Elmlund, Jungwon Park
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Nature Communications 16 (1)</span>
-           · 
-          <span class="citation-date">29 Jan 2025</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1038/s41467-025-56476-8</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Nature Communications</em>, <strong class="publication-volume">16</strong> (1) <span class="publication-reference-year">(2025)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=phenomena" data-publication-tag="phenomena" style="--topic-color: #7c3aed;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Structure &amp; dynamics
+      </a>
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -1201,7 +1394,7 @@
           
           
           
-          <div class="publication-entry" data-year="2025" data-type="paper" data-selected="false" data-topics="machine-learning">
+          <div class="publication-entry" data-publication-id="ZrnibVwAAAAJ:iH-uZ7U-co4C" data-year="2025" data-type="paper" data-selected="false" data-topics="machine-learning">
             
               
 
@@ -1229,21 +1422,45 @@
 
         
         <div class="citation-authors" tabindex="0">
-          ZW Hong, N Segal, A Netanyahu, <u>Hoje Chun</u>, R Gomez-Bombarelli, …
+          
+          
+          Zhang-Wei Hong, Nofit Segal, Aviv Netanyahu, <u>Hoje Chun</u>, Rafael Gómez-Bombarelli, Pulkit Agrawal
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">NeurIPS 2025 AI for Science Workshop, 2025</span>
-           · 
-          <span class="citation-date">01 Jan 2025</span>
-          
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">NeurIPS 2025 AI for Science Workshop</em> <span class="publication-reference-year">(2025)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+      <a class="publication-tag" href="/publications/?topic=machine-learning" data-publication-tag="machine-learning" style="--topic-color: #2563eb;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Machine learning
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -1258,7 +1475,7 @@
           
           
           
-          <div class="publication-entry" data-year="2025" data-type="patent" data-selected="false" data-topics="machine-learning">
+          <div class="publication-entry" data-publication-id="ZrnibVwAAAAJ:e5wmG9Sq2KIC" data-year="2025" data-type="patent" data-selected="false" data-topics="machine-learning">
             
               
 
@@ -1286,21 +1503,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           NOH Seunghyo, C Hoje, HAN Byungchan
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">US Patent 12,494,270, 2025</span>
-           · 
-          <span class="citation-date">01 Jan 2025</span>
-          
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">US Patent 12,494,270</em> <span class="publication-reference-year">(2025)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+      <a class="publication-tag" href="/publications/?topic=machine-learning" data-publication-tag="machine-learning" style="--topic-color: #2563eb;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Machine learning
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -1320,7 +1561,7 @@
           
           
           
-          <div class="publication-entry" data-year="2024" data-type="paper" data-selected="false" data-topics="energy-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1021/acs.chemmater.4c01879" data-year="2024" data-type="paper" data-selected="false" data-topics="energy-materials">
             
               
 
@@ -1348,24 +1589,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Mu Geun Son, Hyeonji Shin, <u>Hoje Chun</u>, Joonhee Kang
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Chemistry of Materials 36 (22), 11065-11074</span>
-           · 
-          <span class="citation-date">11 Nov 2024</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1021/acs.chemmater.4c01879</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Chemistry of Materials</em>, <strong class="publication-volume">36</strong> (22), 11065–11074 <span class="publication-reference-year">(2024)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=energy-materials" data-publication-tag="energy-materials" style="--topic-color: #d97706;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Energy materials
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -1380,7 +1642,7 @@
           
           
           
-          <div class="publication-entry" data-year="2024" data-type="paper" data-selected="true" data-topics="machine-learning|energy-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1038/s41524-024-01432-1" data-year="2024" data-type="paper" data-selected="true" data-topics="machine-learning|energy-materials">
             
               
 
@@ -1412,21 +1674,19 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           <u>Hoje Chun</u>, Jaclyn R. Lunger, Jeung Ku Kang, Rafael Gómez-Bombarelli, Byungchan Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">npj Computational Materials 10 (1)</span>
-           · 
-          <span class="citation-date">19 Oct 2024</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1038/s41524-024-01432-1</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">npj Computational Materials</em>, <strong class="publication-volume">10</strong> (1) <span class="publication-reference-year">(2024)</span>
+</div>
+
+        
 
         
           
@@ -1434,6 +1694,33 @@
           
         
 
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+      <a class="publication-tag" href="/publications/?topic=machine-learning" data-publication-tag="machine-learning" style="--topic-color: #2563eb;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Machine learning
+      </a>
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=energy-materials" data-publication-tag="energy-materials" style="--topic-color: #d97706;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Energy materials
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -1448,7 +1735,7 @@
           
           
           
-          <div class="publication-entry" data-year="2024" data-type="paper" data-selected="false" data-topics="machine-learning|energy-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1038/s41524-024-01273-y" data-year="2024" data-type="paper" data-selected="false" data-topics="machine-learning|energy-materials">
             
               
 
@@ -1476,24 +1763,49 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Jaclyn R. Lunger, Jessica Karaguesian, <u>Hoje Chun</u>, Jiayu Peng, Yitong Tseo, Chung Hsuan Shan, Byungchan Han, Yang Shao-Horn, Rafael Gómez-Bombarelli
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">npj Computational Materials 10 (1)</span>
-           · 
-          <span class="citation-date">22 Apr 2024</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1038/s41524-024-01273-y</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">npj Computational Materials</em>, <strong class="publication-volume">10</strong> (1) <span class="publication-reference-year">(2024)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+      <a class="publication-tag" href="/publications/?topic=machine-learning" data-publication-tag="machine-learning" style="--topic-color: #2563eb;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Machine learning
+      </a>
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=energy-materials" data-publication-tag="energy-materials" style="--topic-color: #d97706;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Energy materials
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -1508,7 +1820,7 @@
           
           
           
-          <div class="publication-entry" data-year="2024" data-type="paper" data-selected="false" data-topics="phenomena">
+          <div class="publication-entry" data-publication-id="doi:10.1016/j.bios.2023.115882" data-year="2024" data-type="paper" data-selected="false" data-topics="phenomena">
             
               
 
@@ -1536,24 +1848,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Junsang Lee, Xuan Ai Le, <u>Hoje Chun</u>, Trung Hieu Vu, Daeeun Choi, Byungchan Han, Moon Il Kim, Jinwoo Lee
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Biosensors and Bioelectronics 246, 115882</span>
-           · 
-          <span class="citation-date">01 Feb 2024</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1016/j.bios.2023.115882</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Biosensors and Bioelectronics</em>, <strong class="publication-volume">246</strong>, 115882 <span class="publication-reference-year">(2024)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=phenomena" data-publication-tag="phenomena" style="--topic-color: #7c3aed;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Structure &amp; dynamics
+      </a>
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -1568,7 +1901,7 @@
           
           
           
-          <div class="publication-entry" data-year="2024" data-type="preprint" data-selected="true" data-topics="machine-learning">
+          <div class="publication-entry" data-publication-id="doi:10.48550/arXiv.2411.17839" data-year="2024" data-type="preprint" data-selected="true" data-topics="machine-learning">
             
               
 
@@ -1600,21 +1933,19 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           <u>Hoje Chun</u>, Hao Tang, Bin Xing, Rafael Gomez-Bombarelli, Ju Li
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">arXiv</span>
-           · 
-          <span class="citation-date">01 Jan 2024</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.48550/arXiv.2411.17839</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">arXiv</em> <span class="publication-reference-year">(2024)</span>
+</div>
+
+        
 
         
           
@@ -1622,6 +1953,29 @@
           
         
 
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+      <a class="publication-tag" href="/publications/?topic=machine-learning" data-publication-tag="machine-learning" style="--topic-color: #2563eb;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Machine learning
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -1636,7 +1990,7 @@
           
           
           
-          <div class="publication-entry" data-year="2024" data-type="patent" data-selected="false" data-topics="machine-learning">
+          <div class="publication-entry" data-publication-id="ZrnibVwAAAAJ:HDshCWvjkbEC" data-year="2024" data-type="patent" data-selected="false" data-topics="machine-learning">
             
               
 
@@ -1664,21 +2018,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           HAN Byungchan, NOH Seunghyo, C Hoje
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">US Patent App. 18/522,562, 2024</span>
-           · 
-          <span class="citation-date">01 Jan 2024</span>
-          
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">US Patent App. 18/522,562</em> <span class="publication-reference-year">(2024)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+      <a class="publication-tag" href="/publications/?topic=machine-learning" data-publication-tag="machine-learning" style="--topic-color: #2563eb;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Machine learning
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -1698,7 +2076,7 @@
           
           
           
-          <div class="publication-entry" data-year="2023" data-type="paper" data-selected="false" data-topics="energy-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1016/j.apsusc.2023.158424" data-year="2023" data-type="paper" data-selected="false" data-topics="energy-materials">
             
               
 
@@ -1726,24 +2104,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Wei Tao, <u>Hoje Chun</u>, Suseong Hyun, Byungchan Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Applied Surface Science 640, 158424</span>
-           · 
-          <span class="citation-date">01 Dec 2023</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1016/j.apsusc.2023.158424</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Applied Surface Science</em>, <strong class="publication-volume">640</strong>, 158424 <span class="publication-reference-year">(2023)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=energy-materials" data-publication-tag="energy-materials" style="--topic-color: #d97706;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Energy materials
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -1758,7 +2157,7 @@
           
           
           
-          <div class="publication-entry" data-year="2023" data-type="paper" data-selected="false" data-topics="energy-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1021/acscatal.3c01441" data-year="2023" data-type="paper" data-selected="false" data-topics="energy-materials">
             
               
 
@@ -1791,25 +2190,46 @@
         </a>
 
         
-        <div class="citation-authors" data-tooltip="Dong Gyu Park, Jae Won Choi, &lt;u&gt;Hoje Chun&lt;/u&gt;, Hae Sung Jang, Heebin Lee, Won Ho Choi, Byeong Cheul Moon, Keon-Han Kim, Min Gyu Kim, Kyung Min Choi, Byungchan Han, Jeung Ku Kang" tabindex="0">
-          Dong Gyu Park, Jae Won Choi, <u>Hoje Chun</u>, Hae Sung Jang, Heebin Lee, …, Keon-Han Kim, Min Gyu Kim, Kyung Min Choi, Byungchan Han, Jeung Ku Kang
+        <div class="citation-authors" tabindex="0">
+          
+          
+          Dong Gyu Park, Jae Won Choi, <u>Hoje Chun</u>, Hae Sung Jang, Heebin Lee, Won Ho Choi, Byeong Cheul Moon, Keon-Han Kim, Min Gyu Kim, Kyung Min Choi, Byungchan Han, Jeung Ku Kang
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">ACS Catalysis 13 (13), 9222-9233</span>
-           · 
-          <span class="citation-date">26 Jun 2023</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1021/acscatal.3c01441</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">ACS Catalysis</em>, <strong class="publication-volume">13</strong> (13), 9222–9233 <span class="publication-reference-year">(2023)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=energy-materials" data-publication-tag="energy-materials" style="--topic-color: #d97706;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Energy materials
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -1824,7 +2244,7 @@
           
           
           
-          <div class="publication-entry" data-year="2023" data-type="paper" data-selected="false" data-topics="phenomena">
+          <div class="publication-entry" data-publication-id="doi:10.1038/s41598-023-28492-5" data-year="2023" data-type="paper" data-selected="false" data-topics="phenomena">
             
               
 
@@ -1851,25 +2271,46 @@
         </a>
 
         
-        <div class="citation-authors" data-tooltip="Junyoung Heo, Dongjun Kim, Hyesung Choi, Sungin Kim, &lt;u&gt;Hoje Chun&lt;/u&gt;, Cyril F. Reboul, Cong T. S. Van, Dominika Elmlund, Soonmi Choi, Kihyun Kim, Younggil Park, Hans Elmlund, Byungchan Han, Jungwon Park" tabindex="0">
-          Junyoung Heo, Dongjun Kim, Hyesung Choi, Sungin Kim, <u>Hoje Chun</u>, …, Kihyun Kim, Younggil Park, Hans Elmlund, Byungchan Han, Jungwon Park
+        <div class="citation-authors" tabindex="0">
+          
+          
+          Junyoung Heo, Dongjun Kim, Hyesung Choi, Sungin Kim, <u>Hoje Chun</u>, Cyril F. Reboul, Cong T. S. Van, Dominika Elmlund, Soonmi Choi, Kihyun Kim, Younggil Park, Hans Elmlund, Byungchan Han, Jungwon Park
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Scientific Reports 13 (1)</span>
-           · 
-          <span class="citation-date">01 Feb 2023</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1038/s41598-023-28492-5</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Scientific Reports</em>, <strong class="publication-volume">13</strong> (1) <span class="publication-reference-year">(2023)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=phenomena" data-publication-tag="phenomena" style="--topic-color: #7c3aed;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Structure &amp; dynamics
+      </a>
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -1884,7 +2325,7 @@
           
           
           
-          <div class="publication-entry" data-year="2023" data-type="paper" data-selected="false" data-topics="energy-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1039/d2ta09592k" data-year="2023" data-type="paper" data-selected="false" data-topics="energy-materials">
             
               
 
@@ -1918,24 +2359,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Suseong Hyun, <u>Hoje Chun</u>, Minjoon Hong, Joonhee Kang, Byungchan Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Journal of Materials Chemistry A 11 (8), 4272-4279, 2023</span>
-           · 
-          <span class="citation-date">01 Jan 2023</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1039/d2ta09592k</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Journal of Materials Chemistry A</em>, <strong class="publication-volume">11</strong> (8), 4272–4279 <span class="publication-reference-year">(2023)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=energy-materials" data-publication-tag="energy-materials" style="--topic-color: #d97706;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Energy materials
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -1950,7 +2412,7 @@
           
           
           
-          <div class="publication-entry" data-year="2023" data-type="paper" data-selected="false" data-topics="energy-materials">
+          <div class="publication-entry" data-publication-id="ZrnibVwAAAAJ:aqlVkmm33-oC" data-year="2023" data-type="paper" data-selected="false" data-topics="energy-materials">
             
               
 
@@ -1978,21 +2440,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           W Tao, <u>Hoje Chun</u>, S Hyun, B Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Applied Surface Science 640, 158424, 2023</span>
-           · 
-          <span class="citation-date">01 Jan 2023</span>
-          
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Applied Surface Science</em>, <strong class="publication-volume">640</strong>, 158424 <span class="publication-reference-year">(2023)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=energy-materials" data-publication-tag="energy-materials" style="--topic-color: #d97706;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Energy materials
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -2012,7 +2498,7 @@
           
           
           
-          <div class="publication-entry" data-year="2022" data-type="paper" data-selected="false" data-topics="phenomena">
+          <div class="publication-entry" data-publication-id="doi:10.1016/j.apsusc.2022.153715" data-year="2022" data-type="paper" data-selected="false" data-topics="phenomena">
             
               
 
@@ -2040,24 +2526,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Sung Jun Hong, <u>Hoje Chun</u>, Minjoon Hong, Byungchan Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Applied Surface Science 598, 153715</span>
-           · 
-          <span class="citation-date">01 Oct 2022</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1016/j.apsusc.2022.153715</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Applied Surface Science</em>, <strong class="publication-volume">598</strong>, 153715 <span class="publication-reference-year">(2022)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=phenomena" data-publication-tag="phenomena" style="--topic-color: #7c3aed;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Structure &amp; dynamics
+      </a>
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -2072,7 +2579,7 @@
           
           
           
-          <div class="publication-entry" data-year="2022" data-type="paper" data-selected="false" data-topics="energy-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1016/j.apcatb.2022.121504" data-year="2022" data-type="paper" data-selected="false" data-topics="energy-materials">
             
               
 
@@ -2100,24 +2607,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Juhyung Choi, Daekyu Kim, Sung Jun Hong, Xiandi Zhang, Hwichan Hong, <u>Hoje Chun</u>, Byungchan Han, Lawrence Yoon Suk Lee, Yuanzhe Piao
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Applied Catalysis B: Environmental 315, 121504</span>
-           · 
-          <span class="citation-date">01 Oct 2022</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1016/j.apcatb.2022.121504</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Applied Catalysis B: Environmental</em>, <strong class="publication-volume">315</strong>, 121504 <span class="publication-reference-year">(2022)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=energy-materials" data-publication-tag="energy-materials" style="--topic-color: #d97706;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Energy materials
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -2132,7 +2660,7 @@
           
           
           
-          <div class="publication-entry" data-year="2022" data-type="paper" data-selected="false" data-topics="energy-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1021/acsnano.2c02324" data-year="2022" data-type="paper" data-selected="false" data-topics="energy-materials">
             
               
 
@@ -2160,24 +2688,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Mengjie Liu, <u>Hoje Chun</u>, Tsung-Cheng Yang, Sung Jun Hong, Chia-Min Yang, Byungchan Han, Lawrence Yoon Suk Lee
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">ACS Nano 16 (7), 10657-10666</span>
-           · 
-          <span class="citation-date">14 Jul 2022</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1021/acsnano.2c02324</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">ACS Nano</em>, <strong class="publication-volume">16</strong> (7), 10657–10666 <span class="publication-reference-year">(2022)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=energy-materials" data-publication-tag="energy-materials" style="--topic-color: #d97706;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Energy materials
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -2192,7 +2741,7 @@
           
           
           
-          <div class="publication-entry" data-year="2022" data-type="paper" data-selected="false" data-topics="phenomena">
+          <div class="publication-entry" data-publication-id="doi:10.1016/j.apsusc.2022.152955" data-year="2022" data-type="paper" data-selected="false" data-topics="phenomena">
             
               
 
@@ -2220,24 +2769,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Minjoon Hong, <u>Hoje Chun</u>, Choah Kwon, Byungchan Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Applied Surface Science 589, 152955</span>
-           · 
-          <span class="citation-date">01 Jul 2022</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1016/j.apsusc.2022.152955</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Applied Surface Science</em>, <strong class="publication-volume">589</strong>, 152955 <span class="publication-reference-year">(2022)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=phenomena" data-publication-tag="phenomena" style="--topic-color: #7c3aed;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Structure &amp; dynamics
+      </a>
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -2252,7 +2822,7 @@
           
           
           
-          <div class="publication-entry" data-year="2022" data-type="paper" data-selected="false" data-topics="energy-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1016/j.apcatb.2021.120938" data-year="2022" data-type="paper" data-selected="false" data-topics="energy-materials">
             
               
 
@@ -2280,24 +2850,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           David Kumar Yesudoss, <u>Hoje Chun</u>, Byungchan Han, Sangaraju Shanmugam
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Applied Catalysis B: Environmental 304, 120938</span>
-           · 
-          <span class="citation-date">01 May 2022</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1016/j.apcatb.2021.120938</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Applied Catalysis B: Environmental</em>, <strong class="publication-volume">304</strong>, 120938 <span class="publication-reference-year">(2022)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=energy-materials" data-publication-tag="energy-materials" style="--topic-color: #d97706;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Energy materials
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -2312,7 +2903,7 @@
           
           
           
-          <div class="publication-entry" data-year="2022" data-type="paper" data-selected="false" data-topics="phenomena">
+          <div class="publication-entry" data-publication-id="doi:10.1002/cnma.202200057" data-year="2022" data-type="paper" data-selected="false" data-topics="phenomena">
             
               
 
@@ -2340,24 +2931,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Junyoung Heo, Dohun Kang, Sungin Kim, <u>Hoje Chun</u>, Byungchan Han, Byung Hyo Kim, Jungwon Park
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">ChemNanoMat 8 (5)</span>
-           · 
-          <span class="citation-date">28 Mar 2022</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1002/cnma.202200057</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">ChemNanoMat</em>, <strong class="publication-volume">8</strong> (5) <span class="publication-reference-year">(2022)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=phenomena" data-publication-tag="phenomena" style="--topic-color: #7c3aed;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Structure &amp; dynamics
+      </a>
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -2372,7 +2984,7 @@
           
           
           
-          <div class="publication-entry" data-year="2022" data-type="paper" data-selected="false" data-topics="phenomena">
+          <div class="publication-entry" data-publication-id="doi:10.1038/s41586-021-04391-5" data-year="2022" data-type="paper" data-selected="false" data-topics="phenomena">
             
               
 
@@ -2399,25 +3011,46 @@
         </a>
 
         
-        <div class="citation-authors" data-tooltip="Jaeyoung Hong, Jee-Hwan Bae, Hyesung Jo, Hee-Young Park, Sehyun Lee, Sung Jun Hong, &lt;u&gt;Hoje Chun&lt;/u&gt;, Min Kyung Cho, Juyoung Kim, Joodeok Kim, Yongju Son, Haneul Jin, Jin-Yoo Suh, Sung-Chul Kim, Ha-Kyung Roh, Kyu Hyoung Lee, Hyung-Seok Kim, Kyung Yoon Chung, Chang Won Yoon, Kiryeong Lee, Seo Hee Kim, Jae-Pyoung Ahn, Hionsuck Baik, Gyeung Ho Kim, Byungchan Han, Sungho Jin, Taeghwan Hyeon, Jungwon Park, Chang Yun Son, Yongsoo Yang, Young-Su Lee, Sung Jong Yoo, Dong Won Chun" tabindex="0">
-          Jaeyoung Hong, Jee-Hwan Bae, Hyesung Jo, Hee-Young Park, Sehyun Lee, …, Chang Yun Son, Yongsoo Yang, Young-Su Lee, Sung Jong Yoo, Dong Won Chun
+        <div class="citation-authors" tabindex="0">
+          
+          
+          Jaeyoung Hong, Jee-Hwan Bae, Hyesung Jo, Hee-Young Park, Sehyun Lee, Sung Jun Hong, <u>Hoje Chun</u>, Min Kyung Cho, Juyoung Kim, Joodeok Kim, Yongju Son, Haneul Jin, Jin-Yoo Suh, Sung-Chul Kim, Ha-Kyung Roh, Kyu Hyoung Lee, Hyung-Seok Kim, Kyung Yoon Chung, Chang Won Yoon, Kiryeong Lee, Seo Hee Kim, Jae-Pyoung Ahn, Hionsuck Baik, Gyeung Ho Kim, Byungchan Han, Sungho Jin, Taeghwan Hyeon, Jungwon Park, Chang Yun Son, Yongsoo Yang, Young-Su Lee, Sung Jong Yoo, Dong Won Chun
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Nature 603 (7902), 631-636</span>
-           · 
-          <span class="citation-date">23 Mar 2022</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1038/s41586-021-04391-5</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Nature</em>, <strong class="publication-volume">603</strong> (7902), 631–636 <span class="publication-reference-year">(2022)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=phenomena" data-publication-tag="phenomena" style="--topic-color: #7c3aed;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Structure &amp; dynamics
+      </a>
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -2432,7 +3065,7 @@
           
           
           
-          <div class="publication-entry" data-year="2022" data-type="paper" data-selected="false" data-topics="energy-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1021/acsami.1c21419" data-year="2022" data-type="paper" data-selected="false" data-topics="energy-materials">
             
               
 
@@ -2459,25 +3092,46 @@
         </a>
 
         
-        <div class="citation-authors" data-tooltip="See Wee Koh, Jie Hu, &lt;u&gt;Hoje Chun&lt;/u&gt;, Peng Yu, Junyu Ge, Zixu Sun, Wei Hong, Qiunan Liu, Kyungju Nam, Byungchan Han, Zheng Liu, Hong Li" tabindex="0">
-          See Wee Koh, Jie Hu, <u>Hoje Chun</u>, Peng Yu, Junyu Ge, …, Qiunan Liu, Kyungju Nam, Byungchan Han, Zheng Liu, Hong Li
+        <div class="citation-authors" tabindex="0">
+          
+          
+          See Wee Koh, Jie Hu, <u>Hoje Chun</u>, Peng Yu, Junyu Ge, Zixu Sun, Wei Hong, Qiunan Liu, Kyungju Nam, Byungchan Han, Zheng Liu, Hong Li
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">ACS Applied Materials &amp; Interfaces 14 (10), 12156-12167</span>
-           · 
-          <span class="citation-date">07 Mar 2022</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1021/acsami.1c21419</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">ACS Applied Materials &amp; Interfaces</em>, <strong class="publication-volume">14</strong> (10), 12156–12167 <span class="publication-reference-year">(2022)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=energy-materials" data-publication-tag="energy-materials" style="--topic-color: #d97706;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Energy materials
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -2497,7 +3151,7 @@
           
           
           
-          <div class="publication-entry" data-year="2021" data-type="paper" data-selected="false" data-topics="electronic-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1016/j.jallcom.2021.160007" data-year="2021" data-type="paper" data-selected="false" data-topics="electronic-materials">
             
               
 
@@ -2525,24 +3179,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Sung Jun Hong, <u>Hoje Chun</u>, Choah Kwon, Byungchan Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Journal of Alloys and Compounds 874, 160007</span>
-           · 
-          <span class="citation-date">01 Sep 2021</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1016/j.jallcom.2021.160007</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Journal of Alloys and Compounds</em>, <strong class="publication-volume">874</strong>, 160007 <span class="publication-reference-year">(2021)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=electronic-materials" data-publication-tag="electronic-materials" style="--topic-color: #0891b2;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Electronic materials
+      </a>
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -2557,7 +3232,7 @@
           
           
           
-          <div class="publication-entry" data-year="2021" data-type="paper" data-selected="true" data-topics="machine-learning|energy-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1016/j.checat.2021.06.001" data-year="2021" data-type="paper" data-selected="true" data-topics="machine-learning|energy-materials">
             
               
 
@@ -2589,21 +3264,19 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           <u>Hoje Chun</u>, Eunjik Lee, Kyungju Nam, Ji-Hoon Jang, Woomin Kyoung, Seung Hyo Noh, Byungchan Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Chem Catalysis 1 (4), 855-869</span>
-           · 
-          <span class="citation-date">01 Sep 2021</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1016/j.checat.2021.06.001</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Chem Catalysis</em>, <strong class="publication-volume">1</strong> (4), 855–869 <span class="publication-reference-year">(2021)</span>
+</div>
+
+        
 
         
           
@@ -2611,6 +3284,33 @@
           
         
 
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+      <a class="publication-tag" href="/publications/?topic=machine-learning" data-publication-tag="machine-learning" style="--topic-color: #2563eb;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Machine learning
+      </a>
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=energy-materials" data-publication-tag="energy-materials" style="--topic-color: #d97706;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Energy materials
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -2625,7 +3325,7 @@
           
           
           
-          <div class="publication-entry" data-year="2021" data-type="paper" data-selected="false" data-topics="machine-learning">
+          <div class="publication-entry" data-publication-id="doi:10.1021/acs.jpclett.1c01140" data-year="2021" data-type="paper" data-selected="false" data-topics="machine-learning">
             
               
 
@@ -2653,24 +3353,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Sung Jun Hong, <u>Hoje Chun</u>, Jehyun Lee, Byung-Hyun Kim, Min Ho Seo, Joonhee Kang, Byungchan Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">The Journal of Physical Chemistry Letters 12 (25), 6000-6006</span>
-           · 
-          <span class="citation-date">24 Jun 2021</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1021/acs.jpclett.1c01140</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">The Journal of Physical Chemistry Letters</em>, <strong class="publication-volume">12</strong> (25), 6000–6006 <span class="publication-reference-year">(2021)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+      <a class="publication-tag" href="/publications/?topic=machine-learning" data-publication-tag="machine-learning" style="--topic-color: #2563eb;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Machine learning
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -2685,7 +3406,7 @@
           
           
           
-          <div class="publication-entry" data-year="2021" data-type="paper" data-selected="false" data-topics="electronic-materials|environmental-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1016/j.bios.2021.112979" data-year="2021" data-type="paper" data-selected="false" data-topics="electronic-materials|environmental-materials">
             
               
 
@@ -2712,25 +3433,50 @@
         </a>
 
         
-        <div class="citation-authors" data-tooltip="Jungyun Park, Jong-Min Lee, &lt;u&gt;Hoje Chun&lt;/u&gt;, Yujin Lee, Sung Jun Hong, Hyunwook Jung, Ye-Ji Kim, Won-Geun Kim, Vasanthan Devaraj, Eun Jung Choi, Jin-Woo Oh, Byungchan Han" tabindex="0">
-          Jungyun Park, Jong-Min Lee, <u>Hoje Chun</u>, Yujin Lee, Sung Jun Hong, …, Won-Geun Kim, Vasanthan Devaraj, Eun Jung Choi, Jin-Woo Oh, Byungchan Han
+        <div class="citation-authors" tabindex="0">
+          
+          
+          Jungyun Park, Jong-Min Lee, <u>Hoje Chun</u>, Yujin Lee, Sung Jun Hong, Hyunwook Jung, Ye-Ji Kim, Won-Geun Kim, Vasanthan Devaraj, Eun Jung Choi, Jin-Woo Oh, Byungchan Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Biosensors and Bioelectronics 177, 112979</span>
-           · 
-          <span class="citation-date">01 Apr 2021</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1016/j.bios.2021.112979</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Biosensors and Bioelectronics</em>, <strong class="publication-volume">177</strong>, 112979 <span class="publication-reference-year">(2021)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=electronic-materials" data-publication-tag="electronic-materials" style="--topic-color: #0891b2;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Electronic materials
+      </a>
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=environmental-materials" data-publication-tag="environmental-materials" style="--topic-color: #059669;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Environmental materials
+      </a>
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -2745,7 +3491,7 @@
           
           
           
-          <div class="publication-entry" data-year="2021" data-type="paper" data-selected="false" data-topics="electronic-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1016/j.mtnano.2020.100099" data-year="2021" data-type="paper" data-selected="false" data-topics="electronic-materials">
             
               
 
@@ -2772,25 +3518,46 @@
         </a>
 
         
-        <div class="citation-authors" data-tooltip="Jong-Min Lee, Jin Woo Choi, Il Jeon, Ye Zhu, Tao Yang, &lt;u&gt;Hoje Chun&lt;/u&gt;, Jongmoon Shin, Juyun Park, Joohee Bang, Kyounga Lim, Won-Geun Kim, Yeji Kim, Hyuk Jeong, Eun Jung Choi, Vasanthan Devaraj, Jeong Seok Nam, Hyungju Ahn, Yong-Cheol Kang, Byungchan Han, Myungkwan Song, Jin-Woo Oh, Chuanbin Mao" tabindex="0">
-          Jong-Min Lee, Jin Woo Choi, Il Jeon, Ye Zhu, Tao Yang, …, Yong-Cheol Kang, Byungchan Han, Myungkwan Song, Jin-Woo Oh, Chuanbin Mao
+        <div class="citation-authors" tabindex="0">
+          
+          
+          Jong-Min Lee, Jin Woo Choi, Il Jeon, Ye Zhu, Tao Yang, <u>Hoje Chun</u>, Jongmoon Shin, Juyun Park, Joohee Bang, Kyounga Lim, Won-Geun Kim, Yeji Kim, Hyuk Jeong, Eun Jung Choi, Vasanthan Devaraj, Jeong Seok Nam, Hyungju Ahn, Yong-Cheol Kang, Byungchan Han, Myungkwan Song, Jin-Woo Oh, Chuanbin Mao
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Materials Today Nano 13, 100099</span>
-           · 
-          <span class="citation-date">01 Mar 2021</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1016/j.mtnano.2020.100099</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Materials Today Nano</em>, <strong class="publication-volume">13</strong>, 100099 <span class="publication-reference-year">(2021)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=electronic-materials" data-publication-tag="electronic-materials" style="--topic-color: #0891b2;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Electronic materials
+      </a>
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -2805,7 +3572,7 @@
           
           
           
-          <div class="publication-entry" data-year="2021" data-type="paper" data-selected="false" data-topics="energy-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1039/d1ta04084g" data-year="2021" data-type="paper" data-selected="false" data-topics="energy-materials">
             
               
 
@@ -2833,24 +3600,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           <u>Hoje Chun</u>, Kyungju Nam, Sung Jun Hong, Joonhee Kang, Byungchan Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Journal of Materials Chemistry A 9 (28), 15605-15612</span>
-           · 
-          <span class="citation-date">01 Jan 2021</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1039/d1ta04084g</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Journal of Materials Chemistry A</em>, <strong class="publication-volume">9</strong> (28), 15605–15612 <span class="publication-reference-year">(2021)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=energy-materials" data-publication-tag="energy-materials" style="--topic-color: #d97706;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Energy materials
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -2865,7 +3653,7 @@
           
           
           
-          <div class="publication-entry" data-year="2021" data-type="paper" data-selected="false" data-topics="machine-learning|energy-materials">
+          <div class="publication-entry" data-publication-id="ZrnibVwAAAAJ:k_IJM867U9cC" data-year="2021" data-type="paper" data-selected="false" data-topics="machine-learning|energy-materials">
             
               
 
@@ -2893,21 +3681,49 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           <u>Hoje Chun</u>, SJ Hong, B Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">2021 AIChE Annual Meeting, 2021</span>
-           · 
-          <span class="citation-date">01 Jan 2021</span>
-          
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">2021 AIChE Annual Meeting</em> <span class="publication-reference-year">(2021)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+      <a class="publication-tag" href="/publications/?topic=machine-learning" data-publication-tag="machine-learning" style="--topic-color: #2563eb;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Machine learning
+      </a>
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=energy-materials" data-publication-tag="energy-materials" style="--topic-color: #d97706;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Energy materials
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -2927,7 +3743,7 @@
           
           
           
-          <div class="publication-entry" data-year="2020" data-type="paper" data-selected="false" data-topics="environmental-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1016/j.jhazmat.2020.122857" data-year="2020" data-type="paper" data-selected="false" data-topics="environmental-materials">
             
               
 
@@ -2954,25 +3770,46 @@
         </a>
 
         
-        <div class="citation-authors" data-tooltip="Ga-Young Cha, &lt;u&gt;Hoje Chun&lt;/u&gt;, Do-Young Hong, Jaegyeom Kim, Kyung-Ho Cho, U-Hwang Lee, Jong-San Chang, Sam Gon Ryu, Hae Wan Lee, Seung-Joo Kim, Byungchan Han, Young Kyu Hwang" tabindex="0">
-          Ga-Young Cha, <u>Hoje Chun</u>, Do-Young Hong, Jaegyeom Kim, Kyung-Ho Cho, …, Sam Gon Ryu, Hae Wan Lee, Seung-Joo Kim, Byungchan Han, Young Kyu Hwang
+        <div class="citation-authors" tabindex="0">
+          
+          
+          Ga-Young Cha, <u>Hoje Chun</u>, Do-Young Hong, Jaegyeom Kim, Kyung-Ho Cho, U-Hwang Lee, Jong-San Chang, Sam Gon Ryu, Hae Wan Lee, Seung-Joo Kim, Byungchan Han, Young Kyu Hwang
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Journal of Hazardous Materials 398, 122857</span>
-           · 
-          <span class="citation-date">01 Nov 2020</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1016/j.jhazmat.2020.122857</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Journal of Hazardous Materials</em>, <strong class="publication-volume">398</strong>, 122857 <span class="publication-reference-year">(2020)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=environmental-materials" data-publication-tag="environmental-materials" style="--topic-color: #059669;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Environmental materials
+      </a>
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -2987,7 +3824,7 @@
           
           
           
-          <div class="publication-entry" data-year="2020" data-type="paper" data-selected="false" data-topics="energy-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1021/acssuschemeng.0c02981" data-year="2020" data-type="paper" data-selected="false" data-topics="energy-materials">
             
               
 
@@ -3015,24 +3852,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Kyungju Nam, <u>Hoje Chun</u>, Jeemin Hwang, Kyung-Ah Min, Byungchan Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">ACS Sustainable Chemistry &amp; Engineering</span>
-           · 
-          <span class="citation-date">07 Jul 2020</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1021/acssuschemeng.0c02981</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">ACS Sustainable Chemistry &amp; Engineering</em> <span class="publication-reference-year">(2020)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=energy-materials" data-publication-tag="energy-materials" style="--topic-color: #d97706;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Energy materials
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -3047,7 +3905,7 @@
           
           
           
-          <div class="publication-entry" data-year="2020" data-type="paper" data-selected="false" data-topics="phenomena">
+          <div class="publication-entry" data-publication-id="doi:10.1126/science.aax3233" data-year="2020" data-type="paper" data-selected="false" data-topics="phenomena">
             
               
 
@@ -3074,25 +3932,46 @@
         </a>
 
         
-        <div class="citation-authors" data-tooltip="Byung Hyo Kim, Junyoung Heo, Sungin Kim, Cyril F. Reboul, &lt;u&gt;Hoje Chun&lt;/u&gt;, Dohun Kang, Hyeonhu Bae, Hyejeong Hyun, Jongwoo Lim, Hoonkyung Lee, Byungchan Han, Taeghwan Hyeon, A. Paul Alivisatos, Peter Ercius, Hans Elmlund, Jungwon Park" tabindex="0">
-          Byung Hyo Kim, Junyoung Heo, Sungin Kim, Cyril F. Reboul, <u>Hoje Chun</u>, …, Taeghwan Hyeon, A. Paul Alivisatos, Peter Ercius, Hans Elmlund, Jungwon Park
+        <div class="citation-authors" tabindex="0">
+          
+          
+          Byung Hyo Kim, Junyoung Heo, Sungin Kim, Cyril F. Reboul, <u>Hoje Chun</u>, Dohun Kang, Hyeonhu Bae, Hyejeong Hyun, Jongwoo Lim, Hoonkyung Lee, Byungchan Han, Taeghwan Hyeon, A. Paul Alivisatos, Peter Ercius, Hans Elmlund, Jungwon Park
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Science 368 (6486), 60-67</span>
-           · 
-          <span class="citation-date">03 Apr 2020</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1126/science.aax3233</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Science</em>, <strong class="publication-volume">368</strong> (6486), 60–67 <span class="publication-reference-year">(2020)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=phenomena" data-publication-tag="phenomena" style="--topic-color: #7c3aed;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Structure &amp; dynamics
+      </a>
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -3107,7 +3986,7 @@
           
           
           
-          <div class="publication-entry" data-year="2020" data-type="paper" data-selected="false" data-topics="phenomena">
+          <div class="publication-entry" data-publication-id="doi:10.1016/j.apsusc.2019.144861" data-year="2020" data-type="paper" data-selected="false" data-topics="phenomena">
             
               
 
@@ -3135,24 +4014,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           <u>Hoje Chun</u>, Daehyeon Choi, Joonhee Kang, Jung Su Park, Byungchan Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Applied Surface Science 509, 144861</span>
-           · 
-          <span class="citation-date">01 Apr 2020</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1016/j.apsusc.2019.144861</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Applied Surface Science</em>, <strong class="publication-volume">509</strong>, 144861 <span class="publication-reference-year">(2020)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=phenomena" data-publication-tag="phenomena" style="--topic-color: #7c3aed;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Structure &amp; dynamics
+      </a>
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -3167,7 +4067,7 @@
           
           
           
-          <div class="publication-entry" data-year="2020" data-type="paper" data-selected="false" data-topics="energy-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1016/j.jpowsour.2020.227998" data-year="2020" data-type="paper" data-selected="false" data-topics="energy-materials">
             
               
 
@@ -3195,24 +4095,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Yunxing Zhao, Jeemin Hwang, Michael T. Tang, <u>Hoje Chun</u>, Xingli Wang, Hu Zhao, Karen Chan, Byungchan Han, Pingqi Gao, Hong Li
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Journal of Power Sources 456, 227998</span>
-           · 
-          <span class="citation-date">01 Apr 2020</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1016/j.jpowsour.2020.227998</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Journal of Power Sources</em>, <strong class="publication-volume">456</strong>, 227998 <span class="publication-reference-year">(2020)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=energy-materials" data-publication-tag="energy-materials" style="--topic-color: #d97706;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Energy materials
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -3227,7 +4148,7 @@
           
           
           
-          <div class="publication-entry" data-year="2020" data-type="paper" data-selected="false" data-topics="energy-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1021/acssuschemeng.9b07166" data-year="2020" data-type="paper" data-selected="false" data-topics="energy-materials">
             
               
 
@@ -3255,24 +4176,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Kyungju Nam, <u>Hoje Chun</u>, Jeemin Hwang, Byungchan Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">ACS Sustainable Chemistry &amp; Engineering 8 (8), 3321-3327</span>
-           · 
-          <span class="citation-date">12 Feb 2020</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1021/acssuschemeng.9b07166</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">ACS Sustainable Chemistry &amp; Engineering</em>, <strong class="publication-volume">8</strong> (8), 3321–3327 <span class="publication-reference-year">(2020)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=energy-materials" data-publication-tag="energy-materials" style="--topic-color: #d97706;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Energy materials
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -3287,7 +4229,7 @@
           
           
           
-          <div class="publication-entry" data-year="2020" data-type="paper" data-selected="false" data-topics="electronic-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1039/d0tc01309a" data-year="2020" data-type="paper" data-selected="false" data-topics="electronic-materials">
             
               
 
@@ -3315,24 +4257,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Sung Jun Hong, <u>Hoje Chun</u>, Kyung-Ah Min, Byungchan Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Journal of Materials Chemistry C 8 (28), 9540-9548</span>
-           · 
-          <span class="citation-date">01 Jan 2020</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1039/d0tc01309a</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Journal of Materials Chemistry C</em>, <strong class="publication-volume">8</strong> (28), 9540–9548 <span class="publication-reference-year">(2020)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=electronic-materials" data-publication-tag="electronic-materials" style="--topic-color: #0891b2;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Electronic materials
+      </a>
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -3352,7 +4315,7 @@
           
           
           
-          <div class="publication-entry" data-year="2019" data-type="paper" data-selected="false" data-topics="environmental-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1016/j.cej.2019.05.115" data-year="2019" data-type="paper" data-selected="false" data-topics="environmental-materials">
             
               
 
@@ -3380,24 +4343,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Keon Ho, <u>Hoje Chun</u>, Hyung Chae Lee, Yunjo Lee, Seulah Lee, Hyunwook Jung, Byungchan Han, Chang-Ha Lee
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Chemical Engineering Journal 373, 1003-1011</span>
-           · 
-          <span class="citation-date">01 Oct 2019</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1016/j.cej.2019.05.115</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Chemical Engineering Journal</em>, <strong class="publication-volume">373</strong>, 1003–1011 <span class="publication-reference-year">(2019)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=environmental-materials" data-publication-tag="environmental-materials" style="--topic-color: #059669;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Environmental materials
+      </a>
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -3412,7 +4396,7 @@
           
           
           
-          <div class="publication-entry" data-year="2019" data-type="paper" data-selected="false" data-topics="environmental-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1016/j.jiec.2018.10.024" data-year="2019" data-type="paper" data-selected="false" data-topics="environmental-materials">
             
               
 
@@ -3440,24 +4424,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Hyunwook Jung, Jeemin Hwang, <u>Hoje Chun</u>, Byungchan Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Journal of Industrial and Engineering Chemistry 70, 99-102</span>
-           · 
-          <span class="citation-date">01 Feb 2019</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1016/j.jiec.2018.10.024</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Journal of Industrial and Engineering Chemistry</em>, <strong class="publication-volume">70</strong>, 99–102 <span class="publication-reference-year">(2019)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=environmental-materials" data-publication-tag="environmental-materials" style="--topic-color: #059669;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Environmental materials
+      </a>
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -3477,7 +4482,7 @@
           
           
           
-          <div class="publication-entry" data-year="2018" data-type="paper" data-selected="false" data-topics="environmental-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1021/acs.jpcc.8b00721" data-year="2018" data-type="paper" data-selected="false" data-topics="environmental-materials">
             
               
 
@@ -3505,24 +4510,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           <u>Hoje Chun</u>, Joonhee Kang, Byungchan Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">The Journal of Physical Chemistry C 122 (22), 11799-11806</span>
-           · 
-          <span class="citation-date">04 May 2018</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1021/acs.jpcc.8b00721</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">The Journal of Physical Chemistry C</em>, <strong class="publication-volume">122</strong> (22), 11799–11806 <span class="publication-reference-year">(2018)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=environmental-materials" data-publication-tag="environmental-materials" style="--topic-color: #059669;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Environmental materials
+      </a>
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -3537,7 +4563,7 @@
           
           
           
-          <div class="publication-entry" data-year="2018" data-type="paper" data-selected="false" data-topics="environmental-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1002/er.4064" data-year="2018" data-type="paper" data-selected="false" data-topics="environmental-materials">
             
               
 
@@ -3565,24 +4591,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Choah Kwon, Seung Hyo Noh, <u>Hoje Chun</u>, Il Soon Hwang, Byungchan Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">International Journal of Energy Research 42 (8), 2757-2765</span>
-           · 
-          <span class="citation-date">26 Mar 2018</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1002/er.4064</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">International Journal of Energy Research</em>, <strong class="publication-volume">42</strong> (8), 2757–2765 <span class="publication-reference-year">(2018)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=environmental-materials" data-publication-tag="environmental-materials" style="--topic-color: #059669;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Environmental materials
+      </a>
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -3597,7 +4644,7 @@
           
           
           
-          <div class="publication-entry" data-year="2018" data-type="paper" data-selected="false" data-topics="environmental-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1016/j.jhazmat.2017.08.054" data-year="2018" data-type="paper" data-selected="false" data-topics="environmental-materials">
             
               
 
@@ -3625,24 +4672,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Hyunwook Jung, Joonhee Kang, <u>Hoje Chun</u>, Byungchan Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Journal of Hazardous Materials 341, 457-463</span>
-           · 
-          <span class="citation-date">01 Jan 2018</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1016/j.jhazmat.2017.08.054</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Journal of Hazardous Materials</em>, <strong class="publication-volume">341</strong>, 457–463 <span class="publication-reference-year">(2018)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=environmental-materials" data-publication-tag="environmental-materials" style="--topic-color: #059669;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Environmental materials
+      </a>
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -3657,7 +4725,7 @@
           
           
           
-          <div class="publication-entry" data-year="2018" data-type="paper" data-selected="false" data-topics="machine-learning|energy-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1039/c8cp03801e" data-year="2018" data-type="paper" data-selected="false" data-topics="machine-learning|energy-materials">
             
               
 
@@ -3685,24 +4753,49 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           Joonhee Kang, Seung Hyo Noh, Jeemin Hwang, <u>Hoje Chun</u>, Hansung Kim, Byungchan Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Physical Chemistry Chemical Physics 20 (38), 24539-24544</span>
-           · 
-          <span class="citation-date">01 Jan 2018</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1039/c8cp03801e</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Physical Chemistry Chemical Physics</em>, <strong class="publication-volume">20</strong> (38), 24539–24544 <span class="publication-reference-year">(2018)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+      <a class="publication-tag" href="/publications/?topic=machine-learning" data-publication-tag="machine-learning" style="--topic-color: #2563eb;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Machine learning
+      </a>
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=energy-materials" data-publication-tag="energy-materials" style="--topic-color: #d97706;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Energy materials
+      </a>
+    
+  
+    
+  
+    
+  
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -3722,7 +4815,7 @@
           
           
           
-          <div class="publication-entry" data-year="2016" data-type="paper" data-selected="false" data-topics="environmental-materials">
+          <div class="publication-entry" data-publication-id="doi:10.1039/c6cp06483c" data-year="2016" data-type="paper" data-selected="false" data-topics="environmental-materials">
             
               
 
@@ -3750,24 +4843,45 @@
 
         
         <div class="citation-authors" tabindex="0">
+          
+          
           <u>Hoje Chun</u>, Joonhee Kang, Byungchan Han
 
         </div>
         
 
-        <div class="citation-details">
-          <span class="citation-publisher">Physical Chemistry Chemical Physics 18 (47), 32050-32056</span>
-           · 
-          <span class="citation-date">01 Jan 2016</span>
-          
-          
-             · 
-            <span class="citation-id">doi:10.1039/c6cp06483c</span>
-          
-        </div>
+        
+          <div class="citation-details publication-reference">
+  <em class="publication-journal">Physical Chemistry Chemical Physics</em>, <strong class="publication-volume">18</strong> (47), 32050–32056 <span class="publication-reference-year">(2016)</span>
+</div>
 
         
 
+        
+
+        
+          
+            
+              <div class="publication-tags" aria-label="Publication topics">
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+      <a class="publication-tag" href="/publications/?topic=environmental-materials" data-publication-tag="environmental-materials" style="--topic-color: #059669;">
+        <span class="publication-topic-dot" aria-hidden="true"></span>Environmental materials
+      </a>
+    
+  
+</div>
+
+            
+          
         
       </div>
     </div>
@@ -3781,7 +4895,7 @@
       </div>
     
   </div>
-  <p class="publication-empty" hidden=""><span class="lang" data-lang="en">No publications in this selection.</span><span class="lang" data-lang="ko">선택한 조건에 해당하는 논문이 없습니다.</span></p>
+  <p class="publication-empty" hidden="">No publications in this selection.</p>
 </div>
   </section>
 
@@ -3834,7 +4948,7 @@
   <div>
     © 2026
     Chun research group
-      |   <span class="lang" data-lang="en">Built with</span><span class="lang" data-lang="ko">제작 기반</span>
+      |   Built with
     <a href="https://github.com/greenelab/lab-website-template">
       Lab Website Template
     </a>

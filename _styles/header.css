@@ -101,9 +101,6 @@ nav {
 
 nav > a {
   padding: 5px;
-}
-
-nav > a > .lang {
   white-space: nowrap;
 }
 
@@ -114,9 +111,6 @@ nav > a:hover {
 @media (max-width: 700px) {
   header:not([data-big]) {
     justify-content: flex-end;
-  }
-  header:not([data-big]) .lang-toggle {
-    order: 1;
   }
   header:not([data-big]) .nav-toggle {
     order: 2;

@@ -94,9 +94,6 @@
     flex-wrap: wrap;
     gap: 10px 16px;
   }
-  .mini-nav .lang-toggle {
-    order: 1;
-  }
   .mini-nav .nav-toggle {
     order: 2;
     display: flex;

@@ -86,21 +86,7 @@
 
 <link rel="alternate" type="application/rss+xml" href="https://chunlab.kookmin.ac.kr/feed.xml">
   <!-- Web font -->
-<!--
-  Pretendard, the same family the reference site (snu-sdcl.github.io) uses.
-  It draws Latin and Hangul at matching optical weight, which matters here
-  because every heading and label now carries both scripts side by side.
-
-  Declared explicitly rather than derived from the theme file: the
-  google_fonts filter replaces only the first space in a family name and
-  always appends italic axes, so a multi-word family came back as an error
-  and nothing loaded at all - which is why the site had been rendering in
-  Arial.
-
-  The variable dynamic-subset build is the cheap one: 53KB of CSS split
-  into 92 unicode ranges, so a visitor downloads only the Hangul blocks the
-  page actually uses, and one file covers every weight from 45 to 920.
--->
+<!-- Variable web font; the browser downloads only the character subsets in use. -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
@@ -119,219 +105,221 @@
 
 
   
-    <link href="/_styles/-theme.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/-theme.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/alert.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/alert.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/all.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/all.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/alumni.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/alumni.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/anchor.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/anchor.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/background.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/background.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/body.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/body.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/bold.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/bold.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/button.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/button.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/card.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/card.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/checkbox.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/checkbox.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/citation.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/citation.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/code.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/code.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/cols.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/cols.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/dark-toggle.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/content-block.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/details.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/dark-toggle.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/feature.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/details.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/figure.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/feature.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/float.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/figure.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/font.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/float.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/footer.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/font.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/form.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/footer.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/grid.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/form.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/header.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/grid.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/heading.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/header.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/highlight.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/heading.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/home.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/highlight.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/icon.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/home.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/image.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/icon.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/lang.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/image.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/link.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/link.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/list.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/list.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/main.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/main.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/mini-nav.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/mini-nav.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/news.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/news.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/paragraph.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/paragraph.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/portrait.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/portrait.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/post-excerpt.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/post-excerpt.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/post-image.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/post-image.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/post-info.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/post-info.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/post-nav.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/post-nav.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/publications.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/publications.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/quote.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/quote.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/rule.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/rule.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/scroll-to-top.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/scroll-to-top.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/search-box.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/search-box.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/search-info.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/search-info.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/section.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/section.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/table.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/table.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/tags.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/tags.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/textbox.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/textbox.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/timeline.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/timeline.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/tooltip.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/tooltip.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/util.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/util.css?v=1796730417" rel="stylesheet">
+  
+
   
 
   
@@ -406,51 +394,47 @@
 
 
   
-    <script src="/_scripts/anchors.js?v=1796729208"></script>
+    <script src="/_scripts/anchors.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/dark-mode.js?v=1796729208"></script>
+    <script src="/_scripts/dark-mode.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/fetch-tags.js?v=1796729208"></script>
+    <script src="/_scripts/fetch-tags.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/home-slider.js?v=1796729208"></script>
+    <script src="/_scripts/home-slider.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/lang-toggle.js?v=1796729208"></script>
+    <script src="/_scripts/mini-nav.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/mini-nav.js?v=1796729208"></script>
+    <script src="/_scripts/publications.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/publications.js?v=1796729208"></script>
+    <script src="/_scripts/scroll-to-top.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/scroll-to-top.js?v=1796729208"></script>
+    <script src="/_scripts/search.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/search.js?v=1796729208"></script>
+    <script src="/_scripts/site-search.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/site-search.js?v=1796729208"></script>
+    <script src="/_scripts/table-wrap.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/table-wrap.js?v=1796729208"></script>
-  
-
-  
-    <script src="/_scripts/tooltip.js?v=1796729208"></script>
+    <script src="/_scripts/tooltip.js?v=1796730417"></script>
   
 
 
@@ -490,38 +474,44 @@
         
         
         
-        <a href="/research/" data-tooltip="Research areas"><span class="lang" data-lang="en">Research</span><span class="lang" data-lang="ko">연구</span>
+        <a href="/research/" data-tooltip="Research areas">
+
+            Research
         </a>
         
         
         
-        <a href="/team/" data-tooltip="About our team"><span class="lang" data-lang="en">Team</span><span class="lang" data-lang="ko">구성원</span>
+        <a href="/team/" data-tooltip="About our team">
+
+            Team
         </a>
         
         
         
-        <a href="/publications/" data-tooltip="Published works"><span class="lang" data-lang="en">Publications</span><span class="lang" data-lang="ko">논문</span>
+        <a href="/publications/" data-tooltip="Published works">
+
+            Publications
         </a>
         
         
         
-        <a href="/news/" data-tooltip="Latest news from the lab"><span class="lang" data-lang="en">News</span><span class="lang" data-lang="ko">소식</span>
+        <a href="/news/" data-tooltip="Latest news from the lab">
+
+            News
         </a>
         
         
         
-        <a href="/recruitment/" data-tooltip="Join our team"><span class="lang" data-lang="en">Join us!</span><span class="lang" data-lang="ko">지원</span>
+        <a href="/recruitment/" data-tooltip="Join our team">
+
+            Join us!
         </a>
         
         
     </nav>
 
-    <div class="lang-toggle" role="group" aria-label="Content language">
-  <button type="button" data-set-lang="en" aria-pressed="true" onclick="onLangToggle('en')">ENG</button>
-  <button type="button" data-set-lang="ko" aria-pressed="false" onclick="onLangToggle('ko')">KOR</button>
-</div>
-
 </header>
+
     
     <main>
       <!--
@@ -541,18 +531,13 @@
   
 
   <section class="background" data-size="page">
-    <h1 id="research-areas연구-분야">
-<i class="icon fa-solid fa-microscope"></i><span class="lang" data-lang="en">Research areas</span><span class="lang" data-lang="ko">연구 분야</span>
-</h1>
+    <h1 id="research-areas">
+<i class="icon fa-solid fa-microscope"></i>Research areas</h1>
 
-<div class="lang" data-lang="en">
+<div class="content-block">
   <p>We work on computational materials science at the intersection of artificial intelligence and atomistic simulation, with an emphasis on the predictive design of functional materials. We develop AI-accelerated frameworks that enable efficient and systematic exploration of high-dimensional materials design spaces. Our methodology combines deep reinforcement learning, machine-learned interatomic potentials, and automated simulation workflows to advance atomistic modeling and simulation for materials discovery.
 We seek to understand and predict materials formation, structural evolution, and functional behavior, while addressing fundamental questions related to chemical bonding, materials processing, and ion and defect transport.
 We apply these computational approaches to a broad range of materials systems, including electronic materials for heterojunctions, ionic conductors for energy storage applications, and heterogeneous (electro)catalysts.</p>
-</div>
-
-<div class="lang" data-lang="ko">
-  <p><strong>인공지능(AI)과 계산과학</strong>을 활용하여 재료를 이해하며 신규 기능성 소재의 예측 설계에 중점을 두고 있습니다. 고차원 재료 설계 공간을 효율적이고 체계적으로 탐색하기 위해 AI기반 가속 프레임워크를 개발하며, 강화 학습, 머신러닝포텐셜, 등 다양한 AI 모델 및 방법론을 개발합니다. 재료의 형성 과정, 구조적 진화, 기능적 거동을 이해하고 예측하는 것을 목표로 하며, 화학 결합, 재료 공정, 이온 및 결함 수송과 관련된 근본적인 문제들을 해결하고자 합니다. 또한 기존의 시뮬레이션 기법의 한계점을 극복하고 AI 에이전트 기반 자동화 소재개발 패러다임을 제시하고자 합니다.</p>
 </div>
   </section>
 
@@ -567,9 +552,7 @@ We apply these computational approaches to a broad range of materials systems, i
   <size></size>
 -->
 
-<h2 id="agentic-computational-workflows에이전트-기반-계산-워크플로우">
-<span class="lang" data-lang="en">Agentic computational workflows</span><span class="lang" data-lang="ko">에이전트 기반 계산 워크플로우</span>
-</h2>
+<h2 id="agentic-computational-workflows">Agentic computational workflows</h2>
 
 <div class="feature">
   <a class="feature-image" aria-label="feature link">
@@ -578,12 +561,8 @@ We apply these computational approaches to a broad range of materials systems, i
   <div class="feature-text">
     
     
-<div class="lang" data-lang="en">
+<div class="content-block">
   <p>Leveraging large language models (LLMs), we develop scientific AI agents for automated computational workflows. Our goal is to facilitate materials screening and discovery by integrating databases, machine learning models, and high-throughput pipelines. These agentic workflows are applied to problems in energy, sustainability, and electronic materials.</p>
-</div>
-
-<div class="lang" data-lang="ko">
-  <p>대규모 언어 모델을 활용하여 자동화된 계산 워크플로우를 위한 과학용 AI 에이전트를 개발합니다. 데이터베이스, 머신러닝 모델, 그리고 고성능 파이프라인을 통합하여 소재 스크리닝 및 발견을 촉진하고자 하며, 이러한 에이전트 기반 워크플로우는 에너지, 지속 가능성, 그리고 전자 재료 분야의 문제 해결에 적용됩니다.</p>
 </div>
 
 
@@ -602,9 +581,7 @@ We apply these computational approaches to a broad range of materials systems, i
   <size></size>
 -->
 
-<h2 id="agentic-atomistic-simulation에이전트-기반-원자-단위-시뮬레이션">
-<span class="lang" data-lang="en">Agentic atomistic simulation</span><span class="lang" data-lang="ko">에이전트 기반 원자 단위 시뮬레이션</span>
-</h2>
+<h2 id="agentic-atomistic-simulation">Agentic atomistic simulation</h2>
 
 <div class="feature" data-flip="">
   <a class="feature-image" aria-label="feature link">
@@ -613,12 +590,8 @@ We apply these computational approaches to a broad range of materials systems, i
   <div class="feature-text">
     
     
-<div class="lang" data-lang="en">
+<div class="content-block">
   <p>We develop agentic atomistic simulation frameworks that overcome the timescale and sampling limitations of conventional atomistic methods. By coupling machine-learned interatomic potentials (MLIPs) with reinforcement learning, we enable efficient exploration of atomic transition pathways. These approaches are applied to diverse materials phenomena, including ion transport in ionic conductors, phase transformations, and materials processing processes such as thermal annealing.</p>
-</div>
-
-<div class="lang" data-lang="ko">
-  <p>기존 원자 수준 모델링 방법론의 시간적, 샘플링 한계를 극복하는 에이전트 기반 시뮬레이션 프레임워크를 개발합니다. 머신러닝 포텔셜과 강화학습을 결합하여 원자 전이 경로를 효율적으로 탐색할 수 있도록 하며, 이러한 접근법은 이온 전도체의 이온 수송, 상전이, 열처리 등 다양한 재료 현상에 적용됩니다.</p>
 </div>
 
 
@@ -637,9 +610,7 @@ We apply these computational approaches to a broad range of materials systems, i
   <size></size>
 -->
 
-<h2 id="modelling-and-simulations모델링과-시뮬레이션">
-<span class="lang" data-lang="en">Modelling and simulations</span><span class="lang" data-lang="ko">모델링과 시뮬레이션</span>
-</h2>
+<h2 id="modelling-and-simulations">Modelling and simulations</h2>
 
 <div class="feature">
   <a class="feature-image" aria-label="feature link">
@@ -648,12 +619,8 @@ We apply these computational approaches to a broad range of materials systems, i
   <div class="feature-text">
     
     
-<div class="lang" data-lang="en">
+<div class="content-block">
   <p>We employ first-principles (ab initio) calculations to uncover atomic-scale mechanisms governing materials behavior. We model materials at various scales and combine electronic structure theory, chemical bonding analysis, and ab initio thermodynamics to elucidate reaction mechanisms and establish quantitative structure–property relationships. Furthermore, we utilize ab initio molecular dynamics to analyze the dynamic behavior of materials.</p>
-</div>
-
-<div class="lang" data-lang="ko">
-  <p>원자 수준에서 재료의 거동을 지배하는 메커니즘을 규명하기 위해 제일원리 계산을 수행합니다. 재료를 다양한 스케일에서 모델링하고 전자 구조 이론, 화학 결합 분석, 그리고 제일원리 열역학을 통합하여 반응 메커니즘을 명확히 하고 정량적인 구조-물성 상관관계를 이해합니다. 또한 제일원리 분자동역학을 통해 재료의 동적 거동을 분석합니다.</p>
 </div>
 
 
@@ -710,7 +677,7 @@ We apply these computational approaches to a broad range of materials systems, i
   <div>
     © 2026
     Chun research group
-      |   <span class="lang" data-lang="en">Built with</span><span class="lang" data-lang="ko">제작 기반</span>
+      |   Built with
     <a href="https://github.com/greenelab/lab-website-template">
       Lab Website Template
     </a>

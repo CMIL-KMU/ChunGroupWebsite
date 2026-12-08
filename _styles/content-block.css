@@ -1,0 +1,9 @@
+.content-block > :first-child {
+  margin-top: 0;
+}
+
+.content-block > :last-child {
+  margin-bottom: 0;
+}
+
+/*# sourceMappingURL=content-block.css.map */

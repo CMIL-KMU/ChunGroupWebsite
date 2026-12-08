@@ -86,21 +86,7 @@
 
 <link rel="alternate" type="application/rss+xml" href="https://chunlab.kookmin.ac.kr/feed.xml">
   <!-- Web font -->
-<!--
-  Pretendard, the same family the reference site (snu-sdcl.github.io) uses.
-  It draws Latin and Hangul at matching optical weight, which matters here
-  because every heading and label now carries both scripts side by side.
-
-  Declared explicitly rather than derived from the theme file: the
-  google_fonts filter replaces only the first space in a family name and
-  always appends italic axes, so a multi-word family came back as an error
-  and nothing loaded at all - which is why the site had been rendering in
-  Arial.
-
-  The variable dynamic-subset build is the cheap one: 53KB of CSS split
-  into 92 unicode ranges, so a visitor downloads only the Hangul blocks the
-  page actually uses, and one file covers every weight from 45 to 920.
--->
+<!-- Variable web font; the browser downloads only the character subsets in use. -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
@@ -119,219 +105,221 @@
 
 
   
-    <link href="/_styles/-theme.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/-theme.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/alert.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/alert.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/all.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/all.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/alumni.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/alumni.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/anchor.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/anchor.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/background.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/background.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/body.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/body.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/bold.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/bold.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/button.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/button.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/card.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/card.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/checkbox.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/checkbox.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/citation.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/citation.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/code.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/code.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/cols.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/cols.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/dark-toggle.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/content-block.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/details.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/dark-toggle.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/feature.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/details.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/figure.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/feature.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/float.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/figure.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/font.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/float.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/footer.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/font.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/form.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/footer.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/grid.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/form.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/header.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/grid.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/heading.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/header.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/highlight.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/heading.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/home.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/highlight.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/icon.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/home.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/image.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/icon.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/lang.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/image.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/link.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/link.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/list.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/list.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/main.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/main.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/mini-nav.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/mini-nav.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/news.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/news.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/paragraph.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/paragraph.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/portrait.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/portrait.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/post-excerpt.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/post-excerpt.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/post-image.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/post-image.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/post-info.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/post-info.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/post-nav.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/post-nav.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/publications.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/publications.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/quote.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/quote.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/rule.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/rule.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/scroll-to-top.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/scroll-to-top.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/search-box.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/search-box.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/search-info.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/search-info.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/section.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/section.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/table.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/table.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/tags.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/tags.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/textbox.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/textbox.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/timeline.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/timeline.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/tooltip.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/tooltip.css?v=1796730417" rel="stylesheet">
   
 
   
-    <link href="/_styles/util.css?v=1796729208" rel="stylesheet">
+    <link href="/_styles/util.css?v=1796730417" rel="stylesheet">
+  
+
   
 
   
@@ -406,51 +394,47 @@
 
 
   
-    <script src="/_scripts/anchors.js?v=1796729208"></script>
+    <script src="/_scripts/anchors.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/dark-mode.js?v=1796729208"></script>
+    <script src="/_scripts/dark-mode.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/fetch-tags.js?v=1796729208"></script>
+    <script src="/_scripts/fetch-tags.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/home-slider.js?v=1796729208"></script>
+    <script src="/_scripts/home-slider.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/lang-toggle.js?v=1796729208"></script>
+    <script src="/_scripts/mini-nav.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/mini-nav.js?v=1796729208"></script>
+    <script src="/_scripts/publications.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/publications.js?v=1796729208"></script>
+    <script src="/_scripts/scroll-to-top.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/scroll-to-top.js?v=1796729208"></script>
+    <script src="/_scripts/search.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/search.js?v=1796729208"></script>
+    <script src="/_scripts/site-search.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/site-search.js?v=1796729208"></script>
+    <script src="/_scripts/table-wrap.js?v=1796730417"></script>
   
 
   
-    <script src="/_scripts/table-wrap.js?v=1796729208"></script>
-  
-
-  
-    <script src="/_scripts/tooltip.js?v=1796729208"></script>
+    <script src="/_scripts/tooltip.js?v=1796730417"></script>
   
 
 
@@ -490,38 +474,44 @@
         
         
         
-        <a href="/research/" data-tooltip="Research areas"><span class="lang" data-lang="en">Research</span><span class="lang" data-lang="ko">연구</span>
+        <a href="/research/" data-tooltip="Research areas">
+
+            Research
         </a>
         
         
         
-        <a href="/team/" data-tooltip="About our team"><span class="lang" data-lang="en">Team</span><span class="lang" data-lang="ko">구성원</span>
+        <a href="/team/" data-tooltip="About our team">
+
+            Team
         </a>
         
         
         
-        <a href="/publications/" data-tooltip="Published works"><span class="lang" data-lang="en">Publications</span><span class="lang" data-lang="ko">논문</span>
+        <a href="/publications/" data-tooltip="Published works">
+
+            Publications
         </a>
         
         
         
-        <a href="/news/" data-tooltip="Latest news from the lab"><span class="lang" data-lang="en">News</span><span class="lang" data-lang="ko">소식</span>
+        <a href="/news/" data-tooltip="Latest news from the lab">
+
+            News
         </a>
         
         
         
-        <a href="/recruitment/" data-tooltip="Join our team"><span class="lang" data-lang="en">Join us!</span><span class="lang" data-lang="ko">지원</span>
+        <a href="/recruitment/" data-tooltip="Join our team">
+
+            Join us!
         </a>
         
         
     </nav>
 
-    <div class="lang-toggle" role="group" aria-label="Content language">
-  <button type="button" data-set-lang="en" aria-pressed="true" onclick="onLangToggle('en')">ENG</button>
-  <button type="button" data-set-lang="ko" aria-pressed="false" onclick="onLangToggle('ko')">KOR</button>
-</div>
-
 </header>
+
     
       
 
@@ -554,32 +544,26 @@
     
     
       
-        <a href="/research/"><span class="lang" data-lang="en">Research</span><span class="lang" data-lang="ko">연구</span></a>
+        <a href="/research/">Research</a>
       
     
       
-        <a href="/team/"><span class="lang" data-lang="en">Team</span><span class="lang" data-lang="ko">구성원</span></a>
+        <a href="/team/">Team</a>
       
     
       
-        <a href="/publications/"><span class="lang" data-lang="en">Publications</span><span class="lang" data-lang="ko">논문</span></a>
+        <a href="/publications/">Publications</a>
       
     
       
-        <a href="/news/"><span class="lang" data-lang="en">News</span><span class="lang" data-lang="ko">소식</span></a>
+        <a href="/news/">News</a>
       
     
       
-        <a href="/recruitment/"><span class="lang" data-lang="en">Join us!</span><span class="lang" data-lang="ko">지원</span></a>
+        <a href="/recruitment/">Join us!</a>
       
     
   </nav>
-
-  
-  <div class="lang-toggle" role="group" aria-label="Content language">
-  <button type="button" data-set-lang="en" aria-pressed="true" onclick="onLangToggle('en')">ENG</button>
-  <button type="button" data-set-lang="ko" aria-pressed="false" onclick="onLangToggle('ko')">KOR</button>
-</div>
 
 </div>
 
@@ -603,15 +587,11 @@
 
   <section class="background" data-size="page">
     <div class="home-hero">
-  <h1 class="home-hero-title">
-<span class="lang" data-lang="en">Computational Materials Intelligence Lab</span><span class="lang" data-lang="ko">계산 소재 지능 연구실</span>
-</h1>
-  <p class="home-hero-desc lang" data-lang="en">
+  <h1 class="home-hero-title">Computational Materials Intelligence Lab</h1>
+  <p class="home-hero-desc content-block">
     We are a computational research group working at the interface of artificial intelligence and atomistic simulations, with a focus on the predictive design of functional materials. We develop AI-accelerated computational frameworks that enable efficient exploration of complex materials design spaces.
   </p>
-  <p class="home-hero-desc lang" data-lang="ko">
-    인공지능과 계산과학 기반 모델링 및 시뮬레이션을 활용하여 기능성 소재의 예측 설계를 목표로 합니다. 복잡한 소재 설계 및 탐색 과정을 가속화 하기 위한 인공지능 모델 및 플랫폼을 개발하고 있습니다.
-  </p>
+
   <div class="home-hero-cta">
     
 
@@ -621,7 +601,7 @@
     <a class="button" href="/research" data-style="bare" data-flip="" aria-label="fa-solid fa-arrow-right">
       <i class="icon fa-solid fa-arrow-right"></i>
       
-        <span><span class="lang" data-lang="en">Explore our research</span><span class="lang" data-lang="ko">연구 살펴보기</span></span>
+        <span>Explore our research</span>
       
     </a>
   </div>
@@ -637,9 +617,7 @@
 
   <section class="background" data-size="page">
     <div class="home-section-heading">
-  <h2>
-<span class="lang" data-lang="en">Featured publications</span><span class="lang" data-lang="ko">주요 논문</span>
-</h2>
+  <h2>Featured publications</h2>
   
 
 
@@ -648,7 +626,7 @@
     <a class="button" href="/publications" data-style="bare" data-flip="" aria-label="fa-solid fa-arrow-right">
       <i class="icon fa-solid fa-arrow-right"></i>
       
-        <span><span class="lang" data-lang="en">All publications</span><span class="lang" data-lang="ko">전체 논문 보기</span></span>
+        <span>All publications</span>
       
     </a>
   </div>
@@ -680,17 +658,24 @@
         </a>
 
         
+        <div class="citation-authors" data-tooltip="Bowen Deng, Bohan Li, Matthew Cox, &lt;u&gt;Hoje Chun&lt;/u&gt;, Juno Nam, Artur Lyssenko, Sathya Edamadaka, Jurgis Ruza, Xiaochen Du, Nofit Segal, Jesus Diaz Sanchez, Mingrou Xie, Ty Perez, Yu Yao, Miguel Steiner, Sauradeep Majumdar, Charles B. Musgrave, Anirban Chandra, Abhirup Patra, Detlef Hohl, Connor W. Coley, Ju Li, Rafael Gómez-Bombarelli" tabindex="0">
+          
+          
+          Bowen Deng, Bohan Li, Matthew Cox, <u>Hoje Chun</u>, Juno Nam, …, Abhirup Patra, Detlef Hohl, Connor W. Coley, Ju Li, Rafael Gómez-Bombarelli
 
+        </div>
+        
+
+        
         <div class="citation-details">
           <span class="citation-publisher">arXiv</span>
            · 
-          <span class="citation-date">01 Jan 2026</span>
           
+          <span class="citation-date">2026</span>
           
-             · 
-            <span class="citation-id">doi:10.48550/arXiv.2605.24002</span>
           
         </div>
+        
 
         
           
@@ -726,17 +711,24 @@
         </a>
 
         
+        <div class="citation-authors" tabindex="0">
+          
+          
+          <u>Hoje Chun</u>, Minjoon Hong, Seung Hyo Noh, Byungchan Han
 
+        </div>
+        
+
+        
         <div class="citation-details">
           <span class="citation-publisher">Journal of Chemical Theory and Computation 21 (8), 4030-4039</span>
            · 
-          <span class="citation-date">14 Apr 2025</span>
           
+          <span class="citation-date">2025</span>
           
-             · 
-            <span class="citation-id">doi:10.1021/acs.jctc.5c00090</span>
           
         </div>
+        
 
         
           
@@ -772,17 +764,24 @@
         </a>
 
         
+        <div class="citation-authors" tabindex="0">
+          
+          
+          <u>Hoje Chun</u>, Jaclyn R. Lunger, Jeung Ku Kang, Rafael Gómez-Bombarelli, Byungchan Han
 
+        </div>
+        
+
+        
         <div class="citation-details">
           <span class="citation-publisher">npj Computational Materials 10 (1)</span>
            · 
-          <span class="citation-date">19 Oct 2024</span>
           
+          <span class="citation-date">2024</span>
           
-             · 
-            <span class="citation-id">doi:10.1038/s41524-024-01432-1</span>
           
         </div>
+        
 
         
           
@@ -818,17 +817,24 @@
         </a>
 
         
+        <div class="citation-authors" tabindex="0">
+          
+          
+          <u>Hoje Chun</u>, Hao Tang, Bin Xing, Rafael Gomez-Bombarelli, Ju Li
 
+        </div>
+        
+
+        
         <div class="citation-details">
           <span class="citation-publisher">arXiv</span>
            · 
-          <span class="citation-date">01 Jan 2024</span>
           
+          <span class="citation-date">2024</span>
           
-             · 
-            <span class="citation-id">doi:10.48550/arXiv.2411.17839</span>
           
         </div>
+        
 
         
           
@@ -864,17 +870,24 @@
         </a>
 
         
+        <div class="citation-authors" tabindex="0">
+          
+          
+          <u>Hoje Chun</u>, Eunjik Lee, Kyungju Nam, Ji-Hoon Jang, Woomin Kyoung, Seung Hyo Noh, Byungchan Han
 
+        </div>
+        
+
+        
         <div class="citation-details">
           <span class="citation-publisher">Chem Catalysis 1 (4), 855-869</span>
            · 
-          <span class="citation-date">01 Sep 2021</span>
           
+          <span class="citation-date">2021</span>
           
-             · 
-            <span class="citation-id">doi:10.1016/j.checat.2021.06.001</span>
           
         </div>
+        
 
         
           
@@ -901,9 +914,7 @@
 
   <section class="background" data-size="page">
     <div class="home-section-heading">
-  <h2>
-<span class="lang" data-lang="en">Latest highlights</span><span class="lang" data-lang="ko">최근 소식</span>
-</h2>
+  <h2>Latest highlights</h2>
   
 
 
@@ -912,7 +923,7 @@
     <a class="button" href="/news" data-style="bare" data-flip="" aria-label="fa-solid fa-arrow-right">
       <i class="icon fa-solid fa-arrow-right"></i>
       
-        <span><span class="lang" data-lang="en">More news</span><span class="lang" data-lang="ko">소식 더 보기</span></span>
+        <span>More news</span>
       
     </a>
   </div>
@@ -926,7 +937,7 @@
       <ul class="home-highlight-list">
         
           <li>
-            <a href="/2026/07/01/research-grant-nano-hub.html"><span class="lang" data-lang="en">Research project: nitrogenous gas removal and valorization</span><span class="lang" data-lang="ko">연구과제 선정: 질소계 유해가스 제거 및 고부가화</span></a>
+            <a href="/2026/07/01/research-grant-nano-hub.html">Research project: nitrogenous gas removal and valorization</a>
             
 <div class="home-post-meta">
   <time datetime="2026-07-01">
@@ -950,7 +961,7 @@
           </li>
         
           <li>
-            <a href="/2026/04/24/research-grant.html"><span class="lang" data-lang="en">Research project: metal-halide colour conversion materials</span><span class="lang" data-lang="ko">연구과제 선정: 금속-할라이드 색변환 소재</span></a>
+            <a href="/2026/04/24/research-grant.html">Research project: metal-halide colour conversion materials</a>
             
 <div class="home-post-meta">
   <time datetime="2026-04-24">
@@ -974,7 +985,7 @@
           </li>
         
           <li>
-            <a href="/2026/04/01/research-grant-kmu.html"><span class="lang" data-lang="en">Research project: high-entropy energy materials</span><span class="lang" data-lang="ko">연구과제 선정: 고엔트로피 에너지소재</span></a>
+            <a href="/2026/04/01/research-grant-kmu.html">Research project: high-entropy energy materials</a>
             
 <div class="home-post-meta">
   <time datetime="2026-04-01">
@@ -1024,7 +1035,7 @@
     
 
     <div class="post-excerpt-text">
-      <a href="/2026/10/26/lab-dinner.html"><span class="lang" data-lang="en">Lab Dinner</span><span class="lang" data-lang="ko">Lab Dinner</span></a>
+      <a href="/2026/10/26/lab-dinner.html">Lab Dinner</a>
 
       
         
@@ -1072,7 +1083,7 @@
     
 
     <div class="post-excerpt-text">
-      <a href="/2026/10/26/welcome-the-earl-of-quince.html"><span class="lang" data-lang="en">Welcome the Earl of Quince!</span><span class="lang" data-lang="ko">Welcome the Earl of Quince!</span></a>
+      <a href="/2026/10/26/welcome-the-earl-of-quince.html">Welcome the Earl of Quince!</a>
 
       
         
@@ -1120,7 +1131,7 @@
     
 
     <div class="post-excerpt-text">
-      <a href="/2026/10/08/kiche-fall-meeting.html"><span class="lang" data-lang="en">Attending the 2026 Fall Meeting of the Korean Institute of Chemical Engineers</span><span class="lang" data-lang="ko">2026 추계 화학공학회 참석</span></a>
+      <a href="/2026/10/08/kiche-fall-meeting.html">Attending the 2026 Fall Meeting of the Korean Institute of Chemical Engineers</a>
 
       
         
@@ -1172,7 +1183,7 @@
     
 
     <div class="post-excerpt-text">
-      <a href="/2026/09/12/semester-opening-dinner.html"><span class="lang" data-lang="en">Start-of-semester dinner</span><span class="lang" data-lang="ko">개강 회식</span></a>
+      <a href="/2026/09/12/semester-opening-dinner.html">Start-of-semester dinner</a>
 
       
         
@@ -1219,14 +1230,11 @@
   <section class="background" data-size="page">
     <div class="home-recruitment-banner">
   <h2>
-<i class="icon fa-solid fa-user-plus"></i><span class="lang" data-lang="en">Join our team!</span><span class="lang" data-lang="ko">지원하기</span>
-</h2>
-  <p class="lang" data-lang="en">
+<i class="icon fa-solid fa-user-plus"></i>Join our team!</h2>
+  <p class="content-block">
     We welcome applications from motivated people with diverse backgrounds in Chemistry, Physics, Materials Science, Chemical Engineering, Computer Science, and energy engineering who are interested in computational materials chemistry.
   </p>
-  <p class="lang" data-lang="ko">
-    인공지능과 계산과학 연구에 관심있는 화학, 물리, 신소재공학, 화학공학, 컴퓨터공학 등 다양한 전공의 학부생, 대학원생, 박사후연구원들의 지원을 환영합니다!
-  </p>
+
   <div class="recruitment-cta">
     
 
@@ -1236,7 +1244,7 @@
     <a class="button" href="/recruitment" data-style="bare" aria-label="fa-solid fa-circle-info">
       <i class="icon fa-solid fa-circle-info"></i>
       
-        <span><span class="lang" data-lang="en">Recruitment details</span><span class="lang" data-lang="ko">지원 안내 보기</span></span>
+        <span>Recruitment details</span>
       
     </a>
   </div>
@@ -1295,7 +1303,7 @@
   <div>
     © 2026
     Chun research group
-      |   <span class="lang" data-lang="en">Built with</span><span class="lang" data-lang="ko">제작 기반</span>
+      |   Built with
     <a href="https://github.com/greenelab/lab-website-template">
       Lab Website Template
     </a>

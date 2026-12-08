@@ -1,0 +1,1 @@
+{"version":3,"sourceRoot":"","sources":["content-block.scss"],"names":[],"mappings":"AACA;EACE;;;AAGF;EACE","sourcesContent":["// Markdown wrappers should not add margins at their outer edges.\n.content-block > :first-child {\n  margin-top: 0;\n}\n\n.content-block > :last-child {\n  margin-bottom: 0;\n}\n"],"file":"content-block.css"}
