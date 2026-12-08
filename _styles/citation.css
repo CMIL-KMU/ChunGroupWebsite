@@ -186,12 +186,12 @@
   border-radius: 20px;
   text-decoration: none !important;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 4px rgba(35, 83, 165, 0.2);
+  box-shadow: 0 2px 4px color-mix(in srgb, var(--brand-blue) 20%, transparent);
 }
 .scholar-tab-btn:hover {
   filter: brightness(0.85);
   transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(35, 83, 165, 0.3);
+  box-shadow: 0 4px 8px color-mix(in srgb, var(--brand-blue) 30%, transparent);
 }
 
 .publications-legend {

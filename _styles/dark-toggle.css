@@ -4,7 +4,8 @@
   height: 25px;
   margin: 0;
   border-radius: 999px;
-  background: #4B95F7;
+  background: var(--brand-blue);
+  border: 1px solid var(--gray);
   appearance: none;
   transition: background var(--transition);
 }
