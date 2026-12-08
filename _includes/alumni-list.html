@@ -36,17 +36,15 @@
       {% assign type = site.data.types[m.role] %}
       {% if m.description %}
         {% assign label_en = m.description %}
-        {% assign label_ko = m.description_ko %}
       {% else %}
         {% assign label_en = type.description %}
-        {% assign label_ko = type.description_ko %}
       {% endif %}
       <li class="alumni-item">
         <span class="alumni-who">
           <span class="alumni-name">{{ m.name }}</span>
-          {% if label_en %}<span class="alumni-role">{% include t.html en=label_en ko=label_ko %}</span>{% endif %}
+          {% if label_en %}<span class="alumni-role">{% include t.html en=label_en %}</span>{% endif %}
         </span>
-        {% if m.affiliation %}<span class="alumni-now">{% include t.html en=m.affiliation ko=m.affiliation_ko %}</span>{% endif %}
+        {% if m.affiliation %}<span class="alumni-now">{% include t.html en=m.affiliation %}</span>{% endif %}
       </li>
     {% endfor %}
   </ul>

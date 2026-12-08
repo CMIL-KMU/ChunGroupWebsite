@@ -114,13 +114,12 @@
     list.querySelectorAll('.post-excerpt').forEach(post => {
       post.closest('.post-excerpt-container').hidden = !visible.has(post);
     });
-    const ko = document.documentElement.dataset.lang === 'ko';
     const first = posts.length ? (page - 1) * size + 1 : 0;
     const last = Math.min(page * size, posts.length);
-    status.textContent = ko ? `전체 ${posts.length}건 · ${first}–${last}` : `${first}–${last} of ${posts.length} news items`;
+    status.textContent = `${first}–${last} of ${posts.length} news items`;
     nav.replaceChildren();
     nav.hidden = pages <= 1;
-    nav.setAttribute('aria-label', ko ? '소식 페이지' : 'News pages');
+    nav.setAttribute('aria-label', 'News pages');
     const addLink = (label, target, current = false) => {
       const link = document.createElement('a');
       const destination = new URL(location.href);
@@ -139,9 +138,9 @@
       });
       nav.append(link);
     };
-    if (page > 1) addLink(ko ? '이전' : 'Previous', page - 1);
+    if (page > 1) addLink('Previous', page - 1);
     for (let number = 1; number <= pages; number++) addLink(String(number), number, number === page);
-    if (page < pages) addLink(ko ? '다음' : 'Next', page + 1);
+    if (page < pages) addLink('Next', page + 1);
   };
 
   // highlight search terms
@@ -186,16 +185,8 @@
       // show all info boxes
       boxes.forEach((info) => (info.style.display = ""));
 
-      // info template - localized here rather than with the paired-element
-      // markup the rest of the site uses, because this line is drawn by script
-      const ko = (window.siteLang ? window.siteLang() : "en") === "ko";
-      let info = "";
-      info += ko
-        ? `검색 결과 ${n.toLocaleString()}건 중 ${x.toLocaleString()}건<br>`
-        : `Showing ${x.toLocaleString()} of ${n.toLocaleString()} results<br>`;
-      info += ko
-        ? "<a href='./'>검색 초기화</a>"
-        : "<a href='./'>Clear search</a>";
+      let info = `Showing ${x.toLocaleString()} of ${n.toLocaleString()} results<br>`;
+      info += "<a href='./'>Clear search</a>";
 
       // set info HTML string
       boxes.forEach((el) => (el.innerHTML = info));
@@ -273,6 +264,4 @@
   window.addEventListener("popstate", searchFromUrl);
   // after tags load
   window.addEventListener("tagsfetched", searchFromUrl);
-  // redraw the results line in the newly selected language
-  window.addEventListener("langchange", searchFromUrl);
 }

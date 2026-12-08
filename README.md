@@ -13,6 +13,10 @@ Publication filters are generated from `_data/citations.yaml`. A new year button
 appears automatically when a publication from that year is added; 2023 and earlier
 share the `2023~` filter. The default view is All publications.
 
+The site is English-only. Edit the English content directly; shared interface
+labels live in `_data/strings.yaml`. No language toggle or saved language setting
+is used.
+
 The citation update workflow assigns untagged publications to the five topics in
 `_data/publication_topics.yaml`, using title and description keywords. It selects
 up to three topics per publication and never creates additional categories.

@@ -1,165 +1,53 @@
-# Interface text in both languages.
-#
-# Every entry is an `en` / `ko` pair. Render one with:
-#
-#   {% include t.html key="nav.research" %}
-#
-# which emits both languages wrapped in <span class="lang" data-lang="...">,
-# so the KOR/ENG toggle shows exactly one of them. A one-off string that does
-# not belong in this file can be passed inline instead:
-#
-#   {% include t.html en="Alumni" ko="졸업생" %}
-#
-# Publication entries are deliberately NOT translated: citations are quoted
-# bibliographic records and have to stay in the language they were published
-# in.
-
-# Nav labels are NOT here: a page's Korean nav label is `title_ko` in its own
-# front matter, so the label lives next to the page it names.
-
+# Shared English interface labels, rendered with t.html.
 home:
-  featured:
-    en: Featured publications
-    ko: 주요 논문
-  all_publications:
-    en: All publications
-    ko: 전체 논문 보기
-  updates:
-    en: Latest highlights
-    ko: 최근 소식
-  honors:
-    en: Honors & achievements
-    ko: 수상 및 성과
-  lab_life:
-    en: Lab life & activities
-    ko: 연구실 활동
-  more_news:
-    en: More news
-    ko: 소식 더 보기
-  explore:
-    en: Explore our research
-    ko: 연구 살펴보기
-  join_title:
-    en: Join our team!
-    ko: 지원하기
-  join_details:
-    en: Recruitment details
-    ko: 지원 안내 보기
-  no_honors:
-    en: No achievements posted yet.
-    ko: 아직 등록된 수상 소식이 없습니다.
-  no_lab_life:
-    en: No lab life updates posted yet.
-    ko: 아직 등록된 연구실 소식이 없습니다.
-
+  featured: Featured publications
+  all_publications: All publications
+  updates: Latest highlights
+  honors: Honors & achievements
+  lab_life: Lab life & activities
+  more_news: More news
+  explore: Explore our research
+  join_title: Join our team!
+  join_details: Recruitment details
+  no_honors: No achievements posted yet.
+  no_lab_life: No lab life updates posted yet.
 research:
-  heading:
-    en: Research areas
-    ko: 연구 분야
-  agentic_workflows:
-    en: Agentic computational workflows
-    ko: 에이전트 기반 계산 워크플로우
-  agentic_simulation:
-    en: Agentic atomistic simulation
-    ko: 에이전트 기반 원자 단위 시뮬레이션
-  modelling:
-    en: Modelling and simulations
-    ko: 모델링과 시뮬레이션
-
+  heading: Research areas
+  agentic_workflows: Agentic computational workflows
+  agentic_simulation: Agentic atomistic simulation
+  modelling: Modelling and simulations
 team:
-  heading:
-    en: Team
-    ko: 구성원
-  alumni:
-    en: Alumni
-    ko: 졸업생
-  alumni_empty:
-    en: Our first alumni will be listed here.
-    ko: 첫 졸업생이 나오면 이곳에 기록됩니다.
-
+  heading: Team
+  alumni: Alumni
+  alumni_empty: Our first alumni will be listed here.
 member:
-  education:
-    en: Education and experience
-    ko: 학력 및 경력
-  interests:
-    en: Research interests
-    ko: 연구 관심 분야
-  honors:
-    en: Honors and awards
-    ko: 수상 내역
-  present:
-    en: present
-    ko: 현재
-
+  education: Education and experience
+  interests: Research interests
+  honors: Honors and awards
+  present: present
 publications:
-  topics:
-    en: Topics
-    ko: 연구 주제
-  all_topics:
-    en: All topics
-    ko: 전체 주제
-  all:
-    en: All publications
-    ko: 전체 논문
-  year:
-    en: Year
-    ko: 연도
-  all_years:
-    en: All years
-    ko: 전체 연도
-  empty:
-    en: No publications in this selection.
-    ko: 선택한 조건에 해당하는 논문이 없습니다.
-  heading:
-    en: Publications
-    ko: 논문
-  selected:
-    en: Selected publications
-    ko: 주요 논문
-  tab_papers:
-    en: Papers & Preprints
-    ko: 논문 및 프리프린트
-  tab_patents:
-    en: Patents
-    ko: 특허
-  legend_paper:
-    en: Paper
-    ko: 논문
-  legend_preprint:
-    en: Preprint
-    ko: 프리프린트
-  legend_patent:
-    en: Patent
-    ko: 특허
-
+  topics: Topics
+  all_topics: All topics
+  all: All publications
+  year: Year
+  all_years: All years
+  empty: No publications in this selection.
+  heading: Publications
+  selected: Selected publications
+  tab_papers: Papers & Preprints
+  tab_patents: Patents
+  legend_paper: Paper
+  legend_preprint: Preprint
+  legend_patent: Patent
 news:
-  heading:
-    en: News
-    ko: 소식
-  previous:
-    en: Previous post
-    ko: 이전 글
-  next:
-    en: Next post
-    ko: 다음 글
-
+  heading: News
+  previous: Previous post
+  next: Next post
 recruitment:
-  heading:
-    en: Join our team
-    ko: 지원하기
-  address:
-    en: Room 413, Science Building, Kookmin University
-    ko: 국민대학교 과학관 413호
-
+  heading: Join our team
+  address: Room 413, Science Building, Kookmin University
 footer:
-  built_with:
-    en: Built with
-    ko: 제작 기반
-
+  built_with: Built with
 error:
-  heading:
-    en: Page not found
-    ko: 페이지를 찾을 수 없습니다
-  search_prompt:
-    en: "Try searching the whole site for the content you want:"
-    ko: "찾으시는 내용을 사이트 전체에서 검색해 보세요:"
+  heading: Page not found
+  search_prompt: 'Try searching the whole site for the content you want:'

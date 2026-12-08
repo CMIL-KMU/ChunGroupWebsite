@@ -103,13 +103,6 @@
   margin: 12px 0;
 }
 
-.home-hero-desc-kr {
-  font-size: var(--medium);
-  color: var(--gray);
-  line-height: var(--spacing);
-  margin-bottom: 25px;
-}
-
 .home-hero-cta {
   margin-top: 12px;
   display: flex;
@@ -168,11 +161,6 @@
     line-height: var(--spacing);
   }
 
-  .recruitment-desc-kr {
-    font-size: var(--medium);
-    color: var(--gray);
-  }
-
   .recruitment-cta {
     margin-top: 12px;
     display: flex;
@@ -188,9 +176,12 @@
 
   .post-excerpt-image {
     height: 160px;
+    // Fill the height added to match the achievements list with the photograph.
+    flex: 1 0 160px;
   }
 
   .post-excerpt-text {
+    flex: 0 0 auto;
     gap: 10px;
     padding: 14px 16px;
   }
@@ -291,7 +282,7 @@
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   width: 100%;
-  
+
   // Hide scrollbar
   &::-webkit-scrollbar {
     display: none;
@@ -386,4 +377,3 @@
     padding: 0;
   }
 }
-

@@ -102,18 +102,11 @@ $logo: 40px;
   color: var(--primary);
 }
 
-// narrow screens: collapse the links behind the hamburger instead of hiding
-// them outright, the same way the header does. `order` keeps the language
-// toggle up on the first row with the hamburger, so opening the menu adds one
-// row rather than pushing the toggle down to a third.
+// Narrow screens: keep the hamburger above the expanded navigation.
 @media (max-width: $collapse) {
   .mini-nav {
     flex-wrap: wrap;
     gap: 10px 16px;
-  }
-
-  .mini-nav .lang-toggle {
-    order: 1;
   }
 
   .mini-nav .nav-toggle {

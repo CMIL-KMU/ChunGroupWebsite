@@ -1,6 +1,5 @@
 ---
 title: News
-title_ko: 소식
 nav:
   order: 4
   tooltip: Latest news from the lab

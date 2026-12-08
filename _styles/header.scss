@@ -112,17 +112,11 @@ nav {
   // what the reference site uses and it holds up against the background
   font-weight: var(--semi-bold);
   font-size: var(--large);
-  // no uppercasing: Hangul has no case, so an uppercased nav looked like two
-  // different menus depending on which language was selected
   letter-spacing: 0;
 }
 
 nav > a {
   padding: 5px;
-}
-
-// Korean nav labels are short; keep them from being squeezed by the flex row
-nav > a > .lang {
   white-space: nowrap;
 }
 
@@ -133,13 +127,6 @@ nav > a:hover {
 header:not([data-big]) {
   @media (max-width: $collapse) {
     justify-content: flex-end;
-
-    // keep the language toggle on the first row next to the hamburger;
-    // without this it followed nav in source order and was pushed onto a
-    // third row every time the menu was opened
-    .lang-toggle {
-      order: 1;
-    }
 
     .nav-toggle {
       order: 2;

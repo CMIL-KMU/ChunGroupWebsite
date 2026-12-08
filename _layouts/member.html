@@ -34,11 +34,10 @@ layout: default
 
 {% assign who = page.name | default: page.title %}
 {% capture papers_en %}Search for {{ who }}'s papers on the Publications page{% endcapture %}
-{% capture papers_ko %}{{ who }}님의 논문을 논문 페이지에서 찾아보기{% endcapture %}
 
 <p class="center">
   <a href="{{ search | relative_url | uri_escape }}">
-    {% include t.html en=papers_en ko=papers_ko %}
+    {% include t.html en=papers_en %}
   </a>
 </p>
 

@@ -1,6 +1,5 @@
 ---
 title: Publications
-title_ko: 논문
 nav:
   order: 3
   tooltip: Published works
@@ -52,7 +51,7 @@ selected_publications:
     <span class="publication-topics-label">{% include t.html key="publications.topics" %}</span>
     <button type="button" class="publication-topic publication-option active" data-publication-topic="all" aria-pressed="true" aria-controls="publication-results">{% include t.html key="publications.all_topics" %}</button>
     {% for topic in site.data.publication_topics %}
-      <button type="button" class="publication-topic publication-option" data-publication-topic="{{ topic.id }}" aria-pressed="false" aria-controls="publication-results">{% include t.html en=topic.en ko=topic.ko %}</button>
+      <button type="button" class="publication-topic publication-option" data-publication-topic="{{ topic.id }}" aria-pressed="false" aria-controls="publication-results" style="--topic-color: {{ topic.color }};"><span class="publication-topic-dot" aria-hidden="true"></span>{{ topic.en | xml_escape }}</button>
     {% endfor %}
   </div>
 
@@ -72,11 +71,11 @@ selected_publications:
           {% if publication.type == 'patent' %}
             {% assign entry_number = patent_number %}
           {% endif %}
-          <div class="publication-entry" data-year="{{ year.name }}" data-type="{{ publication.type | default: 'paper' }}" data-selected="{{ is_selected }}" data-topics="{{ publication.tags | join: '|' | replace: ' ', '-' | xml_escape }}">
+          <div class="publication-entry" data-publication-id="{{ publication.id | xml_escape }}" data-year="{{ year.name }}" data-type="{{ publication.type | default: 'paper' }}" data-selected="{{ is_selected }}" data-topics="{{ publication.tags | join: '|' | replace: ' ', '-' | xml_escape }}">
             {% if is_selected %}
-              {% include citation.html lookup=publication.id number=entry_number style="rich" hide_tags=true %}
+              {% include citation.html lookup=publication.id number=entry_number style="rich" all_authors=true reference_style=true %}
             {% else %}
-              {% include citation.html lookup=publication.id number=entry_number hide_tags=true %}
+              {% include citation.html lookup=publication.id number=entry_number all_authors=true reference_style=true %}
             {% endif %}
           </div>
           {% if publication.type == 'patent' %}

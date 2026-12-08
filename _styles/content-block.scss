@@ -1,0 +1,11 @@
+---
+---
+
+// Markdown wrappers should not add margins at their outer edges.
+.content-block > :first-child {
+  margin-top: 0;
+}
+
+.content-block > :last-child {
+  margin-bottom: 0;
+}

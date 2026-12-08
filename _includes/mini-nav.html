@@ -53,14 +53,9 @@
     %}
     {% for page in pages %}
       {% if page.nav %}
-        <a href="{{ page.dir | relative_url | uri_escape }}">{% include t.html en=page.title ko=page.title_ko %}</a>
+        <a href="{{ page.dir | relative_url | uri_escape }}">{% include t.html en=page.title %}</a>
       {% endif %}
     {% endfor %}
   </nav>
 
-  {% comment %}
-    Outside <nav> on purpose, so the language toggle survives the collapse
-    into the hamburger - exactly as it does in the header.
-  {% endcomment %}
-  {% include lang-toggle.html %}
 </div>

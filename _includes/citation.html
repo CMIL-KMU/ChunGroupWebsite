@@ -53,16 +53,17 @@
         {% unless include.hide_authors %}
         <div
           class="citation-authors"
-          {% if citation.authors.size > 10 %}
+          {% if citation.authors.size > 10 and include.all_authors != true %}
             data-tooltip="{{ citation.authors | join: ", " | xml_escape }}"
           {% endif %}
           tabindex="0"
         >
+          {% assign displayed_authors = citation.authors %}
+          {% unless include.all_authors %}
+            {% assign displayed_authors = displayed_authors | array_carve: 5 %}
+          {% endunless %}
           {{
-            citation.authors
-            | join: ","
-            | split: ","
-            | array_carve: 5
+            displayed_authors
             | join: ", "
             | markdownify
             | remove: "<p>" | remove: "</p>"
@@ -71,22 +72,27 @@
         </div>
         {% endunless %}
 
+        {% if include.reference_style %}
+          {% include publication-reference.html citation=citation %}
+        {% else %}
         <div class="citation-details">
           <span class="citation-publisher">
             {{- citation.publisher | default: "[no publisher info]" -}}
           </span>
           &nbsp;·&nbsp;
+          {% assign date_format = include.date_format | default: "%d %b %Y" %}
           <span class="citation-date">
-            {{- citation.date | default: "[no date info]" | date: "%d %b %Y" -}}
+            {{- citation.date | default: "[no date info]" | date: date_format -}}
           </span>
           {% assign display_id = citation.id | downcase %}
-          {% unless display_id contains "zrnibvwaaaaj" %}
+          {% unless include.hide_id or display_id contains "zrnibvwaaaaj" %}
             &nbsp;·&nbsp;
             <span class="citation-id">
               {{- citation.id | default: "[no id info]" -}}
             </span>
           {% endunless %}
         </div>
+        {% endif %}
 
         {% if include.style == "rich" %}
           {% if citation.description %}
@@ -118,7 +124,11 @@
 
         {% unless include.hide_tags %}
           {% if citation.tags.size > 0 or citation.repo %}
-            {% include tags.html tags=citation.tags repo=citation.repo %}
+            {% if include.reference_style %}
+              {% include publication-tags.html tags=citation.tags %}
+            {% else %}
+              {% include tags.html tags=citation.tags repo=citation.repo %}
+            {% endif %}
           {% endif %}
         {% endunless %}
       </div>

@@ -1,0 +1,9 @@
+<div class="publication-tags" aria-label="Publication topics">
+  {% for topic in site.data.publication_topics %}
+    {% if include.tags contains topic.tag %}
+      <a class="publication-tag" href="{{ '/publications/' | relative_url }}?topic={{ topic.id }}" data-publication-tag="{{ topic.id }}" style="--topic-color: {{ topic.color }};">
+        <span class="publication-topic-dot" aria-hidden="true"></span>{{ topic.en | xml_escape }}
+      </a>
+    {% endif %}
+  {% endfor %}
+</div>

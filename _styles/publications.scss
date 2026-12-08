@@ -75,6 +75,51 @@
     margin-top: 8px;
   }
 
+  .publication-topic {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .publication-topic-dot {
+    display: inline-block;
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--topic-color, var(--gray));
+  }
+
+  .publication-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .publication-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 999px;
+    padding: 3px 8px;
+    background: var(--background-alt);
+    color: var(--dark-gray);
+    font-size: 12px;
+    line-height: 1.5;
+    text-decoration: none;
+
+    &:hover {
+      background: var(--secondary);
+      color: var(--text);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+  }
+
   .publication-years-label,
   .publication-topics-label {
     margin-right: 8px;
@@ -158,7 +203,20 @@
 @media (max-width: 600px) {
   .publications-browser {
     .publication-topics {
-      display: none;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+      padding: 4px 2px 8px;
+      scroll-snap-type: x proximity;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+
+      > * {
+        flex-shrink: 0;
+        white-space: nowrap;
+        scroll-snap-align: start;
+      }
     }
 
     .publication-filter {

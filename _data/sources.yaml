@@ -146,6 +146,14 @@
   tags:
     - methods
 - id: ZrnibVwAAAAJ:iH-uZ7U-co4C
+  # Full author list: https://openreview.net/pdf?id=Hkr2OfTjAc
+  authors:
+    - Zhang-Wei Hong
+    - Nofit Segal
+    - Aviv Netanyahu
+    - <u>Hoje Chun</u>
+    - Rafael Gómez-Bombarelli
+    - Pulkit Agrawal
   tags:
     - machine learning
     - methods

@@ -3,11 +3,11 @@
 function scrollSlider(sliderId, direction) {
   const container = document.getElementById(sliderId);
   if (!container) return;
-  
+
   const slideWidth = container.clientWidth;
   const currentScroll = container.scrollLeft;
   const maxScroll = container.scrollWidth - container.clientWidth;
-  
+
   // Cyclic navigation:
   // Next on last slide -> go to first slide
   if (direction === 1 && currentScroll >= maxScroll - 15) {
@@ -35,7 +35,7 @@ function scrollSlider(sliderId, direction) {
 // Keep button opacities clean but fully functional without disabling them
 document.addEventListener("DOMContentLoaded", () => {
   const sliders = document.querySelectorAll(".slider-container");
-  
+
   sliders.forEach(slider => {
     const wrapper = slider.closest(".slider-wrapper");
     if (!wrapper) return;
@@ -66,14 +66,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     resizeObserver.observe(slider);
     window.addEventListener('resize', updateHeight);
-    window.addEventListener('langchange', updateHeight);
     slider.querySelectorAll('img').forEach(image => image.addEventListener('load', updateHeight));
     document.fonts.ready.then(updateHeight);
     updateHeight();
-    
+
     const prevBtn = wrapper.querySelector(".slider-arrow.prev");
     const nextBtn = wrapper.querySelector(".slider-arrow.next");
-    
+
     // Set baseline opacities so they are always visible and hoverable
     if (prevBtn) {
       prevBtn.style.opacity = "0.8";
@@ -94,12 +93,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     slider.addEventListener('touchend', e => {
       touchEndX = e.changedTouches[0].screenX;
-      
+
       const swipeDistance = touchStartX - touchEndX;
       const threshold = 40; // Minimum swipe distance in pixels to trigger wrap
       const scrollLeft = slider.scrollLeft;
       const maxScroll = slider.scrollWidth - slider.clientWidth;
-      
+
       // Swipe Left -> Scroll Right (Next)
       if (swipeDistance > threshold) {
         if (scrollLeft >= maxScroll - 15) {

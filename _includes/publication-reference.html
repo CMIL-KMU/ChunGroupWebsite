@@ -1,0 +1,4 @@
+{%- assign reference = include.citation | publication_reference -%}
+<div class="citation-details publication-reference">
+  <em class="publication-journal">{{ reference.journal | xml_escape }}</em>{% if reference.volume %}, <strong class="publication-volume">{{ reference.volume }}</strong>{% endif %}{% if reference.issue %} ({{ reference.issue | xml_escape }}){% endif %}{% if reference.pages %}, {{ reference.pages | xml_escape }}{% endif %}{% if reference.year %} <span class="publication-reference-year">({{ reference.year }})</span>{% endif %}
+</div>

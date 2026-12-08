@@ -5,7 +5,7 @@
   | data_filter: include.filter
 %}
 
-{% comment %} 먼저 오래된 순서로 정렬해서 총 개수 계산 {% endcomment %}
+{% comment %} Count entries in chronological order. {% endcomment %}
 {% assign years_oldest_first = data
   | group_by_exp: "d", "d.date | date: '%Y'"
   | sort: "name"
@@ -20,7 +20,7 @@
   {% assign total_count = total_count | plus: year_data.size %}
 {% endfor %}
 
-{% comment %} 이제 역순으로 표시하되, 번호는 오래된 순서로 {% endcomment %}
+{% comment %} Display newest first while retaining chronological numbering. {% endcomment %}
 {% assign years = data
   | group_by_exp: "d", "d.date | date: '%Y'"
   | sort: "name"
@@ -39,7 +39,7 @@
   <div class="list-grid" data-component="{{ include.component }}">
     {% for d in data %}
       {% assign counter = counter | plus: 1 %}
-      {% comment %} 역순 표시이므로 번호는 total_count - counter + 1 {% endcomment %}
+      {% comment %} Reverse numbering: total_count - counter + 1. {% endcomment %}
       {% assign number = total_count | minus: counter | plus: 1 %}
       {% assign style = d.style | default: include.style %}
 
