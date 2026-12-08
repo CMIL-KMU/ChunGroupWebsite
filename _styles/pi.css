@@ -1,0 +1,43 @@
+.pi-page > section.background {
+  background: var(--background);
+  padding-block: 28px;
+}
+.pi-page > section.background > h2 {
+  margin: 0 0 16px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.pi-page > section.background > :last-child {
+  margin-bottom: 0;
+}
+.pi-page > section + section::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: max(40px, (100% - 1000px) / 2);
+  border-top: 1px solid var(--light-gray);
+  pointer-events: none;
+}
+.pi-page .float {
+  margin-bottom: 0;
+}
+.pi-page .float .portrait-wrapper .portrait {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+.pi-page .pi-profile-links {
+  justify-content: center;
+}
+@media (max-width: 600px) {
+  .pi-page > section.background {
+    padding-block: 20px;
+  }
+  .pi-page > section + section::after {
+    inset-inline: 15px;
+  }
+  .pi-page .float {
+    margin-bottom: 20px !important;
+  }
+}
+
+/*# sourceMappingURL=pi.css.map */
