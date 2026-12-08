@@ -6,9 +6,23 @@
 .home-page {
   --featured-shadow: drop-shadow(0 8px 12px rgb(14 47 78 / 18%));
   --raised-shadow: 0 14px 30px -8px rgb(14 47 78 / 25%), 0 3px 8px rgb(14 47 78 / 12%);
-  > section {
+  > section.background {
     padding-top: 28px;
     padding-bottom: 28px;
+    background: var(--background);
+  }
+
+  > section + section::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: max(40px, calc((100% - 850px) / 2));
+    border-top: 1px solid var(--light-gray);
+    pointer-events: none;
+  }
+
+  @media (max-width: 600px) {
+    > section + section::after { inset-inline: 15px; }
   }
 
   .slider-wrapper {
@@ -95,6 +109,14 @@
 
   .citation-title {
     flex: initial;
+    font-size: var(--medium);
+    line-height: 1.5;
+  }
+
+  .citation-authors,
+  .citation-details {
+    font-size: var(--small);
+    line-height: 1.65;
   }
 
   .citation-title,

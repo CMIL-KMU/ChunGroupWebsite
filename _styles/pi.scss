@@ -1,0 +1,39 @@
+---
+---
+
+.pi-page {
+  > section.background {
+    background: var(--background);
+    padding-block: 28px;
+
+    > h2 {
+      margin: 0 0 16px;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    > :last-child { margin-bottom: 0; }
+  }
+
+  > section + section::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: max(40px, calc((100% - 1000px) / 2));
+    border-top: 1px solid var(--light-gray);
+    pointer-events: none;
+  }
+
+  .float { margin-bottom: 0; }
+  .float .portrait-wrapper .portrait {
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+  .pi-profile-links { justify-content: center; }
+
+  @media (max-width: 600px) {
+    > section.background { padding-block: 20px; }
+    > section + section::after { inset-inline: 15px; }
+    .float { margin-bottom: 20px !important; }
+  }
+}

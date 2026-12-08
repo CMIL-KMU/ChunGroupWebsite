@@ -63,6 +63,8 @@ He later conducted research at the Massachusetts Institute of Technology (MIT) a
 - Advanced functional materials: radioactive materials capture, thermal barrier coatings
 </div>
 
+{% include section.html %}
+
 ## {% include t.html key="member.honors" %}
 
 <div class="content-block" markdown="1">
