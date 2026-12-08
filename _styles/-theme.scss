@@ -1,31 +1,44 @@
 ---
 ---
 
-// colors
-[data-dark="false"] {
-  --primary: #4B95F7;        // Sky blue for all light mode accents
-  --accent: #4B95F7;         // Sky blue for light mode active tags
-  --contrast-text: #ffffff;  // White text on blue background
-  --secondary: #eff6ff;      // Soft light blue for tag background
-  --text: #0f172a;           // Soft slate black
-  --background: #ffffff;
-  --background-alt: #f8fafc; // Soft slate-50 card background
-  --light-gray: #e2e8f0;     // slate-200 border/hover
-  --gray: #64748b;           // slate-500 muted text
-  --dark-gray: #334155;      // slate-700 secondary headers
-  --overlay: #0f172a10;
+// Palette based on Hanyang University's official color guide:
+// https://www.hanyang.ac.kr/colors-fonts
+:root {
+  --brand-blue: #0e4a84;
+  --brand-silver: #898c8e;
+  --brand-gold: #88774f;
+  --brand-orange: #f08100;
+  --brand-green: #7db928;
+  --brand-mint: #6cca98;
+  --brand-coral: #ff8672;
 }
+
+[data-dark="false"] {
+  --primary: var(--brand-blue);
+  --accent: var(--brand-blue);
+  --contrast-text: #ffffff;
+  --secondary: #eaf0f6;
+  --text: #1d2935;
+  --background: #ffffff;
+  --background-alt: #f4f6f8;
+  --light-gray: #d9dfe5;
+  --gray: #5e6b76;
+  --dark-gray: #3c4c5a;
+  --overlay: #0e4a8412;
+}
+
 [data-dark="true"] {
-  --primary: #F29005;        // Warm amber/orange for all dark mode accents
-  --accent: #F29005;         // Warm amber/orange for dark mode active tags
-  --contrast-text: #0f172a;  // Dark text on orange background
-  --secondary: #1e293b;      // slate-800 for tag background
-  --text: #e6edf3;           // Soft white text
-  --background: #0d1117;     // Deep slate black background
-  --background-alt: #161b22; // Slightly lighter card background
-  --light-gray: #30363d;     // slate-700 border/hover
-  --gray: #8b949e;           // slate-400 muted text
-  --dark-gray: #c9d1d9;      // slate-200 secondary headers
+  // A lighter tint of the brand blue keeps links readable on dark surfaces.
+  --primary: #91b9de;
+  --accent: #91b9de;
+  --contrast-text: #102337;
+  --secondary: #1a3046;
+  --text: #edf2f6;
+  --background: #101c28;
+  --background-alt: #172838;
+  --light-gray: #314759;
+  --gray: #a7b5c1;
+  --dark-gray: #d1dae2;
   --overlay: #00000030;
 }
 
@@ -72,17 +85,4 @@
   --rounded: 3px;
   --shadow: 0 0 10px 0 var(--overlay);
   --transition: 0.2s ease;
-}
-
-html[data-dark="false"] {
-  header, footer {
-    --primary: #4B95F7;
-    --accent: #4B95F7;
-  }
-}
-html[data-dark="true"] {
-  header, footer {
-    --primary: #F29005;
-    --accent: #F29005;
-  }
 }

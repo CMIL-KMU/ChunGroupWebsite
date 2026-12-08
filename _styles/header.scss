@@ -152,6 +152,10 @@ header[data-big] {
   flex-direction: column;
   padding: $big-padding 20px;
 
+  @media (min-width: ($collapse + 1px)) {
+    padding-bottom: 28px;
+  }
+
   @if $sticky {
     top: unset;
   }

@@ -4,7 +4,7 @@
 - id: machine-learning
   tag: machine learning
   en: Machine learning
-  color: '#2563eb'
+  color: '#0e4a84'
   keywords:
     - '\bmachine learning\b'
     - '\bdeep learning\b'
@@ -18,7 +18,7 @@
 - id: energy-materials
   tag: energy materials
   en: Energy materials
-  color: '#d97706'
+  color: '#f08100'
   keywords:
     - 'batter'
     - 'cathod|anod|electrolyte'
@@ -29,7 +29,7 @@
 - id: phenomena
   tag: phenomena
   en: Structure & dynamics
-  color: '#7c3aed'
+  color: '#88774f'
   fallback: true
   keywords:
     - 'vacanc|short range order'
@@ -41,14 +41,14 @@
 - id: electronic-materials
   tag: electronic materials
   en: Electronic materials
-  color: '#0891b2'
+  color: '#6cca98'
   keywords:
     - 'electronic|optoelectronic|bioelectronic|thermoelectric'
     - 'quantum dots?|perovskite|semiconductor'
 - id: environmental-materials
   tag: environmental materials
   en: Environmental materials
-  color: '#059669'
+  color: '#7db928'
   keywords:
     - 'adsorb|adsorption'
     - 'hydrolysis|hazardous|toxic'

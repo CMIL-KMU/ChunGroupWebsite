@@ -62,7 +62,7 @@ button {
   
     &:hover {
       color: var(--text);
-      background: rgba(0,0,0,0.06); /* 너무 튀지 않는 hover */
+      background: var(--secondary);
     }
   }
 .button[data-style="icon"] svg {

@@ -127,27 +127,27 @@ linkedin:
 
 tip:
   icon: fa-solid fa-lightbulb
-  color: "#d946ef"
+  color: "#6cca98"
 
 help:
   icon: fa-solid fa-circle-question
-  color: "#6366f1"
+  color: "#88774f"
 
 info:
   icon: fa-solid fa-circle-info
-  color: "#0ea5e9"
+  color: "#0e4a84"
 
 success:
   icon: fa-solid fa-circle-check
-  color: "#22c55e"
+  color: "#7db928"
 
 warning:
   icon: fa-solid fa-circle-exclamation
-  color: "#F59E0B"
+  color: "#f08100"
 
 error:
   icon: fa-solid fa-ban
-  color: "#ef4444"
+  color: "#ff8672"
 
 # publications
 

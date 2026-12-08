@@ -2,6 +2,6 @@
 ---
 
 mark {
-  background: #fef08a;
-  color: #000000;
+  background: color-mix(in srgb, var(--brand-orange) 25%, white);
+  color: #1d2935;
 }
