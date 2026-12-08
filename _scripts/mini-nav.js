@@ -12,6 +12,7 @@
       const past = window.scrollY > header.offsetHeight - 40;
       bar.dataset.shown = String(past);
       bar.setAttribute("aria-hidden", String(!past));
+      if (!past) bar.dispatchEvent(new Event("navigationhide"));
     };
 
     update();

@@ -73,6 +73,19 @@
   box-shadow: none;
 }
 
+.float .portrait-wrapper .portrait[data-style=round] {
+  display: flex;
+  width: 260px;
+  max-width: 100%;
+  margin: 20px 0;
+}
+@media (max-width: 600px) {
+  .float .portrait-wrapper .portrait[data-style=round] {
+    width: 220px;
+    margin: 0 auto;
+  }
+}
+
 .member-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

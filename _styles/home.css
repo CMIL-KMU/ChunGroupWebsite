@@ -63,14 +63,14 @@
   box-shadow: 0 2px 5px var(--overlay);
 }
 #research-slider .citation-image {
-  background: var(--background-alt);
+  background: #fff;
   border: 0;
 }
 #research-slider .citation-image img {
   padding: 8px;
 }
 #research-slider .citation-text {
-  background: var(--background);
+  background: var(--background-alt);
 }
 #research-slider .citation-content-wrapper {
   justify-content: center;

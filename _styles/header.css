@@ -109,20 +109,20 @@ nav > a:hover {
 }
 
 @media (max-width: 700px) {
-  header:not([data-big]) {
+  header {
     justify-content: flex-end;
   }
-  header:not([data-big]) .nav-toggle {
+  header .nav-toggle {
     order: 2;
     display: flex;
   }
-  header:not([data-big]) nav {
+  header nav {
     order: 3;
     align-items: flex-end;
     flex-direction: column;
     width: 100%;
   }
-  header:not([data-big]) .nav-toggle:not(:checked) + nav {
+  header .nav-toggle:not(:checked) + nav {
     display: none;
   }
 }
