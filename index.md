@@ -9,7 +9,7 @@
 <div class="home-hero">
   <h1 class="home-hero-title">{% include t.html en="Computational Materials Intelligence Lab" %}</h1>
   <p class="home-hero-desc content-block">
-    We are a computational research group working at the interface of artificial intelligence and atomistic simulations, with a focus on the predictive design of functional materials. We develop AI-accelerated computational frameworks that enable efficient exploration of complex materials design spaces.
+    We work at the interface of artificial intelligence and atomistic simulation to understand and design functional materials. We develop AI-accelerated frameworks that enable efficient exploration of complex materials design spaces. Ultimately, we aim to make materials development faster, more predictable, and less dependent on trial and error.
   </p>
 
   <div class="home-hero-cta">
@@ -100,7 +100,7 @@
 <div class="home-recruitment-banner">
   <h2>{% include t.html key="home.join_title" %}</h2>
   <p class="content-block">
-    We welcome applications from motivated people with diverse backgrounds in Chemistry, Physics, Materials Science, Chemical Engineering, Computer Science, and energy engineering who are interested in computational materials chemistry.
+    If you want to use simulation, data, and AI to accelerate materials development, we would love to hear from you. We welcome motivated students and researchers from any background: Energy Engineering, Chemical Engineering, Materials Science, Computer Science, Chemistry, Physics, and beyond.
   </p>
 
   <div class="recruitment-cta">

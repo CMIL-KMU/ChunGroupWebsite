@@ -119,15 +119,19 @@
     overflow-x: auto;
     overflow-y: hidden;
     padding: 4px 2px 8px;
-    scroll-snap-type: x proximity;
     scrollbar-width: thin;
     -webkit-overflow-scrolling: touch;
 
     > * {
       flex-shrink: 0;
       white-space: nowrap;
-      scroll-snap-align: start;
     }
+  }
+
+  // Absorb a few pixels of overflow without a nearly motionless arrow control.
+  .publication-years.is-compact {
+    gap: 2px;
+    .publication-option { padding-inline: 10px; }
   }
 
   .publication-scroll {

@@ -6,7 +6,7 @@
     {% if page.url == "/" %}
       {% include mini-nav.html %}
     {% endif %}
-    <main{% if page.url == "/" %} class="home-page"{% elsif page.url == "/research/" %} class="research-page"{% elsif page.role == "principal-investigator" %} class="pi-page"{% endif %}>
+    <main{% if page.url == "/" %} class="home-page"{% elsif page.url == "/research/" %} class="research-page"{% elsif page.role == "principal-investigator" %} class="pi-page"{% elsif page.url == "/recruitment/" %} class="join-page"{% endif %}>
       {% include content.html content=content %}
     </main>
     {% include footer.html %}

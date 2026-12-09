@@ -184,23 +184,34 @@ document.addEventListener("DOMContentLoaded", () => {
     const row = wrapper.querySelector('[role="group"]');
     const previous = wrapper.querySelector(".filter-scroll-prev");
     const next = wrapper.querySelector(".filter-scroll-next");
+    const fit = () => {
+      if (!row.classList.contains("publication-years")) return;
+      row.classList.remove("is-compact");
+      const overflow = row.scrollWidth - row.clientWidth;
+      // Keep normal spacing when it fits or when a real scrollable row is needed.
+      row.classList.toggle("is-compact", overflow > 1 && overflow <= 28);
+    };
     const refresh = () => {
-      const start = row.scrollLeft > 2;
-      const end = row.scrollWidth - row.clientWidth - row.scrollLeft > 2;
+      const maximum = Math.max(0, row.scrollWidth - row.clientWidth);
+      const left = Math.max(0, Math.min(maximum, row.scrollLeft));
+      const start = left > 1;
+      const end = maximum - left > 1;
       previous.hidden = !start;
       next.hidden = !end;
       wrapper.classList.toggle("has-start", start);
       wrapper.classList.toggle("has-end", end);
     };
     for (const [button, direction] of [[previous, -1], [next, 1]]) button.addEventListener("click", () => {
-      row.scrollBy({ left: direction * row.clientWidth * 0.7,
+      const maximum = Math.max(0, row.scrollWidth - row.clientWidth);
+      const left = Math.max(0, Math.min(maximum, row.scrollLeft + direction * row.clientWidth * 0.7));
+      row.scrollTo({ left,
         behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     });
     row.addEventListener("scroll", refresh, { passive: true });
-    new ResizeObserver(refresh).observe(row);
-    return { row, refresh };
+    new ResizeObserver(() => { fit(); refresh(); }).observe(row);
+    return { row, fit, refresh };
   });
-  function refreshScrollHints() { scrollers.forEach(({ refresh }) => refresh()); }
+  function refreshScrollHints() { scrollers.forEach(({ fit, refresh }) => { fit(); refresh(); }); }
   function revealActiveFilters() {
     requestAnimationFrame(() => scrollers.forEach(({ row }) => {
       const active = row.querySelector('[aria-pressed="true"]');
