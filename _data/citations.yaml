@@ -594,23 +594,6 @@
   orcid: 0000-0003-0624-536X
   tags:
   - energy materials
-- id: ZrnibVwAAAAJ:k_IJM867U9cC
-  title: Computational Design of Active Hybrid Interface Energy Materials from Scratch
-    and Data Science
-  authors:
-  - <u>Hoje Chun</u>
-  - SJ Hong
-  - B Han
-  publisher: 2021 AIChE Annual Meeting, 2021
-  date: '2021-01-01'
-  link: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ZrnibVwAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=ZrnibVwAAAAJ:k_IJM867U9cC
-  gsid: ZrnibVwAAAAJ
-  plugin: google-scholar.py
-  file: google-scholar.yaml
-  type: paper
-  tags:
-  - machine learning
-  - energy materials
 - id: doi:10.1016/j.checat.2021.06.001
   title: First-principle-data-integrated machine-learning approach for high-throughput
     searching of ternary electrocatalyst toward oxygen reduction reaction
