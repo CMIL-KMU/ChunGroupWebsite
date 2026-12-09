@@ -103,7 +103,6 @@
   overflow-x: auto;
   overflow-y: hidden;
   padding: 4px 2px 8px;
-  scroll-snap-type: x proximity;
   scrollbar-width: thin;
   -webkit-overflow-scrolling: touch;
 }
@@ -111,7 +110,12 @@
 .publications-browser .publication-topics > * {
   flex-shrink: 0;
   white-space: nowrap;
-  scroll-snap-align: start;
+}
+.publications-browser .publication-years.is-compact {
+  gap: 2px;
+}
+.publications-browser .publication-years.is-compact .publication-option {
+  padding-inline: 10px;
 }
 .publications-browser .publication-scroll {
   position: relative;
