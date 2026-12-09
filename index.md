@@ -78,12 +78,12 @@
   <div>
     {% assign lab_life_posts = sorted_posts | where_exp: "post", "post.tags contains 'lab-life'" %}
     {% if lab_life_posts.size > 0 %}
-      <div class="slider-wrapper">
+      <div class="slider-wrapper lab-life-wrapper">
         <button class="slider-arrow prev" onclick="scrollSlider('lab-life-slider', -1)" aria-label="Previous slider item">❮</button>
         <div class="slider-container" id="lab-life-slider">
           {% for post in lab_life_posts limit: 5 %}
             <div class="slide">
-              {% include post-excerpt.html lookup=post.slug show_excerpt=false %}
+              {% include lab-life-card.html post=post %}
             </div>
           {% endfor %}
         </div>

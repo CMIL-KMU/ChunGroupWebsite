@@ -1,0 +1,10 @@
+<div class="post-excerpt-container">
+  <article class="post-excerpt lab-life-card">
+    <a class="lab-life-photo" href="{{ include.post.url | relative_url | uri_escape }}" aria-label="{{ include.post.title | xml_escape }}">
+      <img src="{{ include.post.image | relative_url | uri_escape }}" alt="{{ include.post.title | xml_escape }}" loading="lazy" {% include fallback.html %}>
+      <div class="lab-life-date">
+        {% include home-post-meta.html post=include.post %}
+      </div>
+    </a>
+  </article>
+</div>
