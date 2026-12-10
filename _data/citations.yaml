@@ -24,9 +24,9 @@
   title: Decoding structural complexity with machine learning to empower physical
     AI driven electrocatalyst design
   authors:
-  - W Tao
+  - Wei Tao
   - <u>Hoje Chun</u>
-  - B Han
+  - Byungchan Han
   publisher: Applied Surface Science Advances 34, 100984, 2026
   date: '2026-01-01'
   link: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ZrnibVwAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=ZrnibVwAAAAJ:bEWYMUwI8FkC
@@ -310,23 +310,6 @@
   orcid: 0000-0003-0624-536X
   tags:
   - phenomena
-- id: ZrnibVwAAAAJ:aqlVkmm33-oC
-  title: "Design a multiphase interfaced Ge (GeOx)/T-Nb2O5\u2212 x/C anode with synergistic\
-    \ high capacity and durability for Li-ion batteries"
-  authors:
-  - W Tao
-  - <u>Hoje Chun</u>
-  - S Hyun
-  - B Han
-  publisher: Applied Surface Science 640, 158424, 2023
-  date: '2023-01-01'
-  link: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ZrnibVwAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=ZrnibVwAAAAJ:aqlVkmm33-oC
-  gsid: ZrnibVwAAAAJ
-  plugin: sources.py
-  file: sources.yaml
-  tags:
-  - energy materials
-  type: paper
 - id: doi:10.1021/acscatal.3c01441
   title: "Increasing CO Binding Energy and Defects by Preserving Cu Oxidation State\
     \ via O\n                    <sub>2</sub>\n                    -Plasma-Assisted\
@@ -1049,8 +1032,8 @@
   - machine learning
   type: preprint
 - id: doi:10.1016/j.apsusc.2023.158424
-  title: "Design a multiphase interfaced Ge(GeO )/T-Nb2O5\u2212/C anode with synergistic\
-    \ high capacity and durability for Li-ion batteries"
+  title: Design a multiphase interfaced Ge(GeOx)/T-Nb2O5−x/C anode with synergistic high
+    capacity and durability for Li-ion batteries
   authors:
   - Wei Tao
   - <u>Hoje Chun</u>
@@ -1058,7 +1041,7 @@
   - Byungchan Han
   publisher: Applied Surface Science 640, 158424
   date: '2023-12-01'
-  link: https://doi.org/hbg5z7
+  link: https://doi.org/10.1016/j.apsusc.2023.158424
   orcid: 0000-0003-0624-536X
   plugin: sources.py
   file: sources.yaml

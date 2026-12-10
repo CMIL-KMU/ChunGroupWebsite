@@ -38,4 +38,38 @@ class PublicationReferenceTest < Minitest::Test
   def test_npj_keeps_its_lowercase_brand_name
     assert_equal 'npj Computational Materials', reference('Npj Computational Materials 10 (1)')['journal']
   end
+
+  def test_pi_and_members_keep_formatting_with_combined_roles
+    review = {'co_first' => ['Hoje Chun', 'A Student'], 'co_first_status' => 'confirmed',
+              'corresponding' => ['Hoje Chun'], 'corresponding_status' => 'confirmed'}
+    members = [{'name' => 'A Student', 'group' => 'alumni'}]
+    output = publication_authors(['<u>Hoje Chun</u>', 'A Student'], members, review)
+    assert_includes output[0], '<strong><u>Hoje Chun</u></strong>'
+    assert_includes output[0], 'data-author-role="co-first"'
+    assert_includes output[0], 'data-author-role="corresponding"'
+    assert_includes output[1], '<strong>A Student</strong>'
+  end
+
+  def test_equal_initials_do_not_transfer_roles
+    review = {'co_first' => ['Hyesung Choi', 'Junyoung Heo'], 'co_first_status' => 'confirmed'}
+    output = publication_authors(['Hoje Chun', 'Hyesung Choi'], [], review)
+    refute_includes output[0], 'author-role'
+    assert_includes output[1], 'data-author-role="co-first"'
+  end
+
+  def test_co_second_is_distinct_and_email_only_does_not_mark_correspondence
+    review = {'co_second' => ['Bohan Li', 'Matthew Cox'],
+              'corresponding_status' => 'not_explicit', 'corresponding' => []}
+    output = publication_authors(['Bohan Li', 'Matthew Cox', 'Rafael Gómez-Bombarelli'], [], review)
+    assert_includes output[0], 'data-author-role="co-second"'
+    refute_includes output.join, 'data-author-role="co-first"'
+    refute_includes output.last, 'author-role'
+    assert_equal '‡ Co-second authors', publication_author_notes(output)
+  end
+
+  def test_unreviewed_paper_has_no_markers_or_legend
+    output = publication_authors(['Hoje Chun', 'Someone Else'], [])
+    refute_includes output.join, 'author-role'
+    assert_equal '', publication_author_notes(output)
+  end
 end

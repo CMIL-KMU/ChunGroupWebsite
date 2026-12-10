@@ -65,13 +65,9 @@ jobs:
         if: runner.debug == '1'
         uses: mxschmitt/action-tmate@v3
 
-      - name: Test citation sync
+      - name: Test, update and validate publications
         if: github.event.action != 'closed'
-        run: python -m unittest discover -s tests -v
-
-      - name: Build updated citations
-        if: github.event.action != 'closed'
-        run: python _cite/cite.py
+        run: python _cite/update.py
         timeout-minutes: 15
 
       - name: Check if citations changed

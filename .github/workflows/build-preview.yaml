@@ -39,6 +39,10 @@ jobs:
           ruby-version: "3.1"
           bundler-cache: true
 
+      - name: Test publication rendering
+        if: github.event.action != 'closed'
+        run: bundle exec ruby _cite/check_rendering.rb
+
       - name: Get Pages url
         if: github.event.action != 'closed'
         id: pages

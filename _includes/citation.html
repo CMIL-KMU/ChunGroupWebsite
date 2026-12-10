@@ -63,7 +63,8 @@
             {% assign displayed_authors = displayed_authors | array_carve: 5 %}
           {% endunless %}
           {% if include.highlight_authors %}
-            {% assign displayed_authors = displayed_authors | publication_authors: site.members %}
+            {% assign author_review = site.data.publication_roles[citation.id] %}
+            {% assign displayed_authors = displayed_authors | publication_authors: site.members, author_review %}
           {% endif %}
           {{
             displayed_authors
@@ -73,6 +74,10 @@
             | default: "[no author info]"
           }}
         </div>
+        {% assign author_notes = displayed_authors | publication_author_notes %}
+        {% unless author_notes == empty %}
+          <div class="citation-author-notes">{{ author_notes }}</div>
+        {% endunless %}
         {% endunless %}
 
         {% if include.reference_style %}

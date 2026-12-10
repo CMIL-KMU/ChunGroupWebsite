@@ -1,0 +1,540 @@
+# Verified authorship only. Contact-email evidence and owner confirmations are recorded explicitly.
+# See docs/publication-workflow.md before editing.
+doi:10.1002/adfm.78191:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/14km_8veygbFM65f1QmHH_Vy10iaJR225/view?usp=drivesdk
+  co_first: []
+  corresponding:
+  - Youness El Issmaeli
+  - Bruno G. Pollet
+  corresponding_status: confirmed
+  co_first_status: not_found
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+ZrnibVwAAAAJ:bEWYMUwI8FkC:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1HVJ8aCWSTXDE4RrTlzlY2-ykv1WN66mt/view?usp=drivesdk
+  co_first:
+  - Wei Tao
+  - Hoje Chun
+  corresponding:
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1021/acscentsci.5c00547:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1lW7LCmr5Ac01C7PgxbwgU27jqZfCqvzi/view?usp=drivesdk
+  co_first: []
+  corresponding:
+  - Rafael Gómez-Bombarelli
+  corresponding_status: confirmed
+  co_first_status: not_found
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1073/pnas.2424950122:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1uQblQa4aD9KaYt8cOBvJV2P2kbXxz-PJ/view?usp=drivesdk
+  co_first:
+  - Ji-Hyun Kim
+  - Joodeok Kim
+  - Byung Hyo Kim
+  - Sanggeun Song
+  corresponding:
+  - Taeghwan Hyeon
+  - Jaeyoung Sung
+  - Jungwon Park
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1021/acs.jctc.5c00090:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1jHixuuGBmb8ZCXSoWwtWLHTUfsQC_tmn/view?usp=drivesdk
+  co_first:
+  - Hoje Chun
+  - Minjoon Hong
+  corresponding:
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1016/j.ensm.2025.104040:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1qQdmhCPEOCTRJiQXPL47cONurIQQxXmn/view?usp=drivesdk
+  co_first:
+  - Jong Hui Choi
+  - Hoje Chun
+  - Dong Won Kim
+  corresponding:
+  - Hyung Mo Jeong
+  - Sang-Il Choi
+  - Byungchan Han
+  - Jeung Ku Kang
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1038/s41467-025-56476-8:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1q4gg4gfa0vePqqWVJbL-b7qwk4PbQsUU/view?usp=drivesdk
+  co_first:
+  - Sungsu Kang
+  - Joodeok Kim
+  - Sungin Kim
+  corresponding:
+  - Byungchan Han
+  - Peter Ercius
+  - Won Chul Lee
+  - Hans Elmlund
+  - Jungwon Park
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+ZrnibVwAAAAJ:iH-uZ7U-co4C:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1QNkR9NH9dZnYrut8vnhwxpl2rhwi0eql/view?usp=drivesdk
+  co_first:
+  - Zhang-Wei Hong
+  - Nofit Segal
+  corresponding: []
+  corresponding_status: not_explicit
+  co_first_status: confirmed
+  note: 공동 제1저자 2명 확인. 모든 저자의 이메일이 있으나 교신저자를 지정한 문구는 찾지 못함.
+doi:10.1021/acs.chemmater.4c01879:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1w_8LxikebiK-yuBttlCY9crtyafyTWuo/view?usp=drivesdk
+  co_first: []
+  corresponding:
+  - Hoje Chun
+  - Joonhee Kang
+  corresponding_status: confirmed
+  co_first_status: not_found
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1038/s41524-024-01432-1:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1NrhAunVo9NIiEuy09LI6Dce0C0Zq67Qv/view?usp=drivesdk
+  co_first: []
+  corresponding:
+  - Rafael Gómez-Bombarelli
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: not_found
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1038/s41524-024-01273-y:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1qb6os9nrf1in3TcS1gx-jTmL23dcXjh4/view?usp=drivesdk
+  co_first: []
+  corresponding:
+  - Yang Shao-Horn
+  - Rafael Gómez-Bombarelli
+  corresponding_status: confirmed
+  co_first_status: not_found
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1016/j.bios.2023.115882:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1ZWnbWqhxr7zht6CodO4qPXxiSSX4DU58/view?usp=drivesdk
+  co_first:
+  - Junsang Lee
+  - Xuan Ai Le
+  - Hoje Chun
+  corresponding:
+  - Byungchan Han
+  - Moon Il Kim
+  - Jinwoo Lee
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1021/acscatal.3c01441:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1zNX6q6UkB72sFnbnC7ouSdwDSZQRL0Aw/view?usp=drivesdk
+  co_first:
+  - Dong Gyu Park
+  - Jae Won Choi
+  - Hoje Chun
+  corresponding:
+  - Kyung Min Choi
+  - Byungchan Han
+  - Jeung Ku Kang
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1039/d2ta09592k:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/144M6_T9lda1uq0JVAvNqj0Rbj72-ZRj-/view?usp=drivesdk
+  co_first:
+  - Suseong Hyun
+  - Hoje Chun
+  corresponding:
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1038/s41598-023-28492-5:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/19FpWymyWf8nJC0GuZioT9g_zLjget4lp/view?usp=drivesdk
+  co_first:
+  - Junyoung Heo
+  - Dongjun Kim
+  - Hyesung Choi
+  corresponding:
+  - Hans Elmlund
+  - Byungchan Han
+  - Jungwon Park
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 동등 기여 H.C.는 Hyesung Choi이며 Hoje Chun이 아님.
+doi:10.1016/j.apcatb.2022.121504:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1mlAeNmiHbDYUsPdw0cang4wMS1Y_vqH0/view?usp=drivesdk
+  co_first:
+  - Juhyung Choi
+  - Daekyu Kim
+  - Sung Jun Hong
+  corresponding:
+  - Byungchan Han
+  - Lawrence Yoon Suk Lee
+  - Yuanzhe Piao
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1016/j.apsusc.2022.153715:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1YYpZd67MXskrfmt_Ybov9HwrWJeu1hNE/view?usp=drivesdk
+  co_first: []
+  corresponding:
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: not_found
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1021/acsnano.2c02324:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1GK_HFSsQ3wRIRyuL_umu-XKIhyorqgo6/view?usp=drivesdk
+  co_first: []
+  corresponding:
+  - Chia-Min Yang
+  - Byungchan Han
+  - Lawrence Yoon Suk Lee
+  corresponding_status: confirmed
+  co_first_status: not_found
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1016/j.apsusc.2022.152955:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1-O6EEQu2honDfmzN465vxgbO8S2WokiI/view?usp=drivesdk
+  co_first: []
+  corresponding:
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: not_found
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1016/j.apcatb.2021.120938:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1Zr3Dj7X8KSXDifVKRmaXmiD4rTmCLio_/view?usp=drivesdk
+  co_first:
+  - David Kumar Yesudoss
+  - Hoje Chun
+  corresponding:
+  - Byungchan Han
+  - Sangaraju Shanmugam
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1002/cnma.202200057:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1Im5TT3DUBwXY6tgTltJIZs5sJrDxsJlL/view?usp=drivesdk
+  co_first: []
+  corresponding:
+  - Byungchan Han
+  - Byung Hyo Kim
+  - Jungwon Park
+  corresponding_status: confirmed
+  co_first_status: not_found
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1038/s41586-021-04391-5:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1WeiBYbZt7k6VWepjftE2RDuDhtWSyJV4/view?usp=drivesdk
+  co_first:
+  - Jaeyoung Hong
+  - Jee-Hwan Bae
+  corresponding:
+  - Chang Yun Son
+  - Yongsoo Yang
+  - Young-Su Lee
+  - Sung Jong Yoo
+  - Dong Won Chun
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1021/acsami.1c21419:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1nKFxyo9KGp6NV5urQHe4Y9JDE0d_PC3h/view?usp=drivesdk
+  co_first:
+  - See Wee Koh
+  - Jie Hu
+  - Hoje Chun
+  - Peng Yu
+  corresponding:
+  - Byungchan Han
+  - Zheng Liu
+  - Hong Li
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: Acknowledgments에 S.W.K., J.H., H.C., P.Y.의 동등 기여 명시. 저자 목록의 첫 4명과 대조.
+doi:10.1016/j.checat.2021.06.001:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1vC1WXuL0I-wsdG_S0yNFQuNt07Jq66Yu/view?usp=drivesdk
+  co_first:
+  - Hoje Chun
+  - Eunjik Lee
+  corresponding:
+  - Seung Hyo Noh
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1016/j.jallcom.2021.160007:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/17GP4fOPQVkrSyPGAnWOkT9_zqfqZ7YFt/view?usp=drivesdk
+  co_first: []
+  corresponding:
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: not_found
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1039/d1ta04084g:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/17qiH_CP9JDaQbeN8BE1D6eq-iWTzM2Ln/view?usp=drivesdk
+  co_first: []
+  corresponding:
+  - Joonhee Kang
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: not_found
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1021/acs.jpclett.1c01140:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/11s4OITDnniHvIBWNEJtKsjTIq5E2mlCi/view?usp=drivesdk
+  co_first:
+  - Sung Jun Hong
+  - Hoje Chun
+  corresponding:
+  - Joonhee Kang
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1016/j.bios.2021.112979:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/12Ne9ljST-slED5poZk50FR3w1qvHoCPS/view?usp=drivesdk
+  co_first:
+  - Jungyun Park
+  - Jong-Min Lee
+  corresponding:
+  - Jin-Woo Oh
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1016/j.mtnano.2020.100099:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/16hoaWhl4SsI_AAFF2RxVFD009U274JAs/view?usp=drivesdk
+  co_first:
+  - Jong-Min Lee
+  - Jin Woo Choi
+  - Il Jeon
+  corresponding:
+  - Byungchan Han
+  - Myungkwan Song
+  - Jin-Woo Oh
+  - Chuanbin Mao
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1016/j.jhazmat.2020.122857:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/18SdaMopki_qAWFCToh4gieDHYrkDrIs9/view?usp=drivesdk
+  co_first:
+  - Ga-Young Cha
+  - Hoje Chun
+  - Do-Young Hong
+  corresponding:
+  - Sam Gon Ryu
+  - Seung-Joo Kim
+  - Byungchan Han
+  - Young Kyu Hwang
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1039/d0tc01309a:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1NeETmYnNVIuwgQJcmXkfGktW102EuoyX/view?usp=drivesdk
+  co_first: []
+  corresponding:
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: not_found
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1021/acssuschemeng.0c02981:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1ITDDTUe8p9twFsXvI94b9GUT5YfWvvCx/view?usp=drivesdk
+  co_first: []
+  corresponding:
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: not_found
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1016/j.jpowsour.2020.227998:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1_kwK2PN3jJeLs5sItjoE-9kLUoDKGQFT/view?usp=drivesdk
+  co_first:
+  - Yunxing Zhao
+  - Jeemin Hwang
+  corresponding:
+  - Byungchan Han
+  - Pingqi Gao
+  - Hong Li
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1016/j.apsusc.2019.144861:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1MzdzmwyhJ2WDnrA9Dx8NnDwIxH5UwIa-/view?usp=drivesdk
+  co_first:
+  - Hoje Chun
+  - Daehyeon Choi
+  corresponding:
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1126/science.aax3233:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1Hg_vVRH7NAcIJwjk82O-eAsGsuM01Fru/view?usp=drivesdk
+  co_first:
+  - Byung Hyo Kim
+  - Junyoung Heo
+  corresponding:
+  - Peter Ercius
+  - Hans Elmlund
+  - Jungwon Park
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1021/acssuschemeng.9b07166:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1MjFh04xswrOOU-gF_QDC6kZFAK5xf1tK/view?usp=drivesdk
+  co_first:
+  - Kyungju Nam
+  - Hoje Chun
+  corresponding:
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1016/j.cej.2019.05.115:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1DQmQTmgoJpCoi89oS4km8W5vmrGlxJ4c/view?usp=drivesdk
+  co_first:
+  - Keon Ho
+  - Hoje Chun
+  corresponding:
+  - Byungchan Han
+  - Chang-Ha Lee
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1016/j.jiec.2018.10.024:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1tolhRj5o9Z5FqK2AlIG-vHYdzlPolqvH/view?usp=drivesdk
+  co_first: []
+  corresponding:
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: not_found
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1039/c8cp03801e:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1sXL5_pq9I9QZegwLmgRImp8kn6rLobK-/view?usp=drivesdk
+  co_first: []
+  corresponding:
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: not_found
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1002/er.4064:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1IYTwe5-PNESQbWR4jYTCgWPkqd6xBbUr/view?usp=drivesdk
+  co_first: []
+  corresponding:
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: not_found
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1021/acs.jpcc.8b00721:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1EkdaZSruYZ4Zzi3ZH9DKngeV0kcBf5EO/view?usp=drivesdk
+  co_first: []
+  corresponding:
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: not_found
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1016/j.jhazmat.2017.08.054:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1lHYJdhyw8QlDpOowA7UqR7Tx0wpJawQp/view?usp=drivesdk
+  co_first: []
+  corresponding:
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: not_found
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1039/c6cp06483c:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1skifrcgOgIAANjuldIGGTxQZ18-coqOo/view?usp=drivesdk
+  co_first: []
+  corresponding:
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: not_found
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.48550/arXiv.2411.17839:
+  reviewed_on: '2026-12-10'
+  source: https://arxiv.org/html/2411.17839v2
+  co_first:
+  - Hoje Chun
+  - Hao Tang
+  corresponding:
+  - Ju Li
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.1016/j.apsusc.2023.158424:
+  reviewed_on: '2026-12-10'
+  source: https://drive.google.com/file/d/1vj1EM3pVzrxJ09Sx-gEQFh9ucSJh-EXa/view?usp=drivesdk
+  co_first: []
+  corresponding:
+  - Byungchan Han
+  corresponding_status: confirmed
+  co_first_status: not_found
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.48550/arXiv.2512.22370:
+  reviewed_on: '2026-12-10'
+  source: https://arxiv.org/html/2512.22370v1
+  co_first:
+  - Hao Tang
+  - Hoje Chun
+  corresponding:
+  - Yuri Mishin
+  - Ju Li
+  corresponding_status: confirmed
+  co_first_status: confirmed
+  note: 공동 제1저자는 명시된 동등 기여 문구와 저자 표기를 대조. 빈 목록은 검토한 원문에서 해당 표기를 찾지 못했다는 뜻이며 역할이 없다는 추정이 아님.
+doi:10.48550/arXiv.2605.24002:
+  reviewed_on: '2026-12-10'
+  source: https://arxiv.org/html/2605.24002v1
+  co_first: []
+  corresponding:
+  - Rafael Gómez-Bombarelli
+  corresponding_status: confirmed
+  co_first_status: not_found
+  confirmation: user
+  note: Rafael Gómez-Bombarelli의 연락 이메일 표기 및 2026-12-10 사용자 확인에 따라 교신저자로 지정. Bohan Li와 Matthew Cox는 공동 제2저자.
+  co_second:
+  - Bohan Li
+  - Matthew Cox

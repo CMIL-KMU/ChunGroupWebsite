@@ -38,7 +38,7 @@
   <div class="slider-container" id="research-slider">
     {% for pub in featured_publications %}
       <div class="slide">
-        {% include citation.html style="rich" lookup=pub.id hide_marker=true hide_tags=true reference_style=true %}
+        {% include citation.html style="rich" lookup=pub.id hide_marker=true hide_tags=true reference_style=true highlight_authors=true %}
       </div>
     {% endfor %}
   </div>

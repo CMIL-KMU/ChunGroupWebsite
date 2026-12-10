@@ -10,6 +10,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from util import *
 from topics import assign_topics, load_topics
+from review import check as check_authorship
 
 
 # load environment variables
@@ -430,6 +431,15 @@ topic_catalog = load_topics()
 for citation in citations:
     citation["tags"] = assign_topics(citation, topic_catalog)
 
+
+log("Validating citations and verified authorship before saving")
+try:
+    review_errors, review_queue = check_authorship(citations)
+    errors.extend(review_errors)
+    for item in review_queue:
+        log(f"Authorship review needed: {item['id']} ({item['reason']})", level="WARNING")
+except Exception as e:
+    errors.append(f"Authorship validation failed: {e}")
 
 log()
 

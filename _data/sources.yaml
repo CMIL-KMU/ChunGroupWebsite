@@ -1,3 +1,9 @@
+- id: ZrnibVwAAAAJ:bEWYMUwI8FkC
+  # Full names verified against the publisher PDF in Drive.
+  authors:
+    - Wei Tao
+    - Hoje Chun
+    - Byungchan Han
 - id: doi:10.48550/arXiv.2512.22370
   link: https://arxiv.org/abs/2512.22370
   date: '2025-12-26'
@@ -130,8 +136,8 @@
     - machine learning
     - methods
 - id: ZrnibVwAAAAJ:aqlVkmm33-oC
-  tags:
-    - energy materials
+  # Duplicate of doi:10.1016/j.apsusc.2023.158424; suppress on Scholar refresh.
+  remove: true
 - id: doi:10.1073/pnas.2424950122
   tags:
     - phenomena
@@ -162,6 +168,9 @@
     - machine learning
     - methods
 - id: doi:10.1016/j.apsusc.2023.158424
+  # Restore formula text lost in publisher metadata; verified against the PDF.
+  title: Design a multiphase interfaced Ge(GeOx)/T-Nb2O5−x/C anode with synergistic high capacity and durability for Li-ion batteries
+  link: https://doi.org/10.1016/j.apsusc.2023.158424
   tags:
     - energy materials
 - id: doi:10.1039/d2ta09592k

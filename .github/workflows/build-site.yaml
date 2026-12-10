@@ -36,6 +36,9 @@ jobs:
           ruby-version: "3.1"
           bundler-cache: true
 
+      - name: Test publication rendering
+        run: bundle exec ruby _cite/check_rendering.rb
+
       - name: Get Pages url
         id: pages
         uses: actions/configure-pages@v6

@@ -4,12 +4,12 @@ module Jekyll
   module PublicationReferenceFilters
     # Match complete names/declared aliases, including former members. Keep
     # generated citation data untouched so Scholar refreshes retain formatting.
-    def publication_authors(authors, members)
+    def publication_authors(authors, members, review = nil)
       normalize = lambda do |name|
         CGI.unescapeHTML(name.to_s.gsub(/<[^>]*>/, ''))
           .unicode_normalize(:nfkd).gsub(/\p{M}/, '').downcase.gsub(/[^\p{L}\p{N}]/, '')
       end
-      roles = {}
+      roles = { 'hojechun' => :pi }
       Array(members).each do |member|
         next unless %w[team alumni].include?(member['group'])
 
@@ -21,11 +21,34 @@ module Jekyll
       end
       Array(authors).map do |author|
         role = roles[normalize.call(author)]
-        next author unless role
-
         name = CGI.escapeHTML(CGI.unescapeHTML(author.to_s.gsub(/<[^>]*>/, '')))
-        role == :pi ? "<strong><u>#{name}</u></strong>" : "<strong>#{name}</strong>"
+        name = "<strong><u>#{name}</u></strong>" if role == :pi
+        name = "<strong>#{name}</strong>" if role == :member
+        if review
+          definitions = [
+            ['co_first', 'co-first', '†', 'Co-first author'],
+            ['co_second', 'co-second', '‡', 'Co-second author'],
+            ['corresponding', 'corresponding', '*', 'Corresponding author']
+          ]
+          definitions.each do |key, css_role, symbol, label|
+            next if key == 'corresponding' && review['corresponding_status'] != 'confirmed'
+            next if key == 'co_first' && review['co_first_status'] != 'confirmed'
+            next unless Array(review[key]).any? { |person| normalize.call(person) == normalize.call(author) }
+
+            name += "<sup class=\"author-role\" data-author-role=\"#{css_role}\" aria-label=\"#{label}\">#{symbol}</sup>"
+          end
+        end
+        name
       end
+    end
+
+    # Only explain symbols actually visible (the homepage can abbreviate authors).
+    def publication_author_notes(authors)
+      text = Array(authors).join
+      [['co-first', '† Co-first authors'], ['co-second', '‡ Co-second authors'],
+       ['corresponding', '* Corresponding author(s)']].filter_map do |role, label|
+        label if text.include?("data-author-role=\"#{role}\"")
+      end.join(' · ')
     end
 
     # Scholar stores journal, volume, issue and pages in one publisher string.

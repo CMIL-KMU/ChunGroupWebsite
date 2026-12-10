@@ -157,38 +157,25 @@ def load_data(path):
 
 
 def save_data(path, data):
-    """
-    write data to yaml file
-    """
-
-    # convert to path object
+    """Serialize first, then atomically replace; failed refreshes keep the last good file."""
+    import tempfile
     path = Path(path)
-
-    # try to open file
-    try:
-        file = open(path, mode="w")
-    except Exception:
-        raise Exception("Can't open file for writing")
-
-    # prevent yaml anchors/aliases (pointers)
     yaml.Dumper.ignore_aliases = lambda *args: True
-
-    # try to save data as yaml
+    contents = "# DO NOT EDIT, GENERATED AUTOMATICALLY\n\n" + yaml.dump(
+        data, default_flow_style=False, sort_keys=False
+    )
+    temporary = None
     try:
-        with file:
-            yaml.dump(data, file, default_flow_style=False, sort_keys=False)
-    except Exception:
-        raise Exception("Can't save YAML to file")
-
-    # write warning note to top of file
-    note = "# DO NOT EDIT, GENERATED AUTOMATICALLY"
-    try:
-        with open(path, "r") as file:
-            data = file.read()
-        with open(path, "w") as file:
-            file.write(f"{note}\n\n{data}")
-    except Exception:
-        raise Exception("Can't write to file")
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                         prefix=path.name + ".", delete=False) as file:
+            temporary = Path(file.name)
+            file.write(contents)
+            file.flush()
+            os.fsync(file.fileno())
+        temporary.replace(path)
+    finally:
+        if temporary and temporary.exists():
+            temporary.unlink()
 
 
 def normalize_title(title):
