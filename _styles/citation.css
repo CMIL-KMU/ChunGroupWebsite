@@ -100,6 +100,20 @@
   text-decoration: underline !important;
 }
 
+.author-role {
+  font-size: 0.75em;
+  line-height: 0;
+  margin-left: 0.08em;
+  vertical-align: super;
+}
+
+.citation-author-notes {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--gray);
+  text-align: left;
+}
+
 .citation-publisher {
   text-transform: none;
   font-weight: var(--bold, bold);
