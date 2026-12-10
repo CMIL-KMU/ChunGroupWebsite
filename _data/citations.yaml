@@ -31,8 +31,8 @@
   date: '2026-01-01'
   link: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ZrnibVwAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=ZrnibVwAAAAJ:bEWYMUwI8FkC
   gsid: ZrnibVwAAAAJ
-  plugin: google-scholar.py
-  file: google-scholar.yaml
+  plugin: sources.py
+  file: sources.yaml
   type: paper
   tags:
   - machine learning
@@ -1032,8 +1032,8 @@
   - machine learning
   type: preprint
 - id: doi:10.1016/j.apsusc.2023.158424
-  title: Design a multiphase interfaced Ge(GeOx)/T-Nb2O5−x/C anode with synergistic high
-    capacity and durability for Li-ion batteries
+  title: "Design a multiphase interfaced Ge(GeOx)/T-Nb2O5\u2212x/C anode with synergistic\
+    \ high capacity and durability for Li-ion batteries"
   authors:
   - Wei Tao
   - <u>Hoje Chun</u>
