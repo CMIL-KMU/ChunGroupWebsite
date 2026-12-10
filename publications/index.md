@@ -90,9 +90,9 @@ selected_publications:
           {% endif %}
           <div class="publication-entry" data-authors="{{ publication.authors | jsonify | xml_escape }}" data-publication-id="{{ publication.id | xml_escape }}" data-year="{{ year.name }}" data-type="{{ publication.type | default: 'paper' }}" data-selected="{{ is_selected }}" data-topics="{{ publication.tags | join: '|' | replace: ' ', '-' | xml_escape }}">
             {% if is_selected %}
-              {% include citation.html lookup=publication.id number=entry_number style="rich" all_authors=true reference_style=true %}
+              {% include citation.html lookup=publication.id number=entry_number style="rich" all_authors=true reference_style=true highlight_authors=true %}
             {% else %}
-              {% include citation.html lookup=publication.id number=entry_number all_authors=true reference_style=true %}
+              {% include citation.html lookup=publication.id number=entry_number all_authors=true reference_style=true highlight_authors=true %}
             {% endif %}
           </div>
           {% if publication.type == 'patent' %}

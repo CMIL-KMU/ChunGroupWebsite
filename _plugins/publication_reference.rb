@@ -2,6 +2,32 @@ require 'cgi'
 
 module Jekyll
   module PublicationReferenceFilters
+    # Match complete names/declared aliases, including former members. Keep
+    # generated citation data untouched so Scholar refreshes retain formatting.
+    def publication_authors(authors, members)
+      normalize = lambda do |name|
+        CGI.unescapeHTML(name.to_s.gsub(/<[^>]*>/, ''))
+          .unicode_normalize(:nfkd).gsub(/\p{M}/, '').downcase.gsub(/[^\p{L}\p{N}]/, '')
+      end
+      roles = {}
+      Array(members).each do |member|
+        next unless %w[team alumni].include?(member['group'])
+
+        pi = normalize.call(member['name']) == 'hojechun'
+        ([member['name']] + Array(member['aliases'])).each do |name|
+          key = normalize.call(name)
+          roles[key] = pi ? :pi : :member unless key.empty? || roles[key] == :pi
+        end
+      end
+      Array(authors).map do |author|
+        role = roles[normalize.call(author)]
+        next author unless role
+
+        name = CGI.escapeHTML(CGI.unescapeHTML(author.to_s.gsub(/<[^>]*>/, '')))
+        role == :pi ? "<strong><u>#{name}</u></strong>" : "<strong>#{name}</strong>"
+      end
+    end
+
     # Scholar stores journal, volume, issue and pages in one publisher string.
     # Keep missing fields absent, and do not treat patent numbers as volumes.
     def publication_reference(citation)

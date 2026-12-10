@@ -62,6 +62,9 @@
           {% unless include.all_authors %}
             {% assign displayed_authors = displayed_authors | array_carve: 5 %}
           {% endunless %}
+          {% if include.highlight_authors %}
+            {% assign displayed_authors = displayed_authors | publication_authors: site.members %}
+          {% endif %}
           {{
             displayed_authors
             | join: ", "

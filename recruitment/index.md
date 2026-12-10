@@ -7,14 +7,6 @@ nav:
 
 # {% include icon.html icon="fa-solid fa-user-plus" %} Join our team
 
-<div class="join-intro" markdown="1">
-If you want to use simulation, data, and AI to accelerate materials development, we would love to hear from you. We welcome motivated students and researchers from any background: Energy Engineering, Chemical Engineering, Materials Science, Computer Science, Chemistry, Physics, and beyond.
-</div>
-<div class="join-actions">
-  <a class="join-primary" href="mailto:hojechun@kookmin.ac.kr"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Contact the PI</a>
-  <a class="join-text-link" href="{{ '/research/' | relative_url }}">Explore our research <span aria-hidden="true">→</span></a>
-</div>
-
 {% include section.html %}
 
 ## What you could work on
@@ -25,6 +17,7 @@ If you want to use simulation, data, and AI to accelerate materials development,
   <div><span class="join-topic-number">02</span><div><h3>Atomistic simulations</h3><p>Machine-learning interatomic potentials and efficient exploration of atomic processes.</p></div></div>
   <div><span class="join-topic-number">03</span><div><h3>Functional materials</h3><p>First-principles modelling of electronic, energy, and catalytic materials.</p></div></div>
 </div>
+<a class="join-text-link" href="{{ '/research/' | relative_url }}">Explore our research <span aria-hidden="true">→</span></a>
 
 {% include section.html %}
 
