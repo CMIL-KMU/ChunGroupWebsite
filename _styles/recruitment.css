@@ -22,18 +22,6 @@
 .join-page p {
   margin: 0 0 14px;
 }
-.join-page .join-intro {
-  max-width: 850px;
-  margin: 0 auto;
-}
-.join-page .join-actions {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 24px;
-  flex-wrap: wrap;
-  margin-top: 24px;
-}
 .join-page .join-primary {
   display: inline-flex;
   align-items: center;
@@ -49,6 +37,7 @@
 }
 .join-page .join-text-link {
   display: inline-flex;
+  margin-top: 20px;
   align-items: center;
   gap: 10px;
   text-decoration: none;
@@ -173,10 +162,6 @@
   }
   .join-page .join-topics {
     gap: 20px;
-  }
-  .join-page .join-actions {
-    gap: 18px;
-    margin-top: 20px;
   }
   .join-page .join-apply {
     gap: 22px;
