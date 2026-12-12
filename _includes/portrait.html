@@ -30,6 +30,7 @@
       {% include fallback.html %}
     >
 
+    {% unless include.hide_caption %}
     {% if member.name %}
       <span class="portrait-name">
         {{ member.name }}
@@ -53,5 +54,6 @@
         {% include t.html en=member.affiliation %}
       </span>
     {% endif %}
+    {% endunless %}
   </a>
 </div>

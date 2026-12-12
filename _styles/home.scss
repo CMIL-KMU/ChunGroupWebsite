@@ -361,6 +361,7 @@
 
 .slider-container {
   display: flex;
+  column-gap: 12px;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
@@ -374,6 +375,23 @@
   }
   scrollbar-width: none; // Firefox
   -ms-overflow-style: none; // IE/Edge
+}
+
+// Scroll-linked morph: only the image wrappers change, never publication text
+// or the lab-life date overlay. The geometry remains unchanged for snap/height.
+#research-slider .citation-image,
+#lab-life-slider .lab-life-photo {
+  transform: scale(var(--image-scale, 1));
+  transform-origin: center;
+  clip-path: inset(var(--image-inset, 0%) round var(--image-radius, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #research-slider .citation-image,
+  #lab-life-slider .lab-life-photo {
+    transform: none;
+    clip-path: none;
+  }
 }
 
 .slide {

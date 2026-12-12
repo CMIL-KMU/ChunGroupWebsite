@@ -10,7 +10,7 @@ layout: default
 {% capture floatcontent %}
 
 {% if page.role == "principal-investigator" %}
-  {% include portrait.html lookup=page.slug style="round" %}
+  {% include portrait.html lookup=page.slug style="round" hide_caption=true %}
 {% else %}
   {% include portrait.html lookup=page.slug %}
 {% endif %}

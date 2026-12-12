@@ -2,6 +2,7 @@
 ---
 
 .pi-page {
+  .content-block ul { list-style-type: disc; }
   > section.background {
     background: var(--background);
     padding-block: 28px;

@@ -10,7 +10,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!wrapper || !slides.length) return;
 
     const count = slides.length;
-    const slideWidth = () => slides[0].getBoundingClientRect().width;
+    // Include the inter-card gutter in every target and wrap calculation.
+    const slideWidth = () => slides[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(slider).columnGap) || 0);
     const circular = count > 1;
     const offset = circular ? 1 : 0;
     let active = 0;
@@ -19,6 +20,25 @@ document.addEventListener('DOMContentLoaded', () => {
     let timer;
     let queue = [];
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let morphFrame = 0;
+    const drawImageMorph = () => {
+      morphFrame = 0;
+      const stride = slideWidth();
+      const position = stride ? slider.scrollLeft / stride : 0;
+      const fraction = position - Math.floor(position);
+      // Native scrolling can settle on a rounded CSS pixel. Restore the exact
+      // resting appearance there, including after a sentinel wrap or resize.
+      const atRest = Math.abs(position - Math.round(position)) * stride <= 1;
+      const amount = !circular || reducedMotion.matches || atRest
+        ? 0 : Math.sin(Math.PI * fraction);
+      slider.style.setProperty('--image-scale', String(1 - 0.025 * amount));
+      slider.style.setProperty('--image-inset', `${0.7 * amount}%`);
+      slider.style.setProperty('--image-radius', `${18 * amount}px`);
+    };
+    const scheduleImageMorph = () => {
+      if (!morphFrame) morphFrame = requestAnimationFrame(drawImageMorph);
+    };
+    reducedMotion.addEventListener('change', drawImageMorph);
     const label = slider.id === 'research-slider' ? 'Featured publications' : 'Lab life';
     wrapper.setAttribute('role', 'region');
     wrapper.setAttribute('aria-roledescription', 'carousel');
@@ -86,22 +106,28 @@ document.addEventListener('DOMContentLoaded', () => {
       // Forget the sentinel's snap target before relocating its identical card.
       // Otherwise a later layout change can snap back to the old copy.
       slider.style.scrollSnapType = 'none';
-      slider.scrollTo({ left: position * slideWidth(), behavior: 'instant' });
-      requestAnimationFrame(() => slider.style.scrollSnapType = '');
+      slider.style.scrollBehavior = 'auto';
+      slider.scrollTo({ left: position * slideWidth(), behavior: 'auto' });
+      drawImageMorph();
+      requestAnimationFrame(() => {
+        slider.style.scrollSnapType = '';
+        slider.style.scrollBehavior = '';
+      });
     };
-    const settle = () => {
-      clearTimeout(timer);
+    const settle = (idle = false) => {
       const width = slideWidth();
       // ResizeObserver restores the same item at its new width. Do not interpret
       // the old pixel offset as a different item while that resize is pending.
       if (!width || width !== lastWidth) return;
       const position = Math.round(slider.scrollLeft / width);
       // A previous instant reset can dispatch scrollend after a new move began.
-      if (moving && target !== position) return;
-      if (Math.abs(slider.scrollLeft - position * width) > 1) return;
+      if (!idle && moving && target !== position) return;
+      const offSnap = Math.abs(slider.scrollLeft - position * width) > 1;
+      if (!idle && offSnap) return;
+      clearTimeout(timer);
       const index = indexAt(position);
       updateActive(index);
-      if (circular && (position === 0 || position === count + 1)) jump(index + offset);
+      if (offSnap || (circular && (position <= 0 || position >= count + 1))) jump(index + offset);
       moving = false;
       target = null;
       if (queue.length) requestAnimationFrame(() => {
@@ -114,6 +140,8 @@ document.addEventListener('DOMContentLoaded', () => {
         queue.push(action);
         return;
       }
+      // A touch gesture can reach a sentinel before its scrollend fires.
+      settle(true);
       const position = action.index === undefined
         ? active + offset + Math.sign(action.delta)
         : action.index + offset;
@@ -126,10 +154,13 @@ document.addEventListener('DOMContentLoaded', () => {
         left: position * slideWidth(),
         behavior: reducedMotion.matches ? 'instant' : 'smooth'
       });
-      if (reducedMotion.matches) settle();
+      clearTimeout(timer);
+      timer = setTimeout(() => settle(true), 250);
+      if (reducedMotion.matches) settle(true);
     };
     slider.moveSlide = move;
     slider.addEventListener('scroll', () => {
+      scheduleImageMorph();
       clearTimeout(timer);
       // Native touch/trackpad scrolling follows the nearest slide as it moves.
       // Programmatic moves keep their destination selected throughout animation.
@@ -137,9 +168,11 @@ document.addEventListener('DOMContentLoaded', () => {
         updateDots(indexAt(Math.round(slider.scrollLeft / slideWidth())));
       }
       // scrollend is not available in every supported browser.
-      timer = setTimeout(settle, 80);
+      // Release the movement lock even when mobile snapping ends between
+      // pixels or at a different target after an interrupted animation.
+      timer = setTimeout(() => settle(true), 180);
     }, { passive: true });
-    slider.addEventListener('scrollend', settle);
+    slider.addEventListener('scrollend', () => settle());
     const interrupt = () => {
       queue = [];
       moving = false;
