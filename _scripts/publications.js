@@ -45,6 +45,24 @@ document.addEventListener("DOMContentLoaded", () => {
     if (year !== "all" && !availableYears.has(year)) year = "all";
     browser.dataset.view = view;
 
+    const member = members.find(member => member.aliases.has(normalize(author)));
+    const aliases = member?.aliases || new Set([normalize(author)]);
+    if (member && author) author = member.name;
+    // Topic choices reflect the category/year/author, never the current topic
+    // or pagination, so selecting a topic does not hide the other choices.
+    const eligible = entries.filter(entry => matchesView(entry)
+      && (!author || authors.get(entry).some(name => aliases.has(name)))
+      && (year === "all" || yearBucket(entry.dataset.year) === year));
+    const availableTopics = new Set(eligible.flatMap(entry =>
+      (entry.dataset.topics || "").split("|").filter(Boolean)));
+    if (topic !== "all" && !availableTopics.has(topic)) topic = "all";
+    for (const button of topicButtons) {
+      button.hidden = button.dataset.publicationTopic !== "all"
+        && !availableTopics.has(button.dataset.publicationTopic);
+    }
+    browser.querySelector(".publication-topics").closest("[data-filter-scroll]").hidden =
+      !topicButtons.some(button => button.dataset.publicationTopic !== "all" && !button.hidden);
+
     for (const button of viewButtons) {
       const active = button.dataset.publicationView === view;
       button.classList.toggle("active", active);
@@ -62,18 +80,13 @@ document.addEventListener("DOMContentLoaded", () => {
       button.setAttribute("aria-pressed", String(active));
     }
 
-    const member = members.find(member => member.aliases.has(normalize(author)));
-    const aliases = member?.aliases || new Set([normalize(author)]);
-    if (member && author) author = member.name;
     authorFilter.hidden = !author;
     authorFilter.textContent = author ? `Author: ${author} ×` : "";
     authorFilter.setAttribute("aria-label", `Remove author filter: ${author}`);
     reset.disabled = view === "all" && year === "all" && topic === "all" && !author;
     // Filter the full archive before slicing it into pages.
-    const matched = entries.filter(entry => matchesView(entry)
-      && (!author || authors.get(entry).some(name => aliases.has(name)))
-      && (year === "all" || yearBucket(entry.dataset.year) === year)
-      && (topic === "all" || (entry.dataset.topics || "").split("|").includes(topic)));
+    const matched = eligible.filter(entry => topic === "all"
+      || (entry.dataset.topics || "").split("|").includes(topic));
     const pages = Math.max(1, Math.ceil(matched.length / pageSize));
     page = Math.min(page, pages);
     const start = (page - 1) * pageSize;
@@ -167,19 +180,6 @@ document.addEventListener("DOMContentLoaded", () => {
       updateUrl();
     });
   }
-  browser.addEventListener("click", (event) => {
-    const tag = event.target.closest("[data-publication-tag]");
-    if (!tag || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    topic = tag.dataset.publicationTag;
-    page = 1;
-    render();
-    updateUrl();
-    browser.querySelector(".publication-topics").scrollIntoView({ block: "nearest" });
-    topicButtons.find(button => button.dataset.publicationTopic === topic)
-      ?.scrollIntoView({ block: "nearest", inline: "nearest" });
-  });
-
   const scrollers = [...browser.querySelectorAll("[data-filter-scroll]")].map(wrapper => {
     const row = wrapper.querySelector('[role="group"]');
     const previous = wrapper.querySelector(".filter-scroll-prev");

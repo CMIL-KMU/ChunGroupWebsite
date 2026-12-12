@@ -203,13 +203,15 @@
   // update info box based on query and results
   const updateInfoBox = (query, x, n) => {
     const boxes = document.querySelectorAll(infoBoxSelector);
+    const reset = document.querySelector(".news-reset");
+    if (reset) reset.disabled = !query.trim();
 
     if (query.trim()) {
       // show all info boxes
       boxes.forEach((info) => (info.style.display = ""));
 
       let info = `Showing ${x.toLocaleString()} of ${n.toLocaleString()} results<br>`;
-      info += "<a href='./'>Clear search</a>";
+      info += "<a href='./'>Reset filters</a>";
 
       // set info HTML string
       boxes.forEach((el) => (el.innerHTML = info));

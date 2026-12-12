@@ -36,7 +36,7 @@
 
   .publication-option {
     border: 1px solid transparent;
-    border-radius: var(--rounded);
+    border-radius: 999px;
     background: transparent;
     color: var(--dark-gray);
     font: inherit;
@@ -247,15 +247,6 @@
     line-height: 1.5;
     text-decoration: none;
 
-    &:hover {
-      background: var(--secondary);
-      color: var(--text);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
-    }
   }
 
   .publication-result-count {

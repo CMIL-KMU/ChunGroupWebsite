@@ -1,0 +1,6 @@
+# Stable colors shared by News filters and item labels.
+# New tags receive an automatic color; add an entry here to override it.
+lab-life: '#459675'
+conference: '#88774f'
+members: '#0e4a84'
+achievements: '#f08100'

@@ -4,7 +4,7 @@
 // Homepage specific styles
 
 .home-page {
-  --featured-shadow: drop-shadow(0 8px 12px rgb(14 47 78 / 18%));
+  --slider-shadow: drop-shadow(0 8px 12px rgb(14 47 78 / 18%));
   --raised-shadow: 0 14px 30px -8px rgb(14 47 78 / 25%), 0 3px 8px rgb(14 47 78 / 12%);
   > section.background {
     padding-top: 28px;
@@ -83,10 +83,13 @@
   white-space: nowrap;
 }
 
-#research-slider {
+#research-slider,
+#lab-life-slider {
   // A filter casts the shadow outside the scrolling viewport without clipping it.
-  filter: var(--featured-shadow);
+  filter: var(--slider-shadow);
+}
 
+#research-slider {
   .citation {
     background: var(--background);
     border: 0;
@@ -223,7 +226,7 @@
 }
 
 [data-dark="true"] .home-page {
-  --featured-shadow: drop-shadow(0 8px 14px rgb(0 0 0 / 42%));
+  --slider-shadow: drop-shadow(0 8px 14px rgb(0 0 0 / 42%));
   --raised-shadow: 0 14px 30px -8px rgb(0 0 0 / 55%), 0 3px 8px rgb(0 0 0 / 30%);
 }
 

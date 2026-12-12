@@ -13,18 +13,26 @@
 {% if tags.size > 0 or include.repo %}
   <div
     class="tags"
+    {% if include.id %}id="{{ include.id }}"{% endif %}
+    {% if include.interactive == false %}data-static-tags{% endif %}
     {% if include.repo %}
       data-repo="{{ include.repo | xml_escape }}"
     {% endif %}
   >
     {% for tag in tags %}
+      {% capture news_tag_style %}{% if include.news %}data-news-tag="{{ tag | xml_escape }}"{% if site.data.news_tag_colors[tag] %} style="--news-tag-color: {{ site.data.news_tag_colors[tag] }};"{% endif %}{% endif %}{% endcapture %}
+      {% capture tag_content %}{% if include.news %}<span class="news-tag-dot" aria-hidden="true"></span>{% endif %}{{ tag }}{% endcapture %}
+      {% if include.interactive == false %}
+      <span class="tag tag-label" {{ news_tag_style }}>{{ tag_content }}</span>
+      {% else %}
       <a
         href="{{ link | relative_url }}?search=&quot;tag: {{ tag }}&quot;"
         class="tag"
-        data-tooltip="Show items with the tag &quot;{{ tag }}&quot;"
+        {{ news_tag_style }}
       >
-        {{ tag }}
+        {{ tag_content }}
       </a>
+      {% endif %}
     {% endfor %}
   </div>
 {% endif %}

@@ -53,9 +53,6 @@
         {% unless include.hide_authors %}
         <div
           class="citation-authors"
-          {% if citation.authors.size > 10 and include.all_authors != true %}
-            data-tooltip="{{ citation.authors | join: ", " | xml_escape }}"
-          {% endif %}
           tabindex="0"
         >
           {% assign displayed_authors = citation.authors %}
@@ -135,7 +132,7 @@
             {% if include.reference_style %}
               {% include publication-tags.html tags=citation.tags %}
             {% else %}
-              {% include tags.html tags=citation.tags repo=citation.repo %}
+              {% include tags.html tags=citation.tags repo=citation.repo interactive=false %}
             {% endif %}
           {% endif %}
         {% endunless %}

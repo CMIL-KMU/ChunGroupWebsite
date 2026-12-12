@@ -21,9 +21,6 @@
         {% if include.link %}
           href="{{ include.link | relative_url | uri_escape }}"
         {% endif %}
-        {% if include.tooltip %}
-          data-tooltip="{{ include.tooltip | xml_escape }}"
-        {% endif %}
         class="card-title"
       >
         {{ include.title }}
