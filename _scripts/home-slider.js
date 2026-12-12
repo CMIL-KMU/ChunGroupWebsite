@@ -1,4 +1,5 @@
-// Keep native touch scrolling while making either end of a carousel seamless.
+// One owner for horizontal movement: pointer gestures and controls share the same
+// animation. Native momentum/snap cannot race the circular position reset.
 function scrollSlider(sliderId, direction) {
   document.getElementById(sliderId)?.moveSlide?.({ delta: direction });
 }
@@ -16,13 +17,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Keep a full cycle on either side so momentum never hits a one-card dead end.
     const offset = circular ? count : 0;
     let active = 0;
-    let moving = false;
-    let target = null;
-    let timer;
-    let watchdog;
-    let touching = false;
-    let jumpVersion = 0;
-    let queue = [];
+    let animation = null;
+    let gesture = null;
+    let suppressClick = false;
+    let lastWheel = 0;
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let morphFrame = 0;
     const drawImageMorph = () => {
@@ -80,7 +78,6 @@ document.addEventListener('DOMContentLoaded', () => {
       button.setAttribute('aria-label', `Show item ${index + 1} of ${count}`);
       button.setAttribute('aria-controls', slider.id);
       button.addEventListener('click', () => {
-        queue = [];
         move({ index });
       });
       dots.append(button);
@@ -107,104 +104,112 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     };
     const jump = position => {
-      // Forget the sentinel's snap target before relocating its identical card.
-      // Otherwise a later layout change can snap back to the old copy.
-      const version = ++jumpVersion;
-      slider.style.scrollSnapType = 'none';
-      slider.style.scrollBehavior = 'auto';
-      slider.scrollTo({ left: position * slideWidth(), behavior: 'auto' });
+      slider.scrollLeft = position * slideWidth();
       drawImageMorph();
-      requestAnimationFrame(() => {
-        if (version !== jumpVersion) return;
-        slider.style.scrollSnapType = '';
-        slider.style.scrollBehavior = '';
-      });
     };
-    const settle = (idle = false) => {
-      if (touching) return;
-      const width = slideWidth();
-      // ResizeObserver restores the same item at its new width. Do not interpret
-      // the old pixel offset as a different item while that resize is pending.
-      if (!width) return;
-      const position = Math.round(slider.scrollLeft / width);
-      // A previous instant reset can dispatch scrollend after a new move began.
-      if (!idle && moving && target !== position) return;
-      const offSnap = Math.abs(slider.scrollLeft - position * width) > 1;
-      if (!idle && offSnap) return;
-      clearTimeout(timer);
-      clearTimeout(watchdog);
-      const index = indexAt(position);
+    const finish = index => {
+      if (animation) cancelAnimationFrame(animation.frame);
+      animation = null;
       updateActive(index);
-      if (offSnap || (circular && (position < offset || position >= offset + count))) jump(index + offset);
-      moving = false;
-      target = null;
-      if (queue.length) requestAnimationFrame(() => {
-        if (!moving && queue.length) move(queue.shift());
-      });
+      jump(index + offset);
     };
-    const move = action => {
-      if (!circular) return;
-      if (touching || moving) {
-        queue.push(action);
+    const animateTo = position => {
+      const index = indexAt(position);
+      if (animation) cancelAnimationFrame(animation.frame);
+      updateDots(index);
+      const from = slider.scrollLeft;
+      const to = position * slideWidth();
+      if (reducedMotion.matches || Math.abs(to - from) < 1) {
+        finish(index);
         return;
       }
-      // A touch gesture can reach a sentinel before its scrollend fires.
-      settle(true);
-      const position = action.index === undefined
+      const state = { index, frame: 0, start: null };
+      animation = state;
+      const step = now => {
+        if (animation !== state) return;
+        if (state.start === null) state.start = now;
+        const t = Math.min(1, (now - state.start) / 280);
+        slider.scrollLeft = from + (to - from) * (1 - Math.pow(1 - t, 3));
+        drawImageMorph();
+        if (t < 1) state.frame = requestAnimationFrame(step);
+        else finish(index);
+      };
+      state.frame = requestAnimationFrame(step);
+    };
+    const move = action => {
+      if (!circular || gesture) return;
+      // Rapid controls start from the previous logical destination, never an
+      // intermediate pixel or a queue that can outlive a touch gesture.
+      if (animation) finish(animation.index);
+      animateTo(action.index === undefined
         ? active + offset + Math.sign(action.delta)
-        : action.index + offset;
-      if (position === active + offset) return;
-      target = position;
-      moving = true;
-      // Acknowledge arrow/dot/keyboard input immediately, before smooth scrolling.
-      updateDots(indexAt(position));
-      slider.scrollTo({
-        left: position * slideWidth(),
-        behavior: reducedMotion.matches ? 'instant' : 'smooth'
-      });
-      clearTimeout(timer);
-      timer = setTimeout(() => settle(true), 250);
-      // Independent of scroll events: an interrupted native smooth scroll must
-      // not hold the input queue forever, even if scrollend never arrives.
-      clearTimeout(watchdog);
-      watchdog = setTimeout(() => settle(true), 1500);
-      if (reducedMotion.matches) settle(true);
+        : action.index + offset);
     };
     slider.moveSlide = move;
-    slider.addEventListener('scroll', () => {
-      scheduleImageMorph();
-      clearTimeout(timer);
-      // Native touch/trackpad scrolling follows the nearest slide as it moves.
-      // Programmatic moves keep their destination selected throughout animation.
-      if (!moving && slideWidth() && slideWidth() === lastWidth) {
-        updateDots(indexAt(Math.round(slider.scrollLeft / slideWidth())));
+    slider.addEventListener('scroll', scheduleImageMorph, { passive: true });
+    slider.addEventListener('pointerdown', event => {
+      if (!circular || !event.isPrimary || event.button !== 0) return;
+      if (animation) finish(animation.index);
+      suppressClick = false;
+      gesture = { id: event.pointerId, x: event.clientX, y: event.clientY,
+        started: performance.now(), dx: 0, horizontal: false, index: active };
+    });
+    slider.addEventListener('pointermove', event => {
+      if (!gesture || gesture.id !== event.pointerId) return;
+      const dx = event.clientX - gesture.x;
+      const dy = event.clientY - gesture.y;
+      if (!gesture.horizontal) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+        if (Math.abs(dy) >= Math.abs(dx)) { gesture = null; return; }
+        gesture.horizontal = true;
+        slider.setPointerCapture(event.pointerId);
+        slider.classList.add('is-dragging');
       }
-      // scrollend is not available in every supported browser.
-      // Release the movement lock even when mobile snapping ends between
-      // pixels or at a different target after an interrupted animation.
-      timer = setTimeout(() => settle(true), 180);
-    }, { passive: true });
-    slider.addEventListener('scrollend', () => settle());
-    const interrupt = () => {
-      clearTimeout(timer);
-      clearTimeout(watchdog);
-      queue = [];
-      moving = false;
-      target = null;
+      event.preventDefault();
+      gesture.dx = dx;
+      // Even a long/fast drag is limited to the adjacent item.
+      const distance = Math.max(-slideWidth(), Math.min(slideWidth(), dx));
+      slider.scrollLeft = (gesture.index + offset) * slideWidth() - distance;
+      drawImageMorph();
+    });
+    const release = (event, cancelled = false) => {
+      if (!gesture || gesture.id !== event.pointerId) return;
+      const current = gesture;
+      gesture = null;
+      slider.classList.remove('is-dragging');
+      if (slider.hasPointerCapture(event.pointerId)) slider.releasePointerCapture(event.pointerId);
+      if (!current.horizontal) return;
+      suppressClick = true;
+      const distance = Math.abs(current.dx);
+      const elapsed = Math.max(1, performance.now() - current.started);
+      const commit = !cancelled && (distance >= Math.min(64, slideWidth() * 0.18)
+        || (distance >= 20 && distance / elapsed > 0.35));
+      animateTo(current.index + offset + (commit ? -Math.sign(current.dx) : 0));
     };
-    slider.addEventListener('pointerdown', interrupt, { passive: true });
-    slider.addEventListener('touchstart', () => {
-      interrupt();
-      touching = true;
-    }, { passive: true });
-    const releaseTouch = () => {
-      touching = false;
-      clearTimeout(timer);
-      timer = setTimeout(() => settle(true), 180);
-    };
-    slider.addEventListener('touchend', releaseTouch, { passive: true });
-    slider.addEventListener('touchcancel', releaseTouch, { passive: true });
-    slider.addEventListener('wheel', interrupt, { passive: true });
+    slider.addEventListener('pointerup', event => release(event));
+    slider.addEventListener('pointercancel', event => release(event, true));
+    slider.addEventListener('lostpointercapture', event => {
+      // Touch starts with implicit capture on a child image/link. Its bubbled
+      // loss when capture transfers to this viewport is not a cancelled swipe.
+      if (event.target === slider) release(event, true);
+    });
+    slider.addEventListener('click', event => {
+      if (!suppressClick) return;
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClick = false;
+    }, true);
+    slider.addEventListener('dragstart', event => event.preventDefault());
+    slider.addEventListener('wheel', event => {
+      if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+      event.preventDefault();
+      const now = performance.now();
+      const newGesture = now - lastWheel > 180;
+      lastWheel = now;
+      if (newGesture && !animation && Math.abs(event.deltaX) >= 4) {
+        move({ delta: Math.sign(event.deltaX) });
+      }
+    }, { passive: false });
     slider.addEventListener('keydown', event => {
       if (event.target !== slider) return;
       const action = {
@@ -240,9 +245,11 @@ document.addEventListener('DOMContentLoaded', () => {
     new ResizeObserver(() => {
       if (slideWidth() === lastWidth) return;
       lastWidth = slideWidth();
-      interrupt();
+      gesture = null;
+      slider.classList.remove('is-dragging');
+      const index = animation ? animation.index : active;
       updateHeight();
-      jump(active + offset);
+      finish(index);
     }).observe(slider);
     slider.querySelectorAll('img').forEach(image => image.addEventListener('load', updateHeight));
     document.fonts.ready.then(updateHeight);

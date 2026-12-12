@@ -177,7 +177,33 @@
 .publications-browser .publication-results-summary .publication-result-count {
   margin: 0;
 }
-.publications-browser .publication-reset, .publications-browser .publication-author-filter {
+.publications-browser .publication-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font: inherit;
+  font-size: var(--small);
+  cursor: pointer;
+}
+.publications-browser .publication-reset:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.publications-browser .publication-reset:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.publications-browser .publication-reset:disabled {
+  color: var(--gray);
+  cursor: default;
+  opacity: 0.6;
+}
+.publications-browser .publication-author-filter {
   padding: 8px 12px;
   min-height: 40px;
   border: 1px solid var(--light-gray);
@@ -187,7 +213,7 @@
   font-size: var(--small);
   cursor: pointer;
 }
-.publications-browser .publication-reset:disabled, .publications-browser .publication-author-filter:disabled {
+.publications-browser .publication-author-filter:disabled {
   color: var(--gray);
   cursor: default;
   opacity: 0.6;
@@ -236,11 +262,6 @@
 .publications-browser .publication-tag:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
-}
-.publications-browser .publication-years-label,
-.publications-browser .publication-topics-label {
-  margin-right: 8px;
-  color: var(--gray);
 }
 .publications-browser .publication-result-count {
   margin: 8px 0 24px;

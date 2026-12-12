@@ -141,7 +141,14 @@ header[data-big] {
 }
 @media (max-width: 700px) {
   header[data-big] {
-    padding-block: 48px;
+    padding: 64px 20px 40px;
+  }
+  header[data-big] .nav-toggle {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
   }
 }
 header[data-big] .home {

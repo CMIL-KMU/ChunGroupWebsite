@@ -21,7 +21,7 @@
 .news-pagination[hidden] {
   display: none;
 }
-.news-pagination a {
+.news-pagination a, .news-pagination .news-page-disabled {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -30,17 +30,38 @@
   padding: 6px 10px;
   border-radius: var(--rounded);
   text-decoration: none;
+  font-size: var(--small);
 }
-.news-pagination a[aria-current=page] {
+.news-pagination a[aria-current=page], .news-pagination .news-page-disabled[aria-current=page] {
   background: var(--secondary);
   font-weight: var(--bold);
 }
-.news-pagination a:hover {
+.news-pagination a:not([aria-disabled]):hover, .news-pagination .news-page-disabled:not([aria-disabled]):hover {
   background: var(--background-alt);
 }
-.news-pagination a:focus-visible {
+.news-pagination a:focus-visible, .news-pagination .news-page-disabled:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
+}
+
+.news-pagination .news-page-disabled {
+  color: var(--gray);
+  opacity: 0.35;
+}
+
+.news-pagination .news-page-arrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 600px) {
+  .news-pagination {
+    gap: 2px;
+  }
+  .news-pagination a, .news-pagination .news-page-disabled {
+    min-width: 28px;
+    padding-inline: 4px;
+  }
 }
 
 /*# sourceMappingURL=news.css.map */
