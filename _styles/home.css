@@ -318,6 +318,7 @@
 
 .slider-container {
   display: flex;
+  column-gap: 12px;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
@@ -331,6 +332,20 @@
   display: none;
 }
 
+#research-slider .citation-image,
+#lab-life-slider .lab-life-photo {
+  transform: scale(var(--image-scale, 1));
+  transform-origin: center;
+  clip-path: inset(var(--image-inset, 0%) round var(--image-radius, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #research-slider .citation-image,
+  #lab-life-slider .lab-life-photo {
+    transform: none;
+    clip-path: none;
+  }
+}
 .slide {
   scroll-snap-align: start;
   flex: 0 0 100%;
