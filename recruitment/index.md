@@ -9,8 +9,6 @@ nav:
 
 {% include section.html %}
 
-## What you could work on
-
 <p class="join-lead">Connect fundamental materials questions with new computational methods.</p>
 <div class="join-topics">
   <div><span class="join-topic-number">01</span><div><h3>Scientific AI agents</h3><p>Automated research workflows for materials screening and discovery.</p></div></div>
