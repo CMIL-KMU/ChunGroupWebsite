@@ -23,6 +23,10 @@
 .home-page .slider-wrapper {
   margin: 8px auto;
 }
+.home-page .featured-slider-wrapper {
+  width: calc(100% - 20px);
+  max-width: 830px;
+}
 .home-page .slider-container {
   align-items: flex-start;
 }
@@ -203,6 +207,8 @@
 
 #lab-life-slider .lab-life-card {
   position: relative;
+  width: 100%;
+  box-sizing: border-box;
   display: block;
   aspect-ratio: 4/3;
   min-height: 220px;
@@ -240,6 +246,8 @@
 }
 #lab-life-slider .lab-life-card .lab-life-date .home-post-meta {
   margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
 }
 #lab-life-slider .lab-life-card .lab-life-date time, #lab-life-slider .lab-life-card .lab-life-date .icon {
   color: #52606d;
@@ -318,13 +326,16 @@
 
 .slider-container {
   display: flex;
-  column-gap: 12px;
+  column-gap: 8px;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
-  width: 100%;
+  width: calc(100% + 24px);
+  padding-inline: 12px;
+  scroll-padding-inline: 12px;
+  box-sizing: border-box;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -351,7 +362,7 @@
   flex: 0 0 100%;
   width: 100%;
   box-sizing: border-box;
-  padding: 0 10px;
+  padding: 0;
 }
 
 .slider-arrow {
@@ -454,6 +465,9 @@
   }
 }
 @media (max-width: 500px) {
+  .home-page .featured-slider-wrapper {
+    width: 100%;
+  }
   .home-section-heading,
   .home-news-grid {
     width: 100%;

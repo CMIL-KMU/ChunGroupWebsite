@@ -13,11 +13,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // Include the inter-card gutter in every target and wrap calculation.
     const slideWidth = () => slides[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(slider).columnGap) || 0);
     const circular = count > 1;
-    const offset = circular ? 1 : 0;
+    // Keep a full cycle on either side so momentum never hits a one-card dead end.
+    const offset = circular ? count : 0;
     let active = 0;
     let moving = false;
     let target = null;
     let timer;
+    let watchdog;
+    let touching = false;
+    let jumpVersion = 0;
     let queue = [];
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let morphFrame = 0;
@@ -57,8 +61,8 @@ document.addEventListener('DOMContentLoaded', () => {
         copy.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
         return copy;
       };
-      slider.prepend(clone(slides[count - 1]));
-      slider.append(clone(slides[0]));
+      slider.prepend(...slides.map(clone));
+      slider.append(...slides.map(clone));
     }
 
     const dots = document.createElement('div');
@@ -105,29 +109,33 @@ document.addEventListener('DOMContentLoaded', () => {
     const jump = position => {
       // Forget the sentinel's snap target before relocating its identical card.
       // Otherwise a later layout change can snap back to the old copy.
+      const version = ++jumpVersion;
       slider.style.scrollSnapType = 'none';
       slider.style.scrollBehavior = 'auto';
       slider.scrollTo({ left: position * slideWidth(), behavior: 'auto' });
       drawImageMorph();
       requestAnimationFrame(() => {
+        if (version !== jumpVersion) return;
         slider.style.scrollSnapType = '';
         slider.style.scrollBehavior = '';
       });
     };
     const settle = (idle = false) => {
+      if (touching) return;
       const width = slideWidth();
       // ResizeObserver restores the same item at its new width. Do not interpret
       // the old pixel offset as a different item while that resize is pending.
-      if (!width || width !== lastWidth) return;
+      if (!width) return;
       const position = Math.round(slider.scrollLeft / width);
       // A previous instant reset can dispatch scrollend after a new move began.
       if (!idle && moving && target !== position) return;
       const offSnap = Math.abs(slider.scrollLeft - position * width) > 1;
       if (!idle && offSnap) return;
       clearTimeout(timer);
+      clearTimeout(watchdog);
       const index = indexAt(position);
       updateActive(index);
-      if (offSnap || (circular && (position <= 0 || position >= count + 1))) jump(index + offset);
+      if (offSnap || (circular && (position < offset || position >= offset + count))) jump(index + offset);
       moving = false;
       target = null;
       if (queue.length) requestAnimationFrame(() => {
@@ -136,7 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const move = action => {
       if (!circular) return;
-      if (moving) {
+      if (touching || moving) {
         queue.push(action);
         return;
       }
@@ -156,6 +164,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       clearTimeout(timer);
       timer = setTimeout(() => settle(true), 250);
+      // Independent of scroll events: an interrupted native smooth scroll must
+      // not hold the input queue forever, even if scrollend never arrives.
+      clearTimeout(watchdog);
+      watchdog = setTimeout(() => settle(true), 1500);
       if (reducedMotion.matches) settle(true);
     };
     slider.moveSlide = move;
@@ -174,12 +186,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
     slider.addEventListener('scrollend', () => settle());
     const interrupt = () => {
+      clearTimeout(timer);
+      clearTimeout(watchdog);
       queue = [];
       moving = false;
       target = null;
     };
     slider.addEventListener('pointerdown', interrupt, { passive: true });
-    slider.addEventListener('touchstart', interrupt, { passive: true });
+    slider.addEventListener('touchstart', () => {
+      interrupt();
+      touching = true;
+    }, { passive: true });
+    const releaseTouch = () => {
+      touching = false;
+      clearTimeout(timer);
+      timer = setTimeout(() => settle(true), 180);
+    };
+    slider.addEventListener('touchend', releaseTouch, { passive: true });
+    slider.addEventListener('touchcancel', releaseTouch, { passive: true });
     slider.addEventListener('wheel', interrupt, { passive: true });
     slider.addEventListener('keydown', event => {
       if (event.target !== slider) return;
