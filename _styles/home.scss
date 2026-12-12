@@ -29,6 +29,11 @@
     margin: 8px auto;
   }
 
+  .featured-slider-wrapper {
+    width: calc(100% - 20px);
+    max-width: 830px;
+  }
+
   .slider-container {
     align-items: flex-start;
   }
@@ -235,6 +240,8 @@
 
 #lab-life-slider .lab-life-card {
   position: relative;
+  width: 100%;
+  box-sizing: border-box;
   display: block;
   aspect-ratio: 4 / 3;
   min-height: 220px;
@@ -270,7 +277,11 @@
     backdrop-filter: blur(6px);
     pointer-events: none;
 
-    .home-post-meta { margin: 0; }
+    .home-post-meta {
+      margin: 0;
+      font-size: 0.75rem;
+      line-height: 1.4;
+    }
     time, .icon { color: #52606d; }
   }
 }
@@ -361,13 +372,18 @@
 
 .slider-container {
   display: flex;
-  column-gap: 12px;
+  column-gap: 8px;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
-  width: 100%;
+  // Web equivalent of clipToPadding=false: the scroll viewport extends
+  // into the side gutters while snap targets retain the content alignment.
+  width: calc(100% + 24px);
+  padding-inline: 12px;
+  scroll-padding-inline: 12px;
+  box-sizing: border-box;
 
   // Hide scrollbar
   &::-webkit-scrollbar {
@@ -399,7 +415,7 @@
   flex: 0 0 100%;
   width: 100%;
   box-sizing: border-box;
-  padding: 0 10px; // Gutter for card shadows
+  padding: 0; // Spacing belongs to the track, keeping the card gap exactly 8px
 }
 
 .slider-arrow {
@@ -510,6 +526,8 @@
 }
 
 @media (max-width: 500px) {
+  .home-page .featured-slider-wrapper { width: 100%; }
+
   .home-section-heading,
   .home-news-grid {
     width: 100%;
