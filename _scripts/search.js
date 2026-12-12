@@ -121,12 +121,28 @@
     nav.replaceChildren();
     nav.hidden = pages <= 1;
     nav.setAttribute('aria-label', 'News pages');
-    const addLink = (label, target, current = false) => {
-      const link = document.createElement('a');
+    const addLink = (label, target, current = false, arrow = null, disabled = false) => {
+      const link = document.createElement(disabled ? 'span' : 'a');
       const destination = new URL(location.href);
       target === 1 ? destination.searchParams.delete('page') : destination.searchParams.set('page', target);
-      link.href = destination.href;
-      link.textContent = label;
+      if (!disabled) link.href = destination.href;
+      link.setAttribute('aria-label', arrow ? label : `Page ${label}`);
+      if (arrow) {
+        link.classList.add('news-page-arrow');
+        const paths = {
+          first: 'M11 5l-7 7 7 7M20 5l-7 7 7 7',
+          previous: 'M15 5l-7 7 7 7',
+          next: 'M9 5l7 7-7 7',
+          last: 'M4 5l7 7-7 7M13 5l7 7-7 7',
+        };
+        link.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[arrow]}"/></svg>`;
+      } else link.textContent = label;
+      if (disabled) {
+        link.classList.add('news-page-disabled');
+        link.setAttribute('aria-disabled', 'true');
+        nav.append(link);
+        return;
+      }
       if (current) link.setAttribute('aria-current', 'page');
       link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -139,9 +155,15 @@
       });
       nav.append(link);
     };
-    if (page > 1) addLink('Previous', page - 1);
-    for (let number = 1; number <= pages; number++) addLink(String(number), number, number === page);
-    if (page < pages) addLink('Next', page + 1);
+    addLink('First page', 1, false, 'first', page === 1);
+    addLink('Previous page', page - 1, false, 'previous', page === 1);
+    // Keep the controls on one row even as the news archive grows.
+    const start = Math.max(1, Math.min(page - 2, pages - 4));
+    for (let number = start; number <= Math.min(pages, start + 4); number++) {
+      addLink(String(number), number, number === page);
+    }
+    addLink('Next page', page + 1, false, 'next', page === pages);
+    addLink('Last page', pages, false, 'last', page === pages);
   };
 
   // highlight search terms

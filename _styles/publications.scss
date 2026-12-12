@@ -183,7 +183,24 @@
     .publication-result-count { margin: 0; }
   }
 
-  .publication-reset, .publication-author-filter {
+  .publication-reset {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 6px 0;
+    border: 0;
+    background: transparent;
+    color: var(--primary);
+    font: inherit;
+    font-size: var(--small);
+    cursor: pointer;
+    &:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
+    &:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    &:disabled { color: var(--gray); cursor: default; opacity: 0.6; }
+  }
+
+  .publication-author-filter {
     padding: 8px 12px;
     min-height: 40px;
     border: 1px solid var(--light-gray);
@@ -239,12 +256,6 @@
       outline: 2px solid var(--primary);
       outline-offset: 2px;
     }
-  }
-
-  .publication-years-label,
-  .publication-topics-label {
-    margin-right: 8px;
-    color: var(--gray);
   }
 
   .publication-result-count {

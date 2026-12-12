@@ -39,7 +39,6 @@ selected_publications:
     <button type="button" class="filter-scroll-prev" aria-label="Scroll years left" aria-controls="publication-years-row" hidden>‹</button>
     <button type="button" class="filter-scroll-next" aria-label="Scroll years right" aria-controls="publication-years-row" hidden>›</button>
   <div id="publication-years-row" class="publication-years" role="group" aria-label="Publication year">
-    <span class="publication-years-label">{% include t.html key="publications.year" %}</span>
     <button type="button" class="publication-year publication-option active" data-publication-year="all" aria-pressed="true" aria-controls="publication-results">{% include t.html key="publications.all_years" %}</button>
     {% assign has_older_publications = false %}
     {% for year in publication_years %}
@@ -60,7 +59,6 @@ selected_publications:
     <button type="button" class="filter-scroll-prev" aria-label="Scroll topics left" aria-controls="publication-topics-row" hidden>‹</button>
     <button type="button" class="filter-scroll-next" aria-label="Scroll topics right" aria-controls="publication-topics-row" hidden>›</button>
   <div id="publication-topics-row" class="publication-topics" role="group" aria-label="Publication topics">
-    <span class="publication-topics-label">{% include t.html key="publications.topics" %}</span>
     <button type="button" class="publication-topic publication-option active" data-publication-topic="all" aria-pressed="true" aria-controls="publication-results">{% include t.html key="publications.all_topics" %}</button>
     {% for topic in site.data.publication_topics %}
       <button type="button" class="publication-topic publication-option" data-publication-topic="{{ topic.id }}" aria-pressed="false" aria-controls="publication-results" style="--topic-color: {{ topic.color }};"><span class="publication-topic-dot" aria-hidden="true"></span>{{ topic.en | xml_escape }}</button>
@@ -70,7 +68,7 @@ selected_publications:
   </div>
   <div class="publication-results-summary">
     <p class="publication-result-count" role="status" aria-live="polite" aria-atomic="true"></p>
-    <button type="button" class="publication-reset" disabled>Reset filters</button>
+    <button type="button" class="publication-reset" disabled>{% include icon.html icon="fa-solid fa-arrow-rotate-left" %} Reset filters</button>
   </div>
   <button type="button" class="publication-author-filter" hidden></button>
   <div id="publication-results">

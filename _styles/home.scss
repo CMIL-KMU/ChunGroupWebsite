@@ -373,11 +373,11 @@
 .slider-container {
   display: flex;
   column-gap: 8px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
+  overflow: hidden;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  touch-action: pan-y pinch-zoom;
+  overscroll-behavior-x: contain;
   // Web equivalent of clipToPadding=false: the scroll viewport extends
   // into the side gutters while snap targets retain the content alignment.
   width: calc(100% + 24px);
@@ -411,7 +411,7 @@
 }
 
 .slide {
-  scroll-snap-align: start;
+  scroll-snap-align: none;
   flex: 0 0 100%;
   width: 100%;
   box-sizing: border-box;
@@ -548,3 +548,5 @@
     padding: 0;
   }
 }
+
+.slider-container.is-dragging { cursor: grabbing; user-select: none; }

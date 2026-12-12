@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
   try {
     const source = fs.readFileSync('_styles/home.scss','utf8');
     const morphStyles = source.match(/#research-slider \.citation-image,[\s\S]*?\n}\n\n@media \(prefers-reduced-motion: reduce\)[\s\S]*?\n}/)[0];
-    const css = `.slider-wrapper{width:min(90vw,850px)}.slider-container{display:flex;overflow:auto;gap:8px;scroll-snap-type:x mandatory}.slide{flex:0 0 100%;scroll-snap-align:start}.citation,.post-excerpt{height:240px}.citation-image,.lab-life-photo{display:block;height:160px;background:#ddd}` + morphStyles;
+    const css = `.slider-wrapper{width:min(90vw,850px)}.slider-container{display:flex;overflow:hidden;gap:8px;scroll-snap-type:none}.slide{flex:0 0 100%;scroll-snap-align:none}.citation,.post-excerpt{height:240px}.citation-image,.lab-life-photo{display:block;height:160px;background:#ddd}` + morphStyles;
     for (const width of [390, 1440]) for (const id of ['research-slider','lab-life-slider']) for (const reduced of [false,true]) {
       const page = await browser.newPage();
       await page.setViewport({width,height:900,isMobile:width===390,hasTouch:width===390});
