@@ -12,7 +12,7 @@
     for (const row of rows) {
       // get props from tag row
       const repo = row.dataset.repo.trim();
-      const link = row.dataset.link.trim();
+      const link = (row.dataset.link || location.pathname).trim();
 
       // get tags from github
       if (!repo) continue;
@@ -26,11 +26,11 @@
 
       // add tags to row
       for (const tag of tags) {
-        const a = document.createElement("a");
+        const a = document.createElement(row.hasAttribute("data-static-tags") ? "span" : "a");
         a.classList.add("tag");
         a.innerHTML = tag;
-        a.href = `${link}?search="tag: ${tag}"`;
-        a.dataset.tooltip = `Show items with the tag "${tag}"`;
+        if (a.tagName === "A") a.href = `${link}?search="tag: ${tag}"`;
+        else a.classList.add("tag-label");
         row.append(a);
       }
 

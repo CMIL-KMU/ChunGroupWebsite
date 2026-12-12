@@ -29,7 +29,7 @@
 }
 .publications-browser .publication-option {
   border: 1px solid transparent;
-  border-radius: var(--rounded);
+  border-radius: 999px;
   background: transparent;
   color: var(--dark-gray);
   font: inherit;
@@ -254,14 +254,6 @@
   font-size: 12px;
   line-height: 1.5;
   text-decoration: none;
-}
-.publications-browser .publication-tag:hover {
-  background: var(--secondary);
-  color: var(--text);
-}
-.publications-browser .publication-tag:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
 }
 .publications-browser .publication-result-count {
   margin: 8px 0 24px;

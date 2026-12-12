@@ -52,8 +52,21 @@ h6 {
 }
 
 :where(h1, h2, h3, h4, h5, h6) > .icon {
-  margin-right: 1em;
+  margin-right: 12px;
   color: var(--light-gray);
+}
+
+main h1:has(> .icon) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+main h1:has(> .icon) > .icon {
+  flex-shrink: 0;
+  margin: 0;
+  font-size: 0.8em;
+  color: var(--primary);
 }
 
 /*# sourceMappingURL=heading.css.map */

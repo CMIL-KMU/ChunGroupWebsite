@@ -22,13 +22,23 @@
   transition: background var(--transition), color var(--transition);
 }
 
-.tag:hover {
+a.tag:hover {
   background: var(--light-gray);
 }
 
-.tag[data-active] {
+a.tag[data-active] {
   background: var(--accent);
   color: var(--contrast-text);
+}
+
+.tag.tag-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  background: var(--background-alt);
+  color: var(--dark-gray);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 /*# sourceMappingURL=tags.css.map */
