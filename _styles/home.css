@@ -76,11 +76,15 @@
   filter: var(--slider-shadow);
 }
 
+#research-slider .citation,
+#lab-life-slider .lab-life-card {
+  box-shadow: 0 2px 5px var(--overlay);
+}
+
 #research-slider .citation {
   background: var(--background);
   border: 0;
   border-radius: 8px;
-  box-shadow: 0 2px 5px var(--overlay);
 }
 #research-slider .citation-image {
   background: #fff;
@@ -216,7 +220,6 @@
   min-height: 220px;
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: none;
 }
 #lab-life-slider .lab-life-card .lab-life-photo {
   position: absolute;
