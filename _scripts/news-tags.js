@@ -7,6 +7,16 @@ document.addEventListener('DOMContentLoaded', () => {
     tag.style.setProperty('--news-tag-color', `hsl(${hash % 360} 45% 43%)`);
   }
 
+  const params = new URLSearchParams(location.search);
+  for (const link of document.querySelectorAll('.post-nav a')) {
+    const target = new URL(link.href);
+    const back = link.classList.contains('post-list-link');
+    for (const [key, listKey] of [['newsSearch', 'search'], ['newsPage', 'page']]) {
+      if (params.has(key)) target.searchParams.set(back ? listKey : key, params.get(key));
+    }
+    link.href = target.href;
+  }
+
   const wrapper = document.querySelector('.news-filters');
   if (!wrapper) return;
   const row = wrapper.querySelector('.tags');

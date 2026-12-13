@@ -19,6 +19,9 @@
       data-repo="{{ include.repo | xml_escape }}"
     {% endif %}
   >
+    {% if include.news and include.interactive != false %}
+      <a class="tag" data-all-tags href="{{ '/news/' | relative_url }}">All tags</a>
+    {% endif %}
     {% for tag in tags %}
       {% capture news_tag_style %}{% if include.news %}data-news-tag="{{ tag | xml_escape }}"{% if site.data.news_tag_colors[tag] %} style="--news-tag-color: {{ site.data.news_tag_colors[tag] }};"{% endif %}{% endif %}{% endcapture %}
       {% capture tag_content %}{% if include.news %}<span class="news-tag-dot" aria-hidden="true"></span>{% endif %}{{ tag }}{% endcapture %}

@@ -1,18 +1,17 @@
-<div class="post-nav">
-  <span>
-    {% if include.post.previous %}
-      {% include icon.html icon="fa-solid fa-angle-left" %} {% include t.html key="news.previous" %}<br>
-      <a href="{{ include.post.previous.url | relative_url }}">
-        {{ include.post.previous.title }}
-      </a>
-    {% endif %}
-  </span>
-  <span>
-    {% if include.post.next %}
-      {% include t.html key="news.next" %} {% include icon.html icon="fa-solid fa-angle-right" %}<br>
-      <a href="{{ include.post.next.url | relative_url }}">
-        {{ include.post.next.title }}
-      </a>
-    {% endif %}
-  </span>
-</div>
+<nav class="post-nav" aria-label="News navigation">
+  {% if include.post.previous %}
+    <a rel="prev" href="{{ include.post.previous.url | relative_url }}">
+      <i class="fa-solid fa-angle-left" aria-hidden="true"></i>
+      {% include t.html key="news.previous" %}
+    </a>
+  {% endif %}
+  <a class="post-list-link" href="{{ '/news/' | relative_url }}">
+    <i class="fa-solid fa-list" aria-hidden="true"></i> Back to News
+  </a>
+  {% if include.post.next %}
+    <a rel="next" href="{{ include.post.next.url | relative_url }}">
+      {% include t.html key="news.next" %}
+      <i class="fa-solid fa-angle-right" aria-hidden="true"></i>
+    </a>
+  {% endif %}
+</nav>

@@ -10,8 +10,6 @@
   const searchBoxSelector = ".search-box";
   // results info box element
   const infoBoxSelector = ".search-info";
-  // tags element
-  const tagSelector = ".tag";
   const newsMobile = matchMedia("(max-width: 600px)");
 
   // split search query into terms, phrases, and tags
@@ -114,6 +112,15 @@
     const visible = new Set(posts.slice((page - 1) * size, page * size));
     list.querySelectorAll('.post-excerpt').forEach(post => {
       post.closest('.post-excerpt-container').hidden = !visible.has(post);
+    });
+    // Carry only list filters to post pages, including when opened in a new tab.
+    list.querySelectorAll('.post-excerpt-image, .post-excerpt-text > a').forEach(link => {
+      const post = new URL(link.href);
+      if (query) post.searchParams.set('newsSearch', query);
+      else post.searchParams.delete('newsSearch');
+      if (page > 1) post.searchParams.set('newsPage', page);
+      else post.searchParams.delete('newsPage');
+      link.href = post.href;
     });
     const first = posts.length ? (page - 1) * size + 1 : 0;
     const last = Math.min(page * size, posts.length);
@@ -226,11 +233,12 @@
   // update tags based on query
   const updateTags = (query) => {
     const { tags } = splitQuery(query);
-    document.querySelectorAll(tagSelector).forEach((tag) => {
-      // set active if tag is in query
-      if (tags.includes(normalizeTag(tag.innerText)))
-        tag.setAttribute("data-active", "");
-      else tag.removeAttribute("data-active");
+    document.querySelectorAll('a.tag').forEach(tag => {
+      const active = tag.hasAttribute('data-all-tags')
+        ? !query.trim() : tags.includes(normalizeTag(tag.innerText));
+      tag.toggleAttribute('data-active', active);
+      if (active) tag.setAttribute('aria-current', 'true');
+      else tag.removeAttribute('aria-current');
     });
   };
 
