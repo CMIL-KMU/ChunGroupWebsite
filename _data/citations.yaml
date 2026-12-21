@@ -1,5 +1,20 @@
 # DO NOT EDIT, GENERATED AUTOMATICALLY
 
+- id: ZrnibVwAAAAJ:HDshCWvjkbEC
+  title: Method for predicting potential energy of multicomponent materials
+  authors:
+  - HAN Byungchan
+  - NOH Seunghyo
+  - C Hoje
+  publisher: US Patent 12,810,969, 2026
+  date: '2026-01-01'
+  link: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ZrnibVwAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=ZrnibVwAAAAJ:HDshCWvjkbEC
+  gsid: ZrnibVwAAAAJ
+  plugin: sources.py
+  file: sources.yaml
+  tags:
+  - machine learning
+  type: patent
 - id: doi:10.1002/adfm.78191
   title: "Designing Vanadium\u2010Based Oxide Electrocatalysts for Water Splitting:\
     \ Experimental and Mechanistic Insights with Machine Learning"
@@ -210,21 +225,6 @@
   tags:
   - machine learning
   type: paper
-- id: ZrnibVwAAAAJ:HDshCWvjkbEC
-  title: Method for predicting potential energy of multicomponent materials
-  authors:
-  - HAN Byungchan
-  - NOH Seunghyo
-  - C Hoje
-  publisher: US Patent App. 18/522,562, 2024
-  date: '2024-01-01'
-  link: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=ZrnibVwAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=ZrnibVwAAAAJ:HDshCWvjkbEC
-  gsid: ZrnibVwAAAAJ
-  plugin: sources.py
-  file: sources.yaml
-  tags:
-  - machine learning
-  type: patent
 - id: doi:10.1021/acs.chemmater.4c01879
   title: Unveiling the Local Strain-Induced Structural Degradation Mechanisms in Li
     Excess Manganese Cathodes
