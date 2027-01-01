@@ -49,7 +49,15 @@
 
 <title>{{ fulltitle }}</title>
 
-<link rel="icon" href="{{ icon }}">
+{% comment %}
+  Favicon set from the CMi brand kit; the files sit at the site root.
+  favicon.svg switches its own colours for light and dark browser chrome.
+  The ?v= suffix makes browsers drop the icon they cached for the old logo.
+{% endcomment %}
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=icon" sizes="16x16 32x32 48x48 64x64 256x256">
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}?v=icon" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png' | relative_url }}?v=icon">
+<link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}?v=icon">
 
 <meta name="title" content="{{ title }}">
 <meta name="description" content="{{ description }}">
