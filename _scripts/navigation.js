@@ -44,8 +44,5 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".nav-toggle").forEach(toggle => {
     toggle.addEventListener("change", () => closeOthers());
   });
-  document.querySelector(".mini-nav")?.addEventListener("navigationhide", event => {
-    menus.forEach(menu => { if (event.currentTarget.contains(menu.element)) setOpen(menu, false); });
-  });
   mobile.addEventListener("change", () => closeOthers());
 });
