@@ -2,7 +2,6 @@
 ---
 
 header nav > a[aria-current],
-.mini-nav nav > a[aria-current],
 .nav-team-link[aria-current] {
   color: var(--primary);
   font-weight: 700;
@@ -48,8 +47,7 @@ header nav > a[aria-current],
   &:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 }
 
-header .nav-submenu,
-.mini-nav .nav-submenu {
+header .nav-submenu {
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
@@ -83,8 +81,7 @@ header .nav-submenu,
 .nav-team.is-open > .nav-submenu { display: flex; }
 
 @media (max-width: 700px) {
-  header .nav-team,
-  .mini-nav .nav-team {
+  header .nav-team {
     justify-content: flex-end;
     flex-direction: column;
     align-items: flex-end;
@@ -122,14 +119,4 @@ header .nav-submenu,
       &::before { display: none; }
     }
   }
-  header[data-big] .nav-toggle { align-self: flex-end; }
-}
-
-// The lab name is the Home link, including in the compact menu after scrolling.
-header .home[aria-current="page"] .title,
-.mini-nav-home[aria-current="page"] .title {
-  text-decoration: underline;
-  text-decoration-color: var(--primary);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 8px;
 }

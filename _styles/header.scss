@@ -1,9 +1,6 @@
 ---
 ---
 
-$logo-big: 80px;
-$logo: 40px;
-$big-padding: 100px;
 $collapse: 700px;
 $sticky: true;
 
@@ -38,40 +35,12 @@ header a {
   max-width: 100%;
 }
 
-.logo {
-  height: $logo;
-  flex-shrink: 0;
-}
-
-// keep the mark's proportions: without this the flex parent squeezes the
-// element horizontally while the image still fills its height
-.logo > * {
-  width: auto;
-  height: 100%;
-  max-width: none;
-  flex-shrink: 0;
-}
-
-.title-text {
-  display: flex;
-  justify-content: flex-start;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 5px;
-  min-width: 0;
-  font-family: var(--title);
-  text-align: left;
-}
-
-.title {
-  font-size: var(--large);
-  font-weight: var(--bold);
-  letter-spacing: var(--track-tight);
-}
-
-.subtitle {
-  opacity: 0.65;
-  font-weight: var(--thin);
+.lab-logo {
+  display: block;
+  width: 166px;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
 }
 
 .nav-toggle {
@@ -143,56 +112,5 @@ header {
     .nav-toggle:not(:checked) + nav {
       display: none;
     }
-  }
-}
-
-header[data-big] {
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  padding: $big-padding 20px;
-
-  @media (min-width: ($collapse + 1px)) {
-    padding-bottom: 28px;
-  }
-
-  @media (max-width: $collapse) {
-    padding: 64px 20px 40px;
-
-    .nav-toggle {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      width: 44px;
-      height: 44px;
-    }
-  }
-
-  @if $sticky {
-    top: unset;
-  }
-
-  .home {
-    flex-direction: column;
-    flex-grow: 0;
-  }
-
-  .logo {
-    height: $logo-big;
-    flex-shrink: 0;
-  }
-
-  .title-text {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .title {
-    font-size: var(--xxl);
-  }
-
-  .subtitle {
-    font-size: var(--large);
   }
 }
