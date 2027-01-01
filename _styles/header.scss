@@ -11,7 +11,9 @@ header {
   flex-wrap: wrap;
   gap: 20px;
   padding: 20px;
-  box-shadow: var(--shadow);
+  background: var(--background);
+  color: var(--text);
+  border-bottom: 1px solid var(--light-gray);
 
   @if $sticky {
     position: sticky !important;
@@ -77,8 +79,6 @@ nav {
   flex-wrap: wrap;
   gap: 10px;
   font-family: var(--heading);
-  // the nav sits on a dark photo, where regular weight reads as thin; 500 is
-  // what the reference site uses and it holds up against the background
   font-weight: var(--semi-bold);
   font-size: var(--large);
   letter-spacing: 0;

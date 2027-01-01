@@ -1,10 +1,6 @@
-{% assign image = page.header | default: site.header %}
-{% assign dark = page.header-dark | is_nil: site.header-dark | is_nil: true %}
-
-<header class="background" style="--image: url('{{ image | relative_url | uri_escape }}')" {% if dark==true or
-    dark==false %} data-dark="{{ dark }}" {% endif %}>
+<header data-dark="false">
     <a href="{{ "/" | relative_url }}" class="home"{% if page.url == "/" %} aria-current="page"{% endif %}>
-        <img class="lab-logo" src="{{ '/images/logos/CMiLab-01_Wordmark-On-Dark.svg' | relative_url }}" width="988" height="240" alt="CMiLab">
+        <img class="lab-logo" src="{{ '/images/logos/CMiLab-01_Wordmark-On-Light.svg' | relative_url }}" width="988" height="240" alt="CMiLab">
     </a>
 
     <input class="nav-toggle" type="checkbox" aria-label="show/hide nav">
