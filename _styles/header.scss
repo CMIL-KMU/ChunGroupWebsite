@@ -4,13 +4,18 @@
 $collapse: 700px;
 $sticky: true;
 
+header, footer {
+  --site-gutter: max(clamp(24px, 4vw, 64px), calc((100% - 1200px) / 2));
+  @media (max-width: $collapse) { --site-gutter: 20px; }
+}
+
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 20px;
-  padding: 20px;
+  padding: 20px var(--site-gutter);
   background: var(--background);
   color: var(--text);
   border-bottom: 1px solid var(--light-gray);
@@ -21,6 +26,8 @@ header {
     z-index: 10 !important;
   }
 }
+
+header nav > a:last-child { padding-right: 0; }
 
 header a {
   color: var(--text);

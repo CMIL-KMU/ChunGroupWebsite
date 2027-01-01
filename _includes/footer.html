@@ -1,5 +1,4 @@
 {% assign footer_pi = site.members | where: "role", "principal-investigator" | first %}
-{% assign footer_pages = site.pages | where_exp: "item", "item.nav" | sort: "nav.order" %}
 <footer data-dark="true">
   <div class="footer-inner">
     <div class="footer-brand">
@@ -12,13 +11,6 @@
         Room 413, Science Building<br>
         Seoul, Korea
       </address>
-    </div>
-    <div class="footer-links" role="navigation" aria-label="Footer navigation">
-      <span class="footer-label">Navigation</span>
-      <a href="{{ '/' | relative_url }}">Home</a>
-      {% for item in footer_pages %}
-        <a href="{{ item.dir | relative_url }}">{{ item.title | xml_escape }}</a>
-      {% endfor %}
     </div>
     <div class="footer-contact">
       <span class="footer-label">Contact &amp; links</span>
