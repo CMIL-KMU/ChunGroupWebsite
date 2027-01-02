@@ -40,10 +40,14 @@ header {
 }
 
 .header-affiliation {
+  justify-self: start;
   color: #4b6079;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.015em;
+}
+.header-affiliation:first-of-type {
+  margin-inline-start: 2px;
 }
 .header-affiliation:last-of-type {
   justify-self: end;
