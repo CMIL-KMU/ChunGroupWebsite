@@ -14,7 +14,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const draw = () => {
       if (mobile.matches) return;
       const focus = nav.querySelector(":focus-visible");
-      const target = hovered || items.find(item => item.contains(focus));
+      const target = hovered || items.find(item => item.contains(focus))
+        || items.find(item => item.hasAttribute("aria-current")
+          || item.querySelector('.nav-team-toggle[data-current="true"]'));
       if (!target || target.classList.contains("nav-join")) {
         nav.style.setProperty("--line-visible", "0");
         return;

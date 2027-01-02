@@ -1,16 +1,17 @@
 {% assign footer_pi = site.members | where: "role", "principal-investigator" | first %}
 <footer data-dark="true">
   <div class="footer-inner">
+    <a class="footer-logo" href="{{ '/' | relative_url }}">
+      <img src="{{ '/images/logos/CMiLab-02_Horizontal-On-Dark.svg' | relative_url }}" width="1340" height="320" alt="CMiLab">
+    </a>
     <div class="footer-brand">
-      <a href="{{ '/' | relative_url }}">
-        <img src="{{ '/images/logos/CMiLab-02_Horizontal-On-Dark.svg' | relative_url }}" width="1340" height="320" alt="CMiLab">
-      </a>
       <strong>Computational Materials Intelligence Lab</strong>
       <address>
         Department of Chemistry, Kookmin University<br>
         Room 413, Science Building<br>
         Seoul, Korea
       </address>
+      <span class="footer-copyright">&copy; 2026 {{ site.title }}</span>
     </div>
     <div class="footer-contact">
       <span class="footer-label">Contact &amp; links</span>
@@ -19,7 +20,6 @@
         <a href="{{ footer_pi.links.google-scholar | xml_escape }}">Google Scholar ↗</a>
       {% endif %}
       <a href="https://github.com/{{ site.links.github }}">GitHub ↗</a>
-      <span>&copy; 2026 {{ site.title }}</span>
       <input type="checkbox" class="dark-toggle" aria-label="Toggle dark mode" oninput="onDarkToggleChange(event)">
     </div>
   </div>
