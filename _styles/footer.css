@@ -19,18 +19,35 @@ footer a:hover, footer a:focus-visible {
 .footer-inner {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 32px;
+  gap: 14px 32px;
+  align-items: baseline;
 }
 
-.footer-brand img {
+.footer-logo {
+  grid-column: 1/-1;
+  justify-self: start;
+}
+.footer-logo img {
   display: block;
-  width: 142px;
+  width: 163.3px;
   height: auto;
 }
+
+.footer-brand strong, .footer-label {
+  color: white;
+  font-weight: 700;
+  line-height: 22px;
+}
+
 .footer-brand strong {
   display: block;
-  color: white;
+  font-size: 16px;
+  text-wrap: balance;
+}
+.footer-brand .footer-copyright {
+  display: block;
   margin-top: 14px;
+  font-size: 13px;
 }
 .footer-brand address {
   margin-top: 10px;
@@ -38,10 +55,9 @@ footer a:hover, footer a:focus-visible {
 }
 
 .footer-label {
-  margin-bottom: 10px;
-  font-size: 11px;
-  font-weight: var(--bold);
-  letter-spacing: 0.12em;
+  margin-bottom: 3px;
+  font-size: 14px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -53,9 +69,6 @@ footer a:hover, footer a:focus-visible {
   text-align: right;
   overflow-wrap: anywhere;
 }
-.footer-contact > span:not(.footer-label) {
-  margin-top: 10px;
-}
 .footer-contact .dark-toggle {
   margin-top: 6px;
 }
@@ -63,19 +76,23 @@ footer a:hover, footer a:focus-visible {
 @media (max-width: 700px) {
   footer {
     padding-block: 32px;
-    font-size: 13px;
   }
   .footer-inner {
     grid-template-columns: 1fr;
-    gap: 24px;
+    row-gap: 14px;
   }
   .footer-contact {
+    margin-top: 10px;
     align-items: flex-start;
     text-align: left;
     gap: 10px;
   }
+  .footer-brand strong {
+    font-size: 15px;
+  }
   .footer-label {
-    margin-bottom: 2px;
+    margin-bottom: 0;
+    font-size: 13px;
   }
 }
 

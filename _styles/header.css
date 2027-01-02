@@ -41,16 +41,13 @@ header {
 
 .header-affiliation {
   justify-self: start;
+  text-align: left;
+  line-height: 1.45;
+  margin-inline-start: 2px;
   color: #4b6079;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.015em;
-}
-.header-affiliation:first-of-type {
-  margin-inline-start: 2px;
-}
-.header-affiliation:last-of-type {
-  justify-self: end;
 }
 
 header a {
@@ -60,6 +57,28 @@ header a {
 
 header .home {
   grid-area: 1/2;
+}
+
+header .header-database {
+  grid-area: 1/3;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -11px;
+  border-radius: 50%;
+  color: var(--primary);
+}
+header .header-database:hover, header .header-database:focus-visible {
+  background: var(--secondary);
+}
+@media (max-width: 700px) {
+  header .header-database {
+    grid-area: 1/1;
+    justify-self: start;
+    margin: 0 0 0 -7px;
+  }
 }
 
 .lab-logo {
