@@ -1,13 +1,56 @@
-header nav > a[aria-current],
-.nav-team-link[aria-current] {
+header nav > a:not(.nav-join)[aria-current] {
   color: var(--primary);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 8px;
 }
 
+header nav .nav-join {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 5px 0 16px;
+  height: 37px;
+  border-radius: 24px;
+  background: #173d68;
+  color: white;
+}
+header nav .nav-join svg {
+  padding: 5px;
+  border-radius: 50%;
+  background: white;
+  color: #153f70;
+}
+header nav .nav-join:hover, header nav .nav-join:focus-visible, header nav .nav-join[aria-current] {
+  background: #1763aa;
+  color: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  header nav .nav-join svg {
+    transition: transform 180ms ease;
+  }
+  header nav .nav-join:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (min-width: 701px) {
+  header nav::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    width: var(--line-width, 0px);
+    transform: translateX(var(--line-left, 0px));
+    opacity: var(--line-visible, 0);
+    height: 2px;
+    border-radius: 2px;
+    background: var(--primary);
+    pointer-events: none;
+  }
+}
+@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+  header nav::after {
+    transition: transform 220ms ease, width 220ms ease, opacity 120ms;
+  }
+}
 .nav-team {
   position: relative;
   display: flex;
@@ -15,31 +58,22 @@ header nav > a[aria-current],
   flex-wrap: wrap;
 }
 
-.nav-team-link {
-  padding: 5px;
-  white-space: nowrap;
-}
-
-.nav-team-link:hover {
-  color: var(--primary);
-}
-
-.nav-team-toggle-label {
-  display: none;
-}
-
 .nav-team-toggle {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  width: 28px;
-  height: 32px;
-  padding: 0;
+  min-height: 32px;
+  gap: 16px;
+  padding: 5px 10px 5px 5px;
+  font: inherit;
   border: 0;
   border-radius: 4px;
   background: transparent;
   color: inherit;
   cursor: pointer;
+}
+.nav-team-toggle:hover, .nav-team-toggle:focus-visible, .nav-team-toggle[aria-expanded=true], .nav-team-toggle[data-current=true] {
+  color: var(--primary);
 }
 .nav-team-toggle::after {
   content: "";
@@ -51,10 +85,6 @@ header nav > a[aria-current],
 }
 .nav-team-toggle[aria-expanded=true]::after {
   transform: translateY(2px) rotate(225deg);
-}
-.nav-team-toggle:hover {
-  color: var(--primary);
-  background: var(--secondary);
 }
 .nav-team-toggle:focus-visible {
   outline: 2px solid var(--primary);
@@ -94,9 +124,6 @@ header .nav-submenu a:hover, header .nav-submenu a[aria-current] {
   color: var(--primary);
   background: var(--secondary);
 }
-header .nav-submenu a[aria-current] {
-  font-weight: 700;
-}
 header .nav-submenu a:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: -2px;
@@ -107,49 +134,31 @@ header .nav-submenu a:focus-visible {
 }
 
 @media (max-width: 700px) {
-  header .nav-team {
-    justify-content: flex-end;
-    flex-direction: column;
-    align-items: flex-end;
-  }
-  header .nav-team .nav-team-link {
-    display: none;
-  }
   header .nav-team .nav-team-toggle {
-    width: auto;
     min-height: 44px;
     gap: 8px;
     padding: 5px;
-    font: inherit;
-  }
-  header .nav-team .nav-team-toggle .nav-team-toggle-label {
-    display: inline;
-  }
-  header .nav-team .nav-team-toggle[data-current=true] {
-    color: var(--primary);
-    font-weight: 700;
-  }
-  header .nav-team .nav-team-toggle[data-current=true] .nav-team-toggle-label {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 8px;
   }
   header .nav-team .nav-submenu {
-    position: static;
-    flex-basis: auto;
-    min-width: 0;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    flex-direction: row;
     width: max-content;
-    align-self: flex-end;
-    margin: 4px 0 0;
-    padding: 0 0 0 12px;
-    border: 0;
-    border-left: 1px solid var(--light-gray);
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
+    padding: 3px;
+    border-radius: 999px;
+    box-shadow: 0 4px 16px rgba(23, 61, 104, 0.1490196078);
   }
   header .nav-team .nav-submenu::before {
     display: none;
+  }
+  header .nav-team .nav-submenu a {
+    display: grid;
+    place-items: center;
+    min-width: 56px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
   }
 }
 

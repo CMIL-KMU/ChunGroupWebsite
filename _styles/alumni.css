@@ -49,6 +49,7 @@
 }
 
 .alumni-empty {
+  text-align: center;
   color: var(--gray);
 }
 
