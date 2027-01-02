@@ -24,11 +24,10 @@ footer {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 14px 32px;
-  align-items: baseline;
+  align-items: start;
 }
 
 .footer-logo {
-  grid-column: 1 / -1;
   justify-self: start;
   img { display: block; width: 163.3px; height: auto; }
 }
@@ -53,6 +52,7 @@ footer {
 }
 
 .footer-contact {
+  grid-area: 1 / 2 / span 2;
   display: flex;
   flex-direction: column;
   gap: 7px;
@@ -65,7 +65,7 @@ footer {
 @media (max-width: 700px) {
   footer { padding-block: 32px; }
   .footer-inner { grid-template-columns: 1fr; row-gap: 14px; }
-  .footer-contact { margin-top: 10px; align-items: flex-start; text-align: left; gap: 10px; }
+  .footer-contact { grid-area: auto; margin-top: 10px; align-items: flex-start; text-align: left; gap: 10px; }
   .footer-brand strong { font-size: 15px; }
   .footer-label { margin-bottom: 0; font-size: 13px; }
 }

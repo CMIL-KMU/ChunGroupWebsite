@@ -1,6 +1,6 @@
 <header data-dark="false">
     <div class="header-brand">
-        <span class="header-affiliation">Department of Chemistry<br>Kookmin University</span>
+        <a class="header-affiliation" href="https://cms.kookmin.ac.kr/" target="_blank" rel="noopener noreferrer" aria-label="Department of Chemistry, Kookmin University (opens in a new tab)">Department of Chemistry<br>Kookmin University</a>
         <a href="{{ "/" | relative_url }}" class="home"{% if page.url == "/" %} aria-current="page"{% endif %}>
             <img class="lab-logo" src="{{ '/images/logos/CMiLab-01_Wordmark-On-Light.svg' | relative_url }}" width="988" height="240" alt="CMiLab">
         </a>
@@ -9,6 +9,7 @@
                 <ellipse cx="12" cy="5.5" rx="8.5" ry="3.5"/>
                 <path d="M3.5 5.5v13a8.5 3.5 0 0 0 17 0v-13M3.5 12a8.5 3.5 0 0 0 17 0"/>
             </svg>
+            <span>Database</span>
         </a>
 
         <input class="nav-toggle" type="checkbox" aria-label="show/hide nav">
