@@ -37,10 +37,13 @@ header {
 }
 
 .header-affiliation {
+  justify-self: start;
   color: #4b6079;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: .015em;
+  // Match the transparent inset of the 142px footer wordmark.
+  &:first-of-type { margin-inline-start: 2px; }
   &:last-of-type { justify-self: end; }
 }
 
