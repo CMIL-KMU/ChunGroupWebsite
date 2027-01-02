@@ -87,23 +87,27 @@ header nav .nav-join {
 header .nav-submenu {
   position: absolute;
   top: calc(100% + 8px);
-  left: 0;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 12;
   display: none;
-  flex-direction: column;
-  min-width: 160px;
-  padding: 6px;
+  width: max-content;
+  padding: 3px;
   border: 1px solid var(--light-gray);
-  border-radius: 8px;
+  border-radius: 999px;
   background: var(--background);
-  box-shadow: 0 8px 24px #0003;
+  box-shadow: 0 4px 16px #173d6826;
 
   // Bridge the small visual gap so moving the pointer into the panel keeps it open.
-  &::before { content: ""; position: absolute; inset-inline: 0; top: -8px; height: 8px; }
+  &::before { content: ""; position: absolute; inset-inline: 0; top: -10px; height: 10px; }
 
   a {
-    padding: 10px 14px;
-    border-radius: 4px;
+    display: grid;
+    place-items: center;
+    min-width: 56px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
     font-size: var(--small);
     line-height: 1.5;
     text-align: left;
@@ -125,22 +129,7 @@ header .nav-submenu {
     }
     .nav-submenu {
       top: 100%;
-      left: 50%;
-      transform: translateX(-50%);
-      flex-direction: row;
-      width: max-content;
-      padding: 3px;
-      border-radius: 999px;
-      box-shadow: 0 4px 16px #173d6826;
       &::before { display: none; }
-      a {
-        display: grid;
-        place-items: center;
-        min-width: 56px;
-        min-height: 44px;
-        padding: 0 14px;
-        border-radius: 999px;
-      }
     }
   }
 }
