@@ -124,7 +124,7 @@
     });
     const first = posts.length ? (page - 1) * size + 1 : 0;
     const last = Math.min(page * size, posts.length);
-    status.textContent = `${first}–${last} of ${posts.length} news items`;
+    status.textContent = `${first}–${last} of ${posts.length} news`;
     nav.replaceChildren();
     nav.hidden = pages <= 1;
     nav.setAttribute('aria-label', 'News pages');

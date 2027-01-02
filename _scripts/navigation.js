@@ -1,6 +1,39 @@
-// Desktop: separate link and arrow. Mobile: the labelled button toggles subpages.
 document.addEventListener("DOMContentLoaded", () => {
   const mobile = matchMedia("(max-width: 700px)");
+  const nav = document.querySelector("header nav");
+  if (nav) {
+    const updateFloating = () => {
+      nav.parentElement.classList.toggle("is-floating", !mobile.matches && window.scrollY > 8);
+    };
+    window.addEventListener("scroll", updateFloating, { passive: true });
+    mobile.addEventListener("change", updateFloating);
+    updateFloating();
+
+    const items = [...nav.querySelectorAll(":scope > a, :scope > .nav-team")];
+    let hovered;
+    const draw = () => {
+      if (mobile.matches) return;
+      const focus = nav.querySelector(":focus-visible");
+      const target = hovered || items.find(item => item.contains(focus));
+      if (!target || target.classList.contains("nav-join")) {
+        nav.style.setProperty("--line-visible", "0");
+        return;
+      }
+      const rect = target.getBoundingClientRect();
+      nav.style.setProperty("--line-left", (rect.left - nav.getBoundingClientRect().left + 5) + "px");
+      nav.style.setProperty("--line-width", (rect.width - 10) + "px");
+      nav.style.setProperty("--line-visible", "1");
+    };
+    for (const item of items) {
+      item.addEventListener("pointerenter", () => { hovered = item; draw(); });
+    }
+    nav.addEventListener("pointerleave", () => { hovered = null; draw(); });
+    nav.addEventListener("focusin", draw);
+    nav.addEventListener("focusout", () => requestAnimationFrame(draw));
+    new ResizeObserver(draw).observe(nav.parentElement);
+    document.fonts.ready.then(draw);
+    draw();
+  }
   const menus = [...document.querySelectorAll(".nav-team")].map(element => ({
     element, button: element.querySelector(".nav-team-toggle"), byHover: false,
   }));
@@ -42,7 +75,20 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!event.target.closest(".nav-team")) closeOthers();
   });
   document.querySelectorAll(".nav-toggle").forEach(toggle => {
-    toggle.addEventListener("change", () => closeOthers());
+    toggle.addEventListener("change", () => {
+      closeOthers();
+      // Open below the fixed logo, then let the menu scroll with the page.
+      if (toggle.checked) nav.style.setProperty("--menu-origin", Math.max(0, window.scrollY) + "px");
+    });
+    window.addEventListener("scroll", () => {
+      if (!mobile.matches || !toggle.checked) return;
+      const rect = nav.getBoundingClientRect();
+      const edge = toggle.parentElement.getBoundingClientRect().bottom;
+      if (rect.bottom <= edge || rect.top > edge + 1) {
+        toggle.checked = false;
+        closeOthers();
+      }
+    }, { passive: true });
   });
   mobile.addEventListener("change", () => closeOthers());
 });

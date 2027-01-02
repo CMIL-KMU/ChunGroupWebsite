@@ -11,8 +11,7 @@
   {% if item_section == "team" %}
     {% assign principal_investigator = site.members | where: "role", "principal-investigator" | first %}
     <div class="nav-team">
-      <a class="nav-team-link" href="{{ nav_item.dir | relative_url }}"{% if current_section == 'team' %} aria-current="{% if page.url == nav_item.url %}page{% else %}location{% endif %}"{% endif %}>{{ nav_item.title | xml_escape }}</a>
-      <button type="button" class="nav-team-toggle" aria-label="Team pages" aria-expanded="false" aria-controls="team-submenu-main"{% if current_section == 'team' %} data-current="true"{% endif %}><span class="nav-team-toggle-label">{{ nav_item.title | xml_escape }}</span></button>
+      <button type="button" class="nav-team-toggle" aria-label="Team pages" aria-expanded="false" aria-controls="team-submenu-main"{% if current_section == 'team' %} data-current="true"{% endif %}>{{ nav_item.title | xml_escape }}</button>
       <div class="nav-submenu" id="team-submenu-main">
         {% if principal_investigator %}
           <a href="{{ principal_investigator.url | relative_url }}"{% if page.url == principal_investigator.url %} aria-current="page"{% endif %}>PI</a>
@@ -23,12 +22,18 @@
     </div>
   {% else %}
   <a
+    {% if item_section == "recruitment" %}class="nav-join"{% endif %}
     href="{{ nav_item.dir | relative_url | uri_escape }}"
     {% if page.url == nav_item.url %}
       aria-current="page"
     {% elsif current_section == item_section %}
       aria-current="location"
     {% endif %}
-  >{% include t.html en=nav_item.title %}</a>
+  >{% if item_section == "recruitment" %}
+      Join us
+      <svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 19 19 5M6 5h13v13"/>
+      </svg>
+    {% else %}{% include t.html en=nav_item.title %}{% endif %}</a>
   {% endif %}
 {% endfor %}

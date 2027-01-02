@@ -1,9 +1,13 @@
 <header data-dark="false">
-    <a href="{{ "/" | relative_url }}" class="home"{% if page.url == "/" %} aria-current="page"{% endif %}>
-        <img class="lab-logo" src="{{ '/images/logos/CMiLab-01_Wordmark-On-Light.svg' | relative_url }}" width="988" height="240" alt="CMiLab">
-    </a>
+    <div class="header-brand">
+        <span class="header-affiliation">Department of Chemistry</span>
+        <a href="{{ "/" | relative_url }}" class="home"{% if page.url == "/" %} aria-current="page"{% endif %}>
+            <img class="lab-logo" src="{{ '/images/logos/CMiLab-01_Wordmark-On-Light.svg' | relative_url }}" width="988" height="240" alt="CMiLab">
+        </a>
+        <span class="header-affiliation">Kookmin University</span>
 
-    <input class="nav-toggle" type="checkbox" aria-label="show/hide nav">
+        <input class="nav-toggle" type="checkbox" aria-label="show/hide nav">
+    </div>
 
     <nav aria-label="Main navigation">
         {% include navigation-links.html %}
