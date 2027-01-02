@@ -23,6 +23,20 @@
   box-shadow: none;
 }
 
+// Blend the white canvas of these two raster logos into the news background.
+:is(.news-list .post-excerpt-image img, .post-image):is(
+  [src$="/logos/kmu_signature.jpg"],
+  [src$="/logos/logo_full.png"]
+) {
+  box-shadow: none;
+  mix-blend-mode: multiply;
+
+  html[data-dark="true"] & {
+    filter: invert(1) hue-rotate(180deg);
+    mix-blend-mode: screen;
+  }
+}
+
 @media (max-width: 600px) {
   .post-image {
     max-height: 60vh;
